@@ -118,19 +118,18 @@
 <tr>
 <td>Precizie</td>
 <td>grosieră („tot de la rețeaua X”)</td>
-<td class="tw">fină („doar HTTPS de la X spre serverul Y”)</td>
+<td>fină („doar HTTPS din X la serverul Y”)</td>
 </tr>
 <tr>
 <td>Unde îl pui de obicei</td>
 <td>aproape de destinație</td>
 <td>aproape de sursă</td>
 </tr>
-<tr>
-<td>Exemplu de regulă</td>
-<td><code><span class="nw">permit</span> <span class="nw">192.168.10.0</span> <span class="nw">0.0.0.255</span></code></td>
-<td><code><span class="nw">permit</span> <span class="nw">tcp</span> <span class="nw">192.168.10.0</span> <span class="nw">0.0.0.255</span> <span class="nw">host</span> <span class="nw">172.16.50.10</span> <span class="nw">eq</span> <span class="nw">443</span></code></td>
-</tr>
 </tbody></table></div></div>
+<p>Câte o regulă de exemplu din fiecare tip: cea standard permite tot ce vine din rețeaua 192.168.10.0/24, cea extinsă permite doar HTTPS din acea rețea spre serverul 172.16.50.10.</p>
+<pre><code class="language-text">permit 192.168.10.0 0.0.0.255
+permit tcp 192.168.10.0 0.0.0.255 host 172.16.50.10 eq 443
+</code></pre>
 <h3 id="numerotat-vs-cu-nume">Numerotat vs. cu&nbsp;nume</h3>
 <p>Un ACL <strong>numerotat</strong> se identifică <span class="nw">printr-un</span> număr. Intervalul numărului spune și tipul:</p>
 <div class="table-scroll"><p class="table-hint" aria-hidden="true">glisează<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p><div class="table-wrap" role="region" tabindex="0" aria-label="Tabel (se derulează pe orizontală)"><table>
@@ -301,7 +300,7 @@ R2(config-if)# ip access-group 10 out
 <p>Ce face fiecare linie:</p>
 <ul>
 <li><code class="nw">remark</code> e doar un comentariu. Nu filtrează nimic, dar îl vei aprecia peste câteva luni. Evită diacriticele în comentariile din IOS.</li>
-<li><code class="nw">permit host 192.168.10.50</code> e <strong>prima</strong>, pentru că e cea mai specifică. Dacă ar fi a doua, ar fi prinsă de <code class="nw">deny</code>-ul pentru toată rețeaua.</li>
+<li><code class="nw">permit host 192.168.10.50</code> e <strong>prima</strong>, pentru că e cea mai specifică. Dacă ar fi a doua, ar fi prinsă de <span class="nw"><code class="nw">deny</code>-ul</span> pentru toată rețeaua.</li>
 <li><code>deny 192.168.10.0 0.0.0.255</code> respinge restul Vânzărilor.</li>
 <li><code class="nw">permit any</code> lasă tot restul. Fără ea, deny implicit ar bloca și Contabilitatea, și orice alt trafic spre servere.</li>
 </ul>
@@ -356,7 +355,7 @@ R1(config-if)# ip access-group VANZARI-IN in
 <p>La TCP poți adăuga <code class="nw">established</code>, care se potrivește doar cu segmentele care au bitul ACK sau RST setat, adică nu cu începutul unei conexiuni noi. E un fel de „lasă să intre doar răspunsurile la conexiunile pornite din interior”. E o metodă veche și simplă, fără stare; <span class="nw">firewall-urile</span> moderne fac același lucru mult mai bine, dar la CCNA trebuie să știi ce face cuvântul.</p>
 <h2 id="editarea-acl-urilor-cu-nume-numere-de-secventa">Editarea <span class="nw">ACL-urilor</span> cu nume (numere de&nbsp;secvență)</h2>
 <p>Fiecare regulă <span class="nw">dintr-un</span> ACL are un <strong>număr de secvență</strong>. Implicit, IOS le numerotează din 10 în 10, ca <span class="nw">să-ți</span> lase loc între ele.</p>
-<p><strong>Cerința nouă:</strong> Vânzările au nevoie și de serverul de fișiere, <code class="nw">172.16.50.20</code>, pe TCP 445. Regula trebuie să stea <strong>înainte</strong> de <code class="nw">deny</code>-ul cu numărul 50, altfel <span class="nw">n-ar</span> fi atinsă niciodată.</p>
+<p><strong>Cerința nouă:</strong> Vânzările au nevoie și de serverul de fișiere, <code class="nw">172.16.50.20</code>, pe TCP 445. Regula trebuie să stea <strong>înainte</strong> de <span class="nw"><code class="nw">deny</code>-ul</span> cu numărul 50, altfel <span class="nw">n-ar</span> fi atinsă niciodată.</p>
 <pre><code class="language-text">R1(config)# ip access-list extended VANZARI-IN
 R1(config-ext-nacl)# 45 permit tcp 192.168.10.0 0.0.0.255 host 172.16.50.20 eq 445
 R1(config-ext-nacl)# end
@@ -446,7 +445,7 @@ Extended IP access list VANZARI-IN
 <tr>
 <td class="tw">Regula pentru web nu se potrivește niciodată</td>
 <td class="tw">portul e pus după sursă, nu după destinație</td>
-<td><code><span class="nw">permit</span> <span class="nw">tcp</span> <span class="nw">SURSĂ</span> <span class="nw">WILDCARD</span> <span class="nw">host</span> <span class="nw">SERVER</span> <span class="nw">eq</span> <span class="nw">443</span></code></td>
+<td>pune <code class="nw"><span class="nw">eq</span> <span class="nw">443</span></code> după destinație: <code class="nw"><span class="nw">host</span> <span class="nw">SERVER</span> <span class="nw">eq</span> <span class="nw">443</span></code></td>
 </tr>
 <tr>
 <td>OSPF sau DHCP cad după un ACL inbound</td>
@@ -524,7 +523,7 @@ R2(config-line)# transport input ssh
         <p>Exersezi CCNA pe telefon: întrebări cu explicații, repetiția greșelilor și simulări de examen. În română și engleză.</p>
       </div>
       <div><h2>Aplicația</h2><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../#cum-functioneaza">Cum funcționează</a></li><li><a href="../../#faq">Întrebări frecvente</a></li></ul></div>
-      <div><h2>Resurse</h2><ul><li><a href="../../ghiduri/">Ghiduri CCNA</a></li><li><a href="../../articole/">Articole CCNA</a></li><li><a href="../../tools/">Tools gratuite</a></li><li><a href="../../en/" hreflang="en" lang="en" data-set-lang="en">English</a></li></ul></div>
+      <div><h2>Resurse</h2><ul><li><a href="../../ghiduri/">Ghiduri CCNA</a></li><li><a href="../../articole/">Articole CCNA</a></li><li><a href="../../test-ccna/">Test CCNA gratuit</a></li><li><a href="../../tools/">Tools gratuite</a></li><li><a href="../../en/" hreflang="en" lang="en" data-set-lang="en">English</a></li></ul></div>
       <div><h2>Legal și contact</h2><ul><li><a href="../../privacy">Confidențialitate</a></li><li><a href="../../terms">Termeni de utilizare</a></li><li><a href="../../delete-account">Ștergerea contului</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
     </div>
     <div class="disclaimer">

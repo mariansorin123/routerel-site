@@ -1041,11 +1041,15 @@ html:not(.js) .steps-fill { transform: none; }
    Corecturi după testul UX (telefoane mici, tabele, macheta din hero)
    ===================================================================== */
 
-/* Tabelele din ghiduri: comenzile nu se mai rup în mijlocul cuvântului; tabelul se derulează pe orizontală
+/* Tabelele din ghiduri: pe calculator o comandă din celulă nu se rupe deloc (rândul se rupe înaintea ei); pe telefon (sub 600 px)
+   se poate rupe doar la spațiile dintre cuvinte, altfel coloana de explicații iese din ecran. Niciodată în mijlocul cuvântului
+   (fiecare cuvânt e în <span class="nw">; un cod dintr-un singur cuvânt, ca „--More--”, nu se rupe deloc). Doar CSS: textul copiat rămâne comanda. Tabelul se derulează pe orizontală
    și arată că se poate derula (umbră la dreapta + „glisează →”, doar când chiar nu încape). */
 .prose .table-wrap :not(pre) > code { white-space: nowrap; overflow-wrap: normal; }
-.prose .table-wrap :not(pre) > code:has(.nw) { white-space: normal; }
 .prose .table-wrap code .nw { white-space: nowrap; }
+@media (max-width: 599px) {
+  .prose .table-wrap :not(pre) > code:has(.nw) { white-space: normal; }
+}
 .table-wrap table { width: auto; min-width: 100%; }
 .table-wrap td.tw { min-width: 11em; }
 .table-scroll { position: relative; margin: 0 0 1.2em; }

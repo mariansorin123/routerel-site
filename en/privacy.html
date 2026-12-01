@@ -33,7 +33,7 @@
   <meta name="twitter:title" content="Routerel privacy policy">
   <meta name="twitter:description" content="What data the Routerel app collects, why, who it shares it with and how to delete it.">
   <meta name="twitter:image" content="https://routerel.app/assets/og-en.png">
-  <meta name="routerel:updated" content="2026-11-21">
+  <meta name="routerel:updated" content="2026-11-24">
   <link rel="preload" href="../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
@@ -64,7 +64,7 @@
     <article class="prose legal">
       <nav class="legal-tabs" aria-label="Documents"><a href="privacy" aria-current="page">Privacy</a><a href="terms">Terms</a><a href="delete-account">Account deletion</a></nav>
       <h1>Privacy policy</h1>
-      <p class="meta">Last updated: 21 November 2026</p>
+      <p class="meta">Last updated: 24 November 2026</p>
       <p>The Routerel app is provided by <strong><span class="nowrap">Sorin-Marian</span> Macău (individual)</strong> (“we”), the controller of your personal data.
         Contact: <strong><a href="mailto:contact@routerel.app">contact@routerel.app</a></strong>.</p>
       <h2>What we collect and why</h2>
@@ -79,13 +79,58 @@
           contact you, your email, display name and account ID, app version, phone model, Android version, language, the screen you
           sent it from and, if you tick it, the last app error saved on your phone — to fix the problem and, if you agree, reply by email (legitimate interest).</li>
         <li><strong>Subscription status</strong> (active, plan, expiry, trial used) — for access to paid content (contract).</li>
+        <li><strong>Discount codes</strong> you enter: the code, the date, whether you bought with it and the plan; the time of attempts
+          with a wrong code — for your discount, to count the purchases made with each code (for example for the commission of the person
+          who gave you the code) and to limit attempts so codes can’t be guessed (contract and legitimate interest).</li>
+        <li><strong>Free access granted by us</strong> (for example for a test or a partnership): until when it is valid and an internal
+          note — for access to paid content (contract).</li>
       </ul>
       <p>We do not collect payment card data (handled by Google Play), location, contacts, microphone or camera. The app has
-        no ads and uses no tracking or behavioral analytics. Reminders are local notifications scheduled on your phone. Networks you build in the network simulator (and the ones saved in “My networks”) stay on your phone only. <span class="nowrap">Per-question</span>
+        no ads, uses no <span class="nowrap">third-party</span> tracking or analytics services (such as Google Analytics or Firebase) and builds no profiles.
+        The app’s only statistics are the anonymous totals described below. Reminders are local notifications scheduled on your phone. Networks you build in the network simulator (and the ones saved in “My networks”) stay on your phone only. <span class="nowrap">Per-question</span>
         totals of attempts and correct answers (not linked to you) are used for “% answered correctly” and to find faulty questions.</p>
       <p>Questions the <span class="nowrap">in-app</span> assistant (“Ask”) can’t answer with confidence may be sent anonymously: only the question text, its language and
         type, the app version, the answers shown and, if you tell us, whether the answer helped and which answer you picked, with no link to your account or device. We use them to improve the answers (legitimate
         interest). Because we can’t link them to you, please don’t type personal data into them.</p>
+      <p><strong>Anonymous app statistics.</strong> From version 1.3.0, the app counts how many people reach each important step,
+        so we can see where they stop and what we need to fix. Each step is counted at most once per phone (the subscription
+        screen and cancellation, once for each reason):</p>
+      <ol>
+        <li>first launch of the app;</li>
+        <li>finishing the welcome screens;</li>
+        <li>requesting an email account (the confirmation email was sent);</li>
+        <li>new account (and whether with Google or email);</li>
+        <li>first answer to a question;</li>
+        <li>10th free answer;</li>
+        <li>20th free answer;</li>
+        <li>opening the subscription screen (and why it opened);</li>
+        <li>tapping the trial or purchase button (and the chosen plan);</li>
+        <li>trial or payment confirmed by Google Play (and which one);</li>
+        <li>opening the subscription cancellation (and the reason you pick).</li>
+      </ol>
+      <p>With each step, the app sends only:</p>
+      <ul>
+        <li>the day, without the time;</li>
+        <li>the country set in your phone’s settings (not your location);</li>
+        <li>the app language and version;</li>
+        <li>where you installed the app from: a single word from a fixed list (Google Play, website, YouTube, Reddit, LinkedIn,
+          Facebook, Instagram, TikTok, Discord, a recommendation or another source). The campaign name in the link is not kept.</li>
+      </ul>
+      <p>Cancellation is counted without country or source: only the day, the language, the version and the reason you pick.
+        The server (Supabase, in the EU) keeps only totals, such as “24 November, Romania, Romanian, version 1.3.0, from
+        YouTube, subscription screen: 3”.</p>
+      <p>The app does not send:</p>
+      <ul>
+        <li>your email, name or account (the request is not linked to your account);</li>
+        <li>any phone or advertising ID;</li>
+        <li>the exact time, your phone model or which questions you answered.</li>
+      </ul>
+      <p>Your IP address is not saved in the statistics; as with any connection, Supabase sees it and keeps it only in its
+        technical logs, for up to 7 days.</p>
+      <p>The totals can’t be linked to anyone, so we keep them with no time limit. Steps not sent yet (for example while you
+        are offline) wait on your phone for up to 14 days. Legal basis: our legitimate interest in improving the app. You can
+        object at any time in Account → Settings → Anonymous statistics. When it is off, the app sends nothing and deletes the
+        steps not sent yet.</p>
       <h2>Who we share it with</h2>
       <p>Only processors that run the app: <strong>Supabase</strong> (database and accounts, hosted in the EU, Frankfurt),
         <strong>Google</strong> (Google <span class="nowrap">sign-in</span>, Google Play Billing) and <strong>RevenueCat</strong> (USA, subscription
@@ -94,7 +139,7 @@
         “The routerel.app website” below. We do not sell or rent your data.</p>
       <h2>Retention</h2>
       <p>As long as you have an account. When you delete it (in the app: Account → Delete account, or by email), we delete the
-        account and all the data above immediately, except totals not linked to you and a cryptographic fingerprint of your
+        account and all the data above immediately, except totals not linked to you (per question and the app’s anonymous statistics) and a cryptographic fingerprint of your
         email <span class="nowrap">(SHA-256)</span> with the number of free answers used, so the free trial cannot be restarted with the same email
         (legitimate interest: preventing abuse). Payment records are kept by Google Play
         and RevenueCat under their legal obligations. For problem reports we keep only the message and phone details, without your email, name or account ID. See <a href="delete-account">account deletion</a>.</p>
@@ -122,7 +167,8 @@
         YouTube experience or the ads you see on other sites. The provider is Google (in the EU, Google Ireland Limited); the
         <a class="nowrap" href="https://policies.google.com/privacy">Google Privacy Policy</a> and the <a class="nowrap" href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> apply.</p>
       <p><strong>Google Play buttons.</strong> The link to Google Play only says which page of the site you came from (for
-        example the guide’s name), so that Google Play’s statistics show us, as totals, which pages bring installs. It contains nothing about you.</p>
+        example the guide’s name), so that Google Play’s statistics show us, as totals, which pages bring installs. It contains nothing about you.
+        The app’s anonymous statistics only show that you came from the website, not from which page.</p>
       <h2>Your rights</h2>
       <p>Access, rectification, erasure, restriction, portability and objection to processing based on legitimate interest.
         Email <a href="mailto:contact@routerel.app">contact@routerel.app</a>; we reply within one month. You can complain to the Romanian data protection authority (ANSPDCP,
@@ -142,7 +188,7 @@
         <p>CCNA practice on your phone: questions with explanations, spaced repetition and exam simulations. In English and Romanian.</p>
       </div>
       <div><h2>The app</h2><ul><li><a href="../en/#features">Features</a></li><li><a href="../en/#pricing">Pricing</a></li><li><a href="../en/#how-it-works">How it works</a></li><li><a href="../en/#faq">FAQ</a></li></ul></div>
-      <div><h2>Resources</h2><ul><li><a href="../en/guides/">CCNA guides</a></li><li><a href="../en/articles/">CCNA articles</a></li><li><a href="../en/tools/">Free tools</a></li><li><a href="../" hreflang="ro" lang="ro" data-set-lang="ro">Română</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="../en/guides/">CCNA guides</a></li><li><a href="../en/articles/">CCNA articles</a></li><li><a href="../en/ccna-practice-test/">Free practice test</a></li><li><a href="../en/tools/">Free tools</a></li><li><a href="../" hreflang="ro" lang="ro" data-set-lang="ro">Română</a></li></ul></div>
       <div><h2>Legal & contact</h2><ul><li><a href="../en/privacy">Privacy policy</a></li><li><a href="../en/terms">Terms of use</a></li><li><a href="../en/delete-account">Delete your account</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
     </div>
     <div class="disclaimer">

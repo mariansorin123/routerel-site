@@ -145,11 +145,16 @@ let instances = 0;
 /** @param {unknown} s */
 /** Escape simplu, pentru valorile câmpurilor (ce scrie omul rămâne exact cum l-a scris). @param {unknown} s */
 const escA = (s) => String(s).replace(/[&<>"']/g, (c) => /** @type {Record<string,string>} */ ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => /** @type {Record<string,string>} */ ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c])
-  // cuvintele cu cratimă („host-uri”, „Host-urile”) nu se rup la capăt de rând: cratimă nedespărțitoare (U+2011)
-  .replace(/\p{L}[\p{L}\p{N}]*(?:-\p{L}[\p{L}\p{N}]*)+/gu, (m) => m.replace(/-/g, "\u2011"));
-/** Ca esc, dar permite ruperea rândului doar după „.” și „/” (adresele nu se rup în mijlocul unui număr). @param {unknown} s */
-const brk = (s) => esc(s).replace(/([./])/g, "$1<wbr>");
+const HYPHEN_WORD = /\p{L}[\p{L}\p{N}]*(?:-\p{L}[\p{L}\p{N}]*)+/gu;
+/** Textul afișat: cuvintele cu cratimă („host-uri”, „Host-urile”) nu se rup la capăt de rând prin <span class="snc-nw"> (CSS nowrap),
+ * nu prin U+2011, ca textul copiat de pe pagină să aibă cratima obișnuită. @param {unknown} s */
+// Atenție: într-un container flex/grid (.snc-radio, .snc-list th/td pe telefon) textul dat de esc intră într-un singur <span>,
+// altfel fiecare cuvânt cu cratimă devine element separat (spații duble cu gap, valori împinse la capete cu space-between).
+const esc = (s) => escA(s).replace(HYPHEN_WORD, (m) => `<span class="snc-nw">${m}</span>`);
+/** Valorile din atribute (aria-label, data-label, placeholder): nu se copiază, iar data-label apare prin CSS, deci aici rămâne U+2011. @param {unknown} s */
+const escL = (s) => escA(s).replace(HYPHEN_WORD, (m) => m.replace(/-/g, "\u2011"));
+/** Ca esc, dar permite ruperea rândului doar după „.” și „/” (adresele nu se rup în mijlocul unui număr); nu atinge etichetele HTML. @param {unknown} s */
+const brk = (s) => esc(s).replace(/([./])(?![^<]*>)/g, "$1<wbr>");
 
 /**
  * @param {HTMLElement} root
@@ -196,7 +201,7 @@ export function mountSubnetCalculator(root, options = {}) {
         <p class="snc-hint" id="${id("ip-hint")}">${esc(L.ipHint)}</p>
         <p class="snc-error" id="${id("ip-err")}" hidden></p>
         <div class="snc-examples"><span class="snc-examples-label">${esc(L.examples)}</span>
-          ${EXAMPLES.map((x) => `<button type="button" class="snc-chip snc-mono" data-example="${esc(x)}" aria-label="${esc(L.exampleAria(x))}">${esc(x)}</button>`).join("")}
+          ${EXAMPLES.map((x) => `<button type="button" class="snc-chip snc-mono" data-example="${escA(x)}" aria-label="${escL(L.exampleAria(x))}">${esc(x)}</button>`).join("")}
         </div>
       </form>
       <p class="snc-summary" id="${id("summary")}" aria-live="polite" aria-atomic="true"></p>
@@ -210,8 +215,8 @@ export function mountSubnetCalculator(root, options = {}) {
         <p class="snc-hint" id="${id("split-hint")}">${esc(L.splitNetHint)}</p>
         <fieldset class="snc-fieldset">
           <legend class="snc-label">${esc(L.splitBy)}</legend>
-          <label class="snc-radio"><input type="radio" name="mode" value="subnets" ${state.splitMode === "subnets" ? "checked" : ""}> ${esc(L.bySubnets)}</label>
-          <label class="snc-radio"><input type="radio" name="mode" value="hosts" ${state.splitMode === "hosts" ? "checked" : ""}> ${esc(L.byHosts)}</label>
+          <label class="snc-radio"><input type="radio" name="mode" value="subnets" ${state.splitMode === "subnets" ? "checked" : ""}> <span>${esc(L.bySubnets)}</span></label>
+          <label class="snc-radio"><input type="radio" name="mode" value="hosts" ${state.splitMode === "hosts" ? "checked" : ""}> <span>${esc(L.byHosts)}</span></label>
         </fieldset>
         <label class="snc-label" for="${id("split-n")}" id="${id("split-n-label")}">${esc(state.splitMode === "subnets" ? L.countSubnets : L.countHosts)}</label>
         <div class="snc-inputrow">
@@ -241,7 +246,7 @@ export function mountSubnetCalculator(root, options = {}) {
       <div id="${id("vlsm-out")}"></div>`;
 
     return `
-      <div class="snc-tabs" role="tablist" aria-label="${esc(L.tablist)}">${TABS.map(tabBtn).join("")}</div>
+      <div class="snc-tabs" role="tablist" aria-label="${escL(L.tablist)}">${TABS.map(tabBtn).join("")}</div>
       ${panel("analyze", analyzeBody)}
       ${panel("split", splitBody)}
       ${panel("vlsm", vlsmBody)}`;
@@ -252,16 +257,16 @@ export function mountSubnetCalculator(root, options = {}) {
     const list = rows();
     return list.map((r, i) => `
       <div class="snc-vlsm-row" data-row="${i}">
-        <input class="snc-input" type="text" name="name" value="${escA(r.name)}" placeholder="${esc(L.namePh)}" aria-label="${esc(L.vlsmName(i + 1))}" autocomplete="off">
-        <input class="snc-input snc-num" type="number" name="hosts" min="1" step="1" inputmode="numeric" value="${escA(r.hosts)}" placeholder="${esc(L.hostsPh)}" aria-label="${esc(L.vlsmHosts(i + 1))}">
-        <button type="button" class="snc-icon-btn" data-action="remove-row" data-index="${i}" aria-label="${esc(L.removeRow(i + 1))}" ${list.length === 1 ? "disabled" : ""}>×</button>
+        <input class="snc-input" type="text" name="name" value="${escA(r.name)}" placeholder="${escL(L.namePh)}" aria-label="${escL(L.vlsmName(i + 1))}" autocomplete="off">
+        <input class="snc-input snc-num" type="number" name="hosts" min="1" step="1" inputmode="numeric" value="${escA(r.hosts)}" placeholder="${escL(L.hostsPh)}" aria-label="${escL(L.vlsmHosts(i + 1))}">
+        <button type="button" class="snc-icon-btn" data-action="remove-row" data-index="${i}" aria-label="${escL(L.removeRow(i + 1))}" ${list.length === 1 ? "disabled" : ""}>×</button>
       </div>`).join("");
   }
 
   // ───────── rezultate ─────────
 
   /** @param {string} html */
-  const scrollTable = (html) => `<div class="snc-scroll" role="region" tabindex="0" aria-label="${esc(t().scrollTable)}">${html}</div>`;
+  const scrollTable = (html) => `<div class="snc-scroll" role="region" tabindex="0" aria-label="${escL(t().scrollTable)}">${html}</div>`;
 
   /**
    * @param {"ip-err" | "split-err" | "vlsm-err"} errId
@@ -364,7 +369,7 @@ export function mountSubnetCalculator(root, options = {}) {
     }
     setError("split-err", netInput, null);
     const row = (/** @type {import("./subnet.js").SubnetRow} */ s) =>
-      `<tr><th scope="row" data-label="${esc(L.cols.n)}">${formatCount(s.index, lang)}</th><td class="snc-mono" data-label="${esc(L.cols.network)}">${s.cidr}</td><td class="snc-mono" data-label="${esc(L.cols.first)}">${s.firstHost}</td><td class="snc-mono" data-label="${esc(L.cols.last)}">${s.lastHost}</td><td class="snc-mono" data-label="${esc(L.cols.broadcast)}">${s.broadcast}</td></tr>`;
+      `<tr><th scope="row" data-label="${escL(L.cols.n)}">${formatCount(s.index, lang)}</th><td class="snc-mono" data-label="${escL(L.cols.network)}">${s.cidr}</td><td class="snc-mono" data-label="${escL(L.cols.first)}">${s.firstHost}</td><td class="snc-mono" data-label="${escL(L.cols.last)}">${s.lastHost}</td><td class="snc-mono" data-label="${escL(L.cols.broadcast)}">${s.broadcast}</td></tr>`;
     const notes = [
       r.normalized ? `<p class="snc-hint">${esc(L.normalized(r.cidr))}</p>` : "",
       r.truncated ? `<p class="snc-hint">${esc(L.truncated(r.subnets.length, r.subnetCount))}</p>` : "",
@@ -394,7 +399,7 @@ export function mountSubnetCalculator(root, options = {}) {
       return;
     }
     setError("vlsm-err", netInput, null);
-    const body = r.allocations.map((x) => `<tr><th scope="row" data-label="${esc(L.cols.name)}">${esc(x.name)}</th><td data-label="${esc(L.cols.wanted)}">${formatCount(x.hostsRequested, lang)}</td><td class="snc-mono" data-label="${esc(L.cols.network)}">${x.cidr}</td><td class="snc-mono" data-label="${esc(L.cols.mask)}">${x.mask}</td><td class="snc-mono" data-label="${esc(L.cols.first)}">${x.firstHost}</td><td class="snc-mono" data-label="${esc(L.cols.last)}">${x.lastHost}</td><td class="snc-mono" data-label="${esc(L.cols.broadcast)}">${x.broadcast}</td><td data-label="${esc(L.cols.avail)}">${formatCount(x.usableHosts, lang)}</td></tr>`).join("");
+    const body = r.allocations.map((x) => `<tr><th scope="row" data-label="${escL(L.cols.name)}"><span>${esc(x.name)}</span></th><td data-label="${escL(L.cols.wanted)}">${formatCount(x.hostsRequested, lang)}</td><td class="snc-mono" data-label="${escL(L.cols.network)}">${x.cidr}</td><td class="snc-mono" data-label="${escL(L.cols.mask)}">${x.mask}</td><td class="snc-mono" data-label="${escL(L.cols.first)}">${x.firstHost}</td><td class="snc-mono" data-label="${escL(L.cols.last)}">${x.lastHost}</td><td class="snc-mono" data-label="${escL(L.cols.broadcast)}">${x.broadcast}</td><td data-label="${escL(L.cols.avail)}">${formatCount(x.usableHosts, lang)}</td></tr>`).join("");
     const free = r.unused.length
       ? `<p class="snc-free"><strong>${esc(L.free)}</strong> <span class="snc-mono">${r.unused.map((u) => u.cidr).join(", ")}</span></p>`
       : `<p class="snc-free">${esc(L.noFree)}</p>`;

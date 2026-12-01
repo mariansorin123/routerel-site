@@ -106,6 +106,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/articles/packet-tracer-vs-gns3-vs-eve-ng/"/>
   </url>
   <url>
+    <loc>https://routerel.app/en/ccna-practice-test/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/test-ccna/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/ccna-practice-test/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/ccna-practice-test/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/en/ccna-practice-test/ospf/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/test-ccna/ospf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/ccna-practice-test/ospf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/ccna-practice-test/ospf/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/en/ccna-practice-test/subnetting/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/test-ccna/subnetting/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/ccna-practice-test/subnetting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/ccna-practice-test/subnetting/"/>
+  </url>
+  <url>
     <loc>https://routerel.app/en/delete-account</loc>
     <lastmod>2026-11-05</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/delete-account"/>
@@ -198,7 +219,7 @@
   </url>
   <url>
     <loc>https://routerel.app/en/privacy</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/privacy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/privacy"/>
@@ -338,7 +359,7 @@
   </url>
   <url>
     <loc>https://routerel.app/privacy</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/privacy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/privacy"/>
@@ -349,6 +370,27 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/terms"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/terms"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/terms"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/test-ccna/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/test-ccna/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/ccna-practice-test/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/ccna-practice-test/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/test-ccna/ospf/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/test-ccna/ospf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/ccna-practice-test/ospf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/ccna-practice-test/ospf/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/test-ccna/subnetting/</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/test-ccna/subnetting/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/ccna-practice-test/subnetting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/ccna-practice-test/subnetting/"/>
   </url>
   <url>
     <loc>https://routerel.app/tools/</loc>

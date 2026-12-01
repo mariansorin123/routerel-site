@@ -34,7 +34,7 @@
   <meta name="twitter:description" content="Ce date colectează aplicația Routerel, de ce, cu cine le împarte și cum le ștergi.">
   <meta name="twitter:image" content="https://routerel.app/assets/og-ro.png">
   <script>if(location.hash==="#en")location.replace("en/privacy")</script>
-  <meta name="routerel:updated" content="2026-11-21">
+  <meta name="routerel:updated" content="2026-11-24">
   <link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -64,8 +64,8 @@
   <div class="container section section--tight">
     <article class="prose legal">
       <nav class="legal-tabs" aria-label="Documente"><a href="privacy" aria-current="page">Confidențialitate</a><a href="terms">Termeni</a><a href="delete-account">Ștergerea contului</a></nav>
-      <h1>Politica de confidențialitate</h1>
-      <p class="meta">Ultima actualizare: 21 noiembrie 2026</p>
+      <h1>Politica de&nbsp;confidențialitate</h1>
+      <p class="meta">Ultima actualizare: 24 noiembrie 2026</p>
 
       <p>Aplicația Routerel („aplicația”) este oferită de <strong><span class="nowrap">Sorin-Marian</span> Macău (persoană fizică)</strong> („noi”), care este
         operatorul datelor tale personale. Contact: <strong><a href="mailto:contact@routerel.app">contact@routerel.app</a></strong>.</p>
@@ -87,9 +87,16 @@
           problemei și, dacă accepți, răspunsul pe email</td><td data-label="Temei:">interesul legitim</td></tr>
         <tr><td>Starea abonamentului (activ, planul, data expirării, perioada de probă folosită)</td><td data-label="De ce:">accesul la
           conținutul plătit și oferta de probă o singură dată</td><td data-label="Temei:">executarea contractului</td></tr>
+        <tr><td>Codurile de reducere introduse: codul, data, dacă ai cumpărat cu el și planul; momentul încercărilor cu un cod
+          greșit</td><td data-label="De ce:">reducerea ta, numărul de cumpărări făcute cu fiecare cod (de exemplu pentru comisionul celui
+          care <span class="nowrap">ți-a</span> dat codul) și limita de încercări, ca codurile să nu poată fi ghicite</td><td data-label="Temei:">executarea
+          contractului și interesul legitim</td></tr>
+        <tr><td>Accesul gratuit dat de noi (de exemplu pentru un test sau un parteneriat): până când e valabil și o notă internă</td><td data-label="De ce:">accesul
+          la conținutul plătit</td><td data-label="Temei:">executarea contractului</td></tr>
       </table>
       <p>Nu colectăm date de plată (cardul îl gestionează Google Play), localizarea, contactele, microfonul sau camera.
-        Aplicația nu are reclame și nu folosește servicii de urmărire sau de analiză a comportamentului.
+        Aplicația nu are reclame, nu folosește servicii de urmărire sau de statistici ale altor firme (de exemplu Google Analytics
+        sau Firebase) și nu face profiluri. Singurele statistici ale aplicației sunt totalurile anonime descrise mai jos.
         Mementourile sunt notificări locale, programate pe telefonul tău. Rețelele construite în simulatorul de rețea (și cele
         salvate în „Rețelele mele”) rămân doar pe telefonul tău.</p>
       <p>Numărul total de încercări și de răspunsuri corecte pe fiecare întrebare (fără legătură cu persoana) îl folosim
@@ -98,6 +105,44 @@
         întrebării, limba, felul ei, versiunea aplicației, răspunsurile arătate și, dacă ne spui, dacă răspunsul <span class="nowrap">ți-a</span> fost de folos
         și ce răspuns ai ales, fără legătură cu contul sau cu telefonul tău. Le folosim ca să
         îmbunătățim răspunsurile (interesul legitim). Pentru că nu le putem lega de tine, nu scrie în ele date personale.</p>
+      <p><strong>Statistici anonime ale aplicației.</strong> Din versiunea 1.3.0, aplicația numără câți oameni ajung la fiecare
+        pas important, ca să aflăm unde se opresc și ce trebuie să reparăm. Fiecare pas se numără cel mult o dată pe telefon
+        (ecranul de abonament și anularea, o dată pentru fiecare motiv):</p>
+      <ol>
+        <li>prima pornire a aplicației;</li>
+        <li>terminarea ecranelor de început;</li>
+        <li>cererea unui cont cu email (a plecat emailul de confirmare);</li>
+        <li>contul nou (și dacă e cu Google sau cu email);</li>
+        <li>primul răspuns la o întrebare;</li>
+        <li><span class="nowrap">al 10-lea</span> răspuns gratuit;</li>
+        <li><span class="nowrap">al 20-lea</span> răspuns gratuit;</li>
+        <li>deschiderea ecranului de abonament (și de ce <span class="nowrap">s-a</span> deschis);</li>
+        <li>apăsarea butonului de probă sau de cumpărare (și planul ales);</li>
+        <li>proba sau plata confirmată de Google Play (și care dintre ele);</li>
+        <li>deschiderea anulării abonamentului (și motivul ales).</li>
+      </ol>
+      <p>Cu fiecare pas, aplicația trimite doar:</p>
+      <ul>
+        <li>ziua, fără oră;</li>
+        <li>țara din setările telefonului (nu localizarea);</li>
+        <li>limba și versiunea aplicației;</li>
+        <li>de unde ai instalat aplicația: un singur cuvânt dintr-o listă fixă (Google Play, site, YouTube, Reddit, LinkedIn,
+          Facebook, Instagram, TikTok, Discord, o recomandare sau altă sursă). Numele campaniei din link nu se păstrează.</li>
+      </ul>
+      <p>Anularea se numără fără țară și fără sursă: doar ziua, limba, versiunea și motivul ales. Pe server (Supabase, în UE)
+        rămân doar totaluri, de forma „24 noiembrie, România, română, versiunea 1.3.0, din YouTube, ecranul de abonament: 3”.</p>
+      <p>Aplicația nu trimite:</p>
+      <ul>
+        <li>emailul, numele sau contul tău (cererea pleacă fără legătură cu contul);</li>
+        <li>niciun cod al telefonului sau de reclamă;</li>
+        <li>ora exactă, modelul telefonului sau la ce întrebări ai răspuns.</li>
+      </ul>
+      <p>Adresa IP nu se salvează în statistici; ca la orice conexiune, Supabase o vede și o păstrează doar în jurnalele lui
+        tehnice, cel mult 7 zile.</p>
+      <p>Totalurile nu pot fi legate de nimeni, așa că le păstrăm fără limită de timp. Pașii încă netrimiși (de exemplu când
+        ești fără internet) stau pe telefon cel mult 14 zile. Temeiul: interesul nostru legitim de a îmbunătăți aplicația. Te
+        poți opune oricând, din Cont → Setări → Statistici anonime. Când e oprit, aplicația nu mai trimite nimic și șterge
+        pașii netrimiși.</p>
 
       <h2>Cu cine le împărțim</h2>
       <p>Doar cu furnizorii care ne ajută să facem aplicația să funcționeze (persoane împuternicite), pe baza contractelor lor de prelucrare a datelor:</p>
@@ -114,7 +159,7 @@
 
       <h2>Cât timp le păstrăm</h2>
       <p>Cât timp ai cont. Când îți ștergi contul (din aplicație: Cont → Șterge contul, sau pe email), ștergem imediat
-        contul și toate datele de mai sus, cu excepția totalurilor fără legătură cu tine și a unei amprente criptografice a
+        contul și toate datele de mai sus, cu excepția totalurilor fără legătură cu tine (pe întrebări și statisticile anonime ale aplicației) și a unei amprente criptografice a
         emailului <span class="nowrap">(SHA-256)</span> împreună cu numărul de răspunsuri gratuite folosite, ca proba gratuită să nu se poată relua cu
         același email (interes legitim: prevenirea abuzului). Evidențele de plată le păstrează
         Google Play și RevenueCat conform obligațiilor lor legale. La problemele raportate rămân doar mesajul și datele telefonului, fără email, nume și identificatorul contului. Detalii: <a href="delete-account">ștergerea contului</a>.</p>
@@ -143,7 +188,8 @@
         Ireland Limited); se aplică <a class="nowrap" href="https://policies.google.com/privacy">Politica de confidențialitate Google</a> și
         <a class="nowrap" href="https://www.youtube.com/t/terms">Termenii YouTube</a>.</p>
       <p><strong>Butoanele Google Play.</strong> Linkul spre Google Play spune doar de pe ce pagină a <span class="nowrap">site-ului</span> vii (de
-        exemplu numele ghidului), ca să vedem în statisticile Google Play, ca totaluri, ce pagini aduc instalări. Nu conține nimic despre tine.</p>
+        exemplu numele ghidului), ca să vedem în statisticile Google Play, ca totaluri, ce pagini aduc instalări. Nu conține nimic despre tine.
+        În statisticile anonime ale aplicației apare doar că ai venit de pe site, nu și de pe ce pagină.</p>
 
       <h2>Drepturile tale</h2>
       <p>Ai dreptul să ceri acces la date, corectarea, ștergerea, restricționarea prelucrării, portabilitatea lor și să te
@@ -171,7 +217,7 @@
         <p>Exersezi CCNA pe telefon: întrebări cu explicații, repetiția greșelilor și simulări de examen. În română și engleză.</p>
       </div>
       <div><h2>Aplicația</h2><ul><li><a href="./#functii">Funcții</a></li><li><a href="./#preturi">Prețuri</a></li><li><a href="./#cum-functioneaza">Cum funcționează</a></li><li><a href="./#faq">Întrebări frecvente</a></li></ul></div>
-      <div><h2>Resurse</h2><ul><li><a href="./ghiduri/">Ghiduri CCNA</a></li><li><a href="./articole/">Articole CCNA</a></li><li><a href="./tools/">Tools gratuite</a></li><li><a href="en/" hreflang="en" lang="en" data-set-lang="en">English</a></li></ul></div>
+      <div><h2>Resurse</h2><ul><li><a href="./ghiduri/">Ghiduri CCNA</a></li><li><a href="./articole/">Articole CCNA</a></li><li><a href="./test-ccna/">Test CCNA gratuit</a></li><li><a href="./tools/">Tools gratuite</a></li><li><a href="en/" hreflang="en" lang="en" data-set-lang="en">English</a></li></ul></div>
       <div><h2>Legal și contact</h2><ul><li><a href="./privacy">Confidențialitate</a></li><li><a href="./terms">Termeni de utilizare</a></li><li><a href="./delete-account">Ștergerea contului</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
     </div>
     <div class="disclaimer">

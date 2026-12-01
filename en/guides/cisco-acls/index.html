@@ -117,20 +117,19 @@
 </tr>
 <tr>
 <td>Precision</td>
-<td class="tw">coarse (&quot;everything from network X&quot;)</td>
-<td class="tw"><span class="nw">fine-grained</span> (&quot;only HTTPS from X to server Y&quot;)</td>
+<td>coarse: everything from network X</td>
+<td>fine: only HTTPS from X to server Y</td>
 </tr>
 <tr>
 <td>Usual placement</td>
 <td>close to the destination</td>
 <td>close to the source</td>
 </tr>
-<tr>
-<td>Sample rule</td>
-<td><code><span class="nw">permit</span> <span class="nw">192.168.10.0</span> <span class="nw">0.0.0.255</span></code></td>
-<td><code><span class="nw">permit</span> <span class="nw">tcp</span> <span class="nw">192.168.10.0</span> <span class="nw">0.0.0.255</span> <span class="nw">host</span> <span class="nw">172.16.50.10</span> <span class="nw">eq</span> <span class="nw">443</span></code></td>
-</tr>
 </tbody></table></div></div>
+<p>One sample rule of each type: the standard one permits everything from network 192.168.10.0/24, the extended one permits only HTTPS from that network to server 172.16.50.10.</p>
+<pre><code class="language-text">permit 192.168.10.0 0.0.0.255
+permit tcp 192.168.10.0 0.0.0.255 host 172.16.50.10 eq 443
+</code></pre>
 <h3 id="numbered-vs-named">Numbered vs.&nbsp;named</h3>
 <p>A <strong>numbered</strong> ACL is identified by a number, and the number range also tells IOS the type:</p>
 <div class="table-scroll"><p class="table-hint" aria-hidden="true">swipe<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p><div class="table-wrap" role="region" tabindex="0" aria-label="Table (scrolls sideways)"><table>
@@ -446,7 +445,7 @@ Extended IP access list SALES-IN
 <tr>
 <td>The web rule never matches</td>
 <td class="tw">the port is attached to the source, not the destination</td>
-<td><code><span class="nw">permit</span> <span class="nw">tcp</span> <span class="nw">SOURCE</span> <span class="nw">WILDCARD</span> <span class="nw">host</span> <span class="nw">SERVER</span> <span class="nw">eq</span> <span class="nw">443</span></code></td>
+<td>put <code class="nw"><span class="nw">eq</span> <span class="nw">443</span></code> after the destination: <code class="nw"><span class="nw">host</span> <span class="nw">SERVER</span> <span class="nw">eq</span> <span class="nw">443</span></code></td>
 </tr>
 <tr>
 <td>OSPF or DHCP breaks after an inbound ACL</td>
@@ -524,7 +523,7 @@ R2(config-line)# transport input ssh
         <p>CCNA practice on your phone: questions with explanations, spaced repetition and exam simulations. In English and Romanian.</p>
       </div>
       <div><h2>The app</h2><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/#how-it-works">How it works</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
-      <div><h2>Resources</h2><ul><li><a href="../../../en/guides/">CCNA guides</a></li><li><a href="../../../en/articles/">CCNA articles</a></li><li><a href="../../../en/tools/">Free tools</a></li><li><a href="../../../" hreflang="ro" lang="ro" data-set-lang="ro">Română</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="../../../en/guides/">CCNA guides</a></li><li><a href="../../../en/articles/">CCNA articles</a></li><li><a href="../../../en/ccna-practice-test/">Free practice test</a></li><li><a href="../../../en/tools/">Free tools</a></li><li><a href="../../../" hreflang="ro" lang="ro" data-set-lang="ro">Română</a></li></ul></div>
       <div><h2>Legal & contact</h2><ul><li><a href="../../../en/privacy">Privacy policy</a></li><li><a href="../../../en/terms">Terms of use</a></li><li><a href="../../../en/delete-account">Delete your account</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
     </div>
     <div class="disclaimer">

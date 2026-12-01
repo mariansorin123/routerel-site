@@ -74,7 +74,10 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => /** @type {Record<string
   // un număr rămâne lângă cuvintele lui („4,094 usable hosts”, „62 de host-uri utilizabile”); cuvintele cu cratimă nu se rup („host-uri”)
   .replace(/(\d) (de )?(?=[\p{L}])/gu, (_, d, de) => `${d}\u00a0${de ? "de\u00a0" : ""}`)
   .replace(/(usable|host-uri|host-ul) (hosts?|utilizabile?)/g, "$1\u00a0$2")
-  .replace(/\p{L}[\p{L}\p{N}]*(?:-\p{L}[\p{L}\p{N}]*)+/gu, (m) => m.replace(/-/g, "\u2011"));
+  // cuvintele cu cratimă nu se rup: <span class="spx-nw"> (CSS nowrap), nu U+2011, ca textul copiat de pe pagină să aibă cratima obișnuită
+  .replace(/\p{L}[\p{L}\p{N}]*(?:-\p{L}[\p{L}\p{N}]*)+/gu, (m) => `<span class="spx-nw">${m}</span>`);
+/** Valorile din atribute (aria-label): fără etichete HTML; nu se copiază, deci cratima rămâne U+2011. @param {unknown} s */
+const escL = (s) => escA(s).replace(/\p{L}[\p{L}\p{N}]*(?:-\p{L}[\p{L}\p{N}]*)+/gu, (m) => m.replace(/-/g, "\u2011"));
 /** O valoare care nu se rupe pe două rânduri (adresă, mască, număr). @param {unknown} s */
 const whole = (s) => `<span class="spx-nw">${esc(s)}</span>`;
 /** Enunțul: adresa și masca rămân întregi; rândul se poate rupe doar între ele. @param {string} s */
@@ -126,7 +129,7 @@ export function mountSubnetPractice(root, options = {}) {
     const levels = LEVELS.map((l) => `
       <label class="spx-segbtn"><input type="radio" name="${id("level")}" value="${l}" ${state.level === l ? "checked" : ""}><span>${esc(P().levels[l])}</span></label>`).join("");
     const types = [["all", P().allTypes], ...TYPES.map((k) => [k, P().types[k]])]
-      .map(([k, label]) => `<option value="${k}" ${state.type === k ? "selected" : ""}>${esc(label)}</option>`).join("");
+      .map(([k, label]) => `<option value="${k}" ${state.type === k ? "selected" : ""}>${escA(label)}</option>`).join("");
     return `
       <div class="spx-controls">
         <fieldset class="spx-fieldset">
@@ -139,7 +142,7 @@ export function mountSubnetPractice(root, options = {}) {
         </div>
       </div>
       <p class="spx-note" id="${id("level-note")}">${esc(P().levelNotes[state.level])}</p>
-      <p class="spx-score" id="${id("score")}" aria-label="${esc(L.scoreLabel)}"></p>
+      <p class="spx-score" id="${id("score")}" aria-label="${escL(L.scoreLabel)}"></p>
       <section class="spx-panel" id="${id("panel")}" aria-labelledby="${id("q")}"></section>`;
   }
 
