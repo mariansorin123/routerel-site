@@ -240,7 +240,7 @@ R2(config-if)# no shutdown
 <li>R1 răspunde unicast spre 192.168.20.1 (de aceea are nevoie de ruta spre LAN 20).</li>
 <li>R2 livrează răspunsul clientului în LAN 20, pe portul UDP 68.</li>
 </ol>
-<p>Greșeala clasică: <span class="nw">helper-ul</span> pus pe interfața spre server (G0/0/1 la R2). Comanda trebuie să stea acolo unde <strong>ajung <span class="nw">broadcast-urile</span> clienților</strong>.</p>
+<p>Greșeala clasică: <span class="nw">helper-ul</span> pus pe interfața spre server (G0/0/1 la R2). Comanda trebuie să stea acolo unde <strong>ajung <span class="nw">broadcast-urile</span> clienților</strong>. Comanda are și pagina ei, cu un exemplu și greșelile obișnuite: <a href="../../comenzi/ip-helper-address/"><code class="nw">ip <span class="nw">helper-address</span></code></a>.</p>
 <h3 id="relay-in-retele-cu-vlan-uri">Relay în rețele cu&nbsp;<span class="nw">VLAN-uri</span></h3>
 <p>Fiecare VLAN e o subrețea separată, cu propriul domeniu de broadcast. Dacă serverul DHCP e <span class="nw">într-un</span> VLAN de servere, pui <code class="nw">ip <span class="nw">helper-address</span></code> pe <strong>fiecare</strong> interfață de gateway: pe fiecare subinterfață la <span class="nw">router-on-a-stick</span> sau pe fiecare SVI la un switch Layer 3.</p>
 <pre><code class="language-text">D1(config)# interface vlan 30
@@ -297,7 +297,7 @@ S*    0.0.0.0/0 [254/0] via 203.0.113.1
 <td>excluderile și <span class="nw">pool-urile</span> configurate</td>
 </tr>
 </tbody></table></div></div>
-<p>Exemple de ieșire după ce trei <span class="nw">PC-uri</span> din LAN 10 și unul din LAN 20 au primit adrese:</p>
+<p>Exemple de output după ce trei <span class="nw">PC-uri</span> din LAN 10 și unul din LAN 20 au primit adrese:</p>
 <pre><code class="language-text">R1# show ip dhcp binding
 Bindings from all pools not associated with VRF:
 IP address      Client-ID/              Lease expiration        Type       State      Interface
@@ -507,7 +507,7 @@ R1(dhcp-config)# lease 0 4
       
       <section class="related" aria-labelledby="rel-title">
         <h2 id="rel-title">Citește și</h2>
-        <div class="grid grid--2"><a class="card post-card lift" href="../../ghiduri/ospf/"><span class="tagline">Ghid · 16 min</span><h3>OSPF explicat: configurare și depanare OSPFv2&nbsp;(2026)</h3><p>OSPF <span class="nw">single-area</span> pe înțeles: router ID, vecini și stări, DR/BDR, cost, configurare cu network și ip ospf, comenzi show, depanare și exerciții rezolvate.</p></a><a class="card post-card lift" href="../../ghiduri/comenzi-cisco-ios/"><span class="tagline">Ghid · 13 min</span><h3>Comenzile Cisco IOS de bază (fișă pentru&nbsp;CCNA)</h3><p>Fișa comenzilor Cisco IOS de bază pentru CCNA: modurile CLI, configurarea inițială, parole și SSH, interfețe, salvarea configurației, comenzi show și depanare.</p></a></div>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../comenzi/ip-helper-address/"><span class="tagline">Comandă · 5 min</span><h3>ip <span class="nw">helper-address</span>: DHCP relay pe Cisco, pas cu&nbsp;pas</h3><p>Ce face ip <span class="nw">helper-address</span>, unde o pui, un exemplu complet de DHCP relay pe Cisco IOS, cum o verifici și greșelile care lasă <span class="nw">PC-urile</span> fără adresă.</p></a><a class="card post-card lift" href="../../ghiduri/ospf/"><span class="tagline">Ghid · 16 min</span><h3>OSPF explicat: configurare și depanare OSPFv2&nbsp;(2026)</h3><p>OSPF <span class="nw">single-area</span> pe înțeles: router ID, vecini și stări, DR/BDR, cost, configurare cu network și ip ospf, comenzi show, depanare și exerciții rezolvate.</p></a></div>
       </section>
     </article>
   </div>
@@ -520,11 +520,11 @@ R1(dhcp-config)# lease 0 4
         <p>Exersezi CCNA pe telefon: întrebări cu explicații, repetiția greșelilor și simulări de examen. În română și engleză.</p>
       </div>
       <div><h2>Aplicația</h2><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../#cum-functioneaza">Cum funcționează</a></li><li><a href="../../#faq">Întrebări frecvente</a></li></ul></div>
-      <div><h2>Resurse</h2><ul><li><a href="../../ghiduri/">Ghiduri CCNA</a></li><li><a href="../../articole/">Articole CCNA</a></li><li><a href="../../test-ccna/">Test CCNA gratuit</a></li><li><a href="../../tools/">Tools gratuite</a></li><li><a href="../../en/" hreflang="en" lang="en" data-set-lang="en">English</a></li></ul></div>
+      <div><h2>Resurse</h2><ul><li><a href="../../ghiduri/">Ghiduri CCNA</a></li><li><a href="../../articole/">Articole CCNA</a></li><li><a href="../../comenzi/">Comenzi Cisco IOS</a></li><li><a href="../../test-ccna/">Test CCNA gratuit</a></li><li><a href="../../tools/">Tools gratuite</a></li><li><a href="../../en/" hreflang="en" lang="en" data-set-lang="en">English</a></li></ul></div>
       <div><h2>Legal și contact</h2><ul><li><a href="../../privacy">Confidențialitate</a></li><li><a href="../../terms">Termeni de utilizare</a></li><li><a href="../../delete-account">Ștergerea contului</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
     </div>
     <div class="disclaimer">
-      <p>Routerel este o aplicație independentă și nu este afiliată, sponsorizată sau aprobată de Cisco Systems, Inc. Cisco, CCNA și Cisco Networking Academy sunt mărci ale Cisco Systems, Inc.</p>
+      <p>Routerel este o aplicație independentă și nu este afiliată, sponsorizată sau aprobată de Cisco Systems, Inc. Cisco, CCNA și Cisco Networking Academy sunt mărci ale Cisco Systems, Inc.</p>
       <p>© 2026 Routerel</p>
     </div>
   </div>

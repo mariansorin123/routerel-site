@@ -176,6 +176,7 @@ Cu 802.1Q:  | MAC dest. | MAC sursă | Tag 4B | Tip | Date | FCS |
 <li><strong>Schimbă native VLAN de pe VLAN 1</strong> pe un VLAN dedicat, în care nu pui niciun utilizator (de exemplu 999). Asta reduce riscul atacului <strong>double tagging</strong>: un atacator conectat la un port din <span class="nw">VLAN-ul</span> nativ trimite un frame cu două <span class="nw">tag-uri</span>; primul switch îl scoate pe cel exterior (al <span class="nw">VLAN-ului</span> nativ, care pleacă pe trunk fără tag), iar al doilea switch îl citește pe cel interior și livrează <span class="nw">frame-ul</span> <span class="nw">într-un</span> alt VLAN.</li>
 <li><strong>Nu folosi native VLAN pentru date sau management.</strong></li>
 </ol>
+<p>Comanda care îl schimbă, cum o verifici și cum arată un mismatch sunt pe pagina despre <a href="../../comenzi/switchport-trunk-native-vlan/"><code>switchport trunk native vlan</code></a>.</p>
 <h2 id="lista-de-vlan-uri-permise">Lista de <span class="nw">VLAN-uri</span>&nbsp;permise</h2>
 <p>Implicit, un trunk lasă să treacă <strong>toate</strong> <span class="nw">VLAN-urile</span>. E mai sigur și mai curat să permiți doar ce ai nevoie:</p>
 <pre><code class="language-text">S1(config-if)# switchport trunk allowed vlan 10,20,99,999
@@ -333,7 +334,7 @@ S1# copy running-config startup-config
 <td class="tw">modul administrativ și operațional, <span class="nw">VLAN-ul</span> access, native VLAN, <span class="nw">VLAN-ul</span> de voce, dacă negociază</td>
 </tr>
 </tbody></table></div></div>
-<p>Un exemplu de ieșire pentru <span class="nw">trunk-ul</span> configurat mai sus:</p>
+<p>Un exemplu de output pentru <span class="nw">trunk-ul</span> configurat mai sus:</p>
 <pre><code class="language-text">S1# show interfaces trunk
 
 Port        Mode         Encapsulation  Status        Native vlan
@@ -522,7 +523,7 @@ R1(config-if)# no shutdown
       
       <section class="related" aria-labelledby="rel-title">
         <h2 id="rel-title">Citește și</h2>
-        <div class="grid grid--2"><a class="card post-card lift" href="../../ghiduri/dhcp-cisco/"><span class="tagline">Ghid · 16 min</span><h3>Configurare DHCP pe Cisco: server, relay, depanare&nbsp;(2026)</h3><p>DHCPv4 pe Cisco explicat: procesul DORA, porturile UDP 67/68, lease, routerul ca server și client, ip <span class="nw">helper-address</span>, DHCP snooping, depanare și exerciții.</p></a><a class="card post-card lift" href="../../ghiduri/ospf/"><span class="tagline">Ghid · 16 min</span><h3>OSPF explicat: configurare și depanare OSPFv2&nbsp;(2026)</h3><p>OSPF <span class="nw">single-area</span> pe înțeles: router ID, vecini și stări, DR/BDR, cost, configurare cu network și ip ospf, comenzi show, depanare și exerciții rezolvate.</p></a></div>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../comenzi/switchport-trunk-native-vlan/"><span class="tagline">Comandă · 5 min</span><h3>switchport trunk native vlan: ce face și când îl&nbsp;schimbi</h3><p>Ce face switchport trunk native vlan, când schimbi <span class="nw">VLAN-ul</span> nativ, un exemplu complet pe Cisco IOS, cum verifici și cum arată un native VLAN mismatch.</p></a><a class="card post-card lift" href="../../ghiduri/dhcp-cisco/"><span class="tagline">Ghid · 16 min</span><h3>Configurare DHCP pe Cisco: server, relay, depanare&nbsp;(2026)</h3><p>DHCPv4 pe Cisco explicat: procesul DORA, porturile UDP 67/68, lease, routerul ca server și client, ip <span class="nw">helper-address</span>, DHCP snooping, depanare și exerciții.</p></a></div>
       </section>
     </article>
   </div>
@@ -535,11 +536,11 @@ R1(config-if)# no shutdown
         <p>Exersezi CCNA pe telefon: întrebări cu explicații, repetiția greșelilor și simulări de examen. În română și engleză.</p>
       </div>
       <div><h2>Aplicația</h2><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../#cum-functioneaza">Cum funcționează</a></li><li><a href="../../#faq">Întrebări frecvente</a></li></ul></div>
-      <div><h2>Resurse</h2><ul><li><a href="../../ghiduri/">Ghiduri CCNA</a></li><li><a href="../../articole/">Articole CCNA</a></li><li><a href="../../test-ccna/">Test CCNA gratuit</a></li><li><a href="../../tools/">Tools gratuite</a></li><li><a href="../../en/" hreflang="en" lang="en" data-set-lang="en">English</a></li></ul></div>
+      <div><h2>Resurse</h2><ul><li><a href="../../ghiduri/">Ghiduri CCNA</a></li><li><a href="../../articole/">Articole CCNA</a></li><li><a href="../../comenzi/">Comenzi Cisco IOS</a></li><li><a href="../../test-ccna/">Test CCNA gratuit</a></li><li><a href="../../tools/">Tools gratuite</a></li><li><a href="../../en/" hreflang="en" lang="en" data-set-lang="en">English</a></li></ul></div>
       <div><h2>Legal și contact</h2><ul><li><a href="../../privacy">Confidențialitate</a></li><li><a href="../../terms">Termeni de utilizare</a></li><li><a href="../../delete-account">Ștergerea contului</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
     </div>
     <div class="disclaimer">
-      <p>Routerel este o aplicație independentă și nu este afiliată, sponsorizată sau aprobată de Cisco Systems, Inc. Cisco, CCNA și Cisco Networking Academy sunt mărci ale Cisco Systems, Inc.</p>
+      <p>Routerel este o aplicație independentă și nu este afiliată, sponsorizată sau aprobată de Cisco Systems, Inc. Cisco, CCNA și Cisco Networking Academy sunt mărci ale Cisco Systems, Inc.</p>
       <p>© 2026 Routerel</p>
     </div>
   </div>

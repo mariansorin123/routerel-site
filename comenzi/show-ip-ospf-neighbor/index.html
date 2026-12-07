@@ -1,0 +1,216 @@
+<!doctype html>
+<!-- Pagină generată. Nu o edita de mână: vezi tools/site/ (npm run build:guides / npm run sync:tools / npm run build:legal). -->
+<html lang="ro" class="play-soon" data-utm-medium="command" data-utm-campaign="show-ip-ospf-neighbor">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>show ip ospf neighbor: stările și cum citești output-ul</title>
+  <meta name="description" content="Ce înseamnă fiecare coloană din show ip ospf neighbor, stările FULL, 2WAY și EXSTART, rolurile DR și BDR și ce verifici când lipsește un vecin.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://routerel.app/comenzi/show-ip-ospf-neighbor/">
+  <link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-ip-ospf-neighbor/">
+  <link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-ip-ospf-neighbor/">
+  <link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-ip-ospf-neighbor/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Routerel">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="show ip ospf neighbor: stările și cum citești output-ul">
+  <meta property="og:description" content="Ce înseamnă fiecare coloană din show ip ospf neighbor, stările FULL, 2WAY și EXSTART, rolurile DR și BDR și ce verifici când lipsește un vecin.">
+  <meta property="og:url" content="https://routerel.app/comenzi/show-ip-ospf-neighbor/">
+  <meta property="og:image" content="https://routerel.app/assets/og-ro.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Routerel: mascota puiul de router și numele aplicației">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="show ip ospf neighbor: stările și cum citești output-ul">
+  <meta name="twitter:description" content="Ce înseamnă fiecare coloană din show ip ospf neighbor, stările FULL, 2WAY și EXSTART, rolurile DR și BDR și ce verifici când lipsește un vecin.">
+  <meta name="twitter:image" content="https://routerel.app/assets/og-ro.png">
+  <meta property="article:published_time" content="2026-12-01">
+  <meta property="article:modified_time" content="2026-12-01">
+  <meta name="routerel:updated" content="2026-12-01">
+  <link rel="preload" href="../../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/roboto-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css">
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("routerel-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}setTimeout(function(){if(!window.__rtl)d.classList.remove("js")},4000)})(document.documentElement)</script>
+  <script src="../../assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://routerel.app/comenzi/show-ip-ospf-neighbor/#article","headline":"show ip ospf neighbor: stările și cum citești output-ul","description":"Ce înseamnă fiecare coloană din show ip ospf neighbor, stările FULL, 2WAY și EXSTART, rolurile DR și BDR și ce verifici când lipsește un vecin.","inLanguage":"ro","datePublished":"2026-12-01","dateModified":"2026-12-01","keywords":"show ip ospf neighbor, stări vecini OSPF, OSPF 2WAY DROTHER, OSPF FULL/DR, comenzi show Cisco IOS, OSPF EXSTART","author":{"@type":"Organization","name":"Routerel","url":"https://routerel.app/"},"publisher":{"@type":"Organization","name":"Routerel","logo":{"@type":"ImageObject","url":"https://routerel.app/assets/icon-512.png"}},"image":"https://routerel.app/assets/og-ro.png","mainEntityOfPage":"https://routerel.app/comenzi/show-ip-ospf-neighbor/","isPartOf":{"@id":"https://routerel.app/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Acasă","item":"https://routerel.app/"},{"@type":"ListItem","position":2,"name":"Comenzi","item":"https://routerel.app/comenzi/"},{"@type":"ListItem","position":3,"name":"show ip ospf neighbor: stările și cum citești output-ul","item":"https://routerel.app/comenzi/show-ip-ospf-neighbor/"}]},{"@type":"FAQPage","@id":"https://routerel.app/comenzi/show-ip-ospf-neighbor/#faq","inLanguage":"ro","mainEntity":[{"@type":"Question","name":"Ce înseamnă FULL/DR la OSPF?","acceptedAnswer":{"@type":"Answer","text":"FULL înseamnă că adiacența e completă și cele două routere au aceeași bază de date. Partea de după „/” e rolul vecinului pe segmentul acela, deci FULL/DR înseamnă că vecinul e DR, nu routerul pe care scrii comanda."}},{"@type":"Question","name":"Starea 2WAY e o problemă?","acceptedAnswer":{"@type":"Answer","text":"Nu între două routere DROTHER de pe același segment Ethernet: se opresc la 2WAY și ajung FULL doar cu DR-ul și cu BDR-ul. E o problemă dacă toți vecinii sunt în 2WAY și segmentul nu are DR, adică atunci când toate routerele au prioritatea 0."}},{"@type":"Question","name":"De ce show ip ospf neighbor nu afișează nimic?","acceptedAnswer":{"@type":"Answer","text":"Fie routerul nu trimite Hello-uri pe interfață (nicio comandă network nu se potrivește sau interfața e pasivă), fie cele două capete nu își acceptă Hello-urile: zonă diferită, hello sau dead interval diferit, rețea sau mască diferită."}},{"@type":"Question","name":"Ce este Dead Time în show ip ospf neighbor?","acceptedAnswer":{"@type":"Answer","text":"Timpul rămas până când vecinul e declarat căzut. Pornește din nou de la dead interval (40 de secunde, implicit, pe Ethernet) la fiecare Hello primit, deci n-ar trebui să ajungă aproape de zero."}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rtl-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#2f6bff"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs></svg>
+<a class="skip-link" href="#main">Sari la conținut</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../../" aria-label="Routerel, acasă"><img src="../../assets/icon-96.webp" alt="" width="36" height="36"><span>Routerel</span></a>
+    <nav class="main-nav" aria-label="Principal"><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../ghiduri/">Ghiduri</a></li><li><a href="../../articole/">Articole</a></li><li><a href="../../tools/">Tools</a></li><li><a href="../../#faq">FAQ</a></li></ul></nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Limba"><span aria-current="true" lang="ro">RO</span><a href="../../en/commands/show-ip-ospf-neighbor/" hreflang="en" lang="en" title="English">EN</a></div>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Schimbă tema"><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+      <a class="btn btn--sm header-cta" data-play data-soon-href="../../#preturi" href="../../#preturi"><span data-when="live">Încearcă gratuit</span><span data-when="soon">Vezi prețurile</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-nav" aria-label="Meniu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Principal" hidden>
+    <div class="container"><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../ghiduri/">Ghiduri</a></li><li><a href="../../articole/">Articole</a></li><li><a href="../../tools/">Tools</a></li><li><a href="../../#faq">FAQ</a></li></ul></div>
+  </nav>
+</header>
+<main id="main">
+  <div class="container section section--tight">
+    <article class="prose">
+      <nav class="crumbs" aria-label="Firimituri"><ol><li><a href="../../">Acasă</a></li><li><a href="../../comenzi/">Comenzi</a></li><li><span aria-current="page">show ip ospf neighbor: stările și cum citești <span class="nw">output-ul</span></span></li></ol></nav>
+      <p class="eyebrow">Comandă Cisco IOS</p>
+      <h1><span class="cmd-h">show ip ospf neighbor:</span> stările și cum citești&nbsp;<span class="nw">output-ul</span></h1>
+      <div class="article-meta">
+        <span class="avatar"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><circle cx="23" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="24" cy="31.5" r="3" fill="#1a1d24"/><circle cx="41" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="42" cy="31.5" r="3" fill="#1a1d24"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg></span>
+        <span>Echipa Routerel</span><span aria-hidden="true">·</span>
+        <span>Actualizat: <time datetime="2026-12-01">1 decembrie 2026</time></span><span aria-hidden="true">·</span>
+        <span>5 min de citit</span>
+      </div>
+      <div class="ref-card ref-card--cmd"><p class="ref-label">Sintaxa</p><pre class="ref-code"><code><span class="nw">show</span> <span class="nw">ip</span> <span class="nw">ospf</span> <span class="nw">neighbor</span> <span class="nw">[interface]</span> <span class="nw">[detail]</span></code></pre><dl class="ref-meta"><div><dt>Mod</dt><dd>User EXEC sau privileged EXEC (<code class="nw">R1&gt;</code> sau <code class="nw">R1#</code>)</dd></div><div><dt>Ce face</dt><dd>Arată vecinii OSPF ai routerului, până unde a ajuns adiacența cu fiecare și rolul fiecărui vecin (DR, BDR sau DROTHER)</dd></div><div><dt>Subiect CCNA</dt><dd>OSPF (CCNA 3 · CEN)</dd></div><div><dt>În simulator</dt><dd>Da, în laboratorul „OSPF: PC1 nu ajunge la PC2”</dd></div></dl></div>
+      <p class="lead"><code class="nw">show ip ospf neighbor</code> e prima comandă pe care o dai când lipsește o rută OSPF. Arată routerele pe care <span class="nw">le-a</span> auzit routerul tău, până unde a ajuns adiacența cu fiecare și ce rol are fiecare vecin pe segment. Cele mai multe probleme OSPF se văd aici, fie ca un rând lipsă, fie ca o stare greșită.</p>
+      <nav class="toc toc--fold" aria-labelledby="toc-title"><h2 id="toc-title">Cuprins</h2><button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc-list"><span class="toc-toggle-t">Cuprins</span> <span class="toc-toggle-n">5 secțiuni</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ol id="toc-list"><li><a href="#ce-arata-fiecare-coloana">Ce arată fiecare coloană</a></li><li><a href="#exemplu-complet">Exemplu complet</a></li><li><a href="#ce-inseamna-starile">Ce înseamnă stările</a></li><li><a href="#vecinul-lipseste-ce-verifici">Vecinul lipsește: ce verifici</a></li><li><a href="#intrebari-frecvente">Întrebări frecvente</a></li></ol></nav>
+<h2 id="ce-arata-fiecare-coloana">Ce arată fiecare&nbsp;coloană</h2>
+<ul>
+<li><strong>Neighbor ID</strong> e router <span class="nw">ID-ul</span> vecinului. Arată ca o adresă IP, dar nu trebuie să fie o adresă de pe legătura aceea.</li>
+<li><strong>Pri</strong> e prioritatea OSPF a vecinului pe segment (implicit 1; cu 0 nu devine niciodată DR sau BDR).</li>
+<li><strong>State</strong> are două părți: până unde a ajuns adiacența și, după „/”, rolul <strong>vecinului</strong> (DR, BDR sau DROTHER).</li>
+<li><strong>Dead Time</strong> scade de la dead interval și pornește din nou la fiecare Hello primit. Implicit, pe Ethernet, <span class="nw">Hello-urile</span> vin la 10 secunde, iar dead interval e 40.</li>
+<li><strong>Address</strong> e adresa IP a vecinului pe legătură.</li>
+<li><strong>Interface</strong> e interfața ta, cea pe care a fost auzit vecinul.</li>
+</ul>
+<h2 id="exemplu-complet">Exemplu complet</h2>
+<p>Patru routere sunt pe același switch, în zona 0. R1 are prioritatea 200 și R2 are 100, deci R1 devine DR, iar R2 devine BDR. R3 și R4 rămân cu prioritatea implicită, 1.</p>
+<figure class="topology"><div class="topology-frame"><svg class="topology-svg" xmlns="http://www.w3.org/2000/svg" viewBox="-30.1 -52 280.3 406" width="280" height="406" style="--topo-w:280" role="img" aria-labelledby="topo-1-t topo-1-d"><title id="topo-1-t">Patru routere OSPF pe același segment, 10.0.0.0/24</title><desc id="topo-1-d">Echipamente: R1, DR; R2, BDR; SW1; R3, DROTHER; R4, DROTHER. Legături: R1 G0/0 .1 spre SW1; R2 G0/0 .2 spre SW1; R3 G0/0 .3 spre SW1; R4 G0/0 .4 spre SW1.</desc><line class="tl" x1="0" y1="0" x2="110" y2="150" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><line class="tl" x1="220" y1="0" x2="110" y2="150" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><line class="tl" x1="0" y1="300" x2="110" y2="150" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><line class="tl" x1="220" y1="300" x2="110" y2="150" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><g class="tk"><rect x="4.9" y="36" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="33" y="49" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/0 .1</text></g><g class="tk"><rect x="158.9" y="36" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="187" y="49" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/0 .2</text></g><g class="tk"><rect x="4.9" y="246" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="33" y="259" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/0 .3</text></g><g class="tk"><rect x="158.9" y="246" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="187" y="259" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/0 .4</text></g><g class="tnode"><g transform="translate(0,0)"><ellipse cx="0" cy="6" rx="18" ry="6" class="ti-dk" fill="#1f4fd1"/><rect x="-18" y="-4" width="36" height="10" class="ti-dk" fill="#1f4fd1"/><ellipse cx="0" cy="-4" rx="18" ry="6" class="ti-br" fill="#2f6bff"/><path d="M-8 -4h16M0 -8v8" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="0" y="-35" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">R1</text><text class="ta" x="0" y="-21" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">DR</text></g><g class="tnode"><g transform="translate(220,0)"><ellipse cx="0" cy="6" rx="18" ry="6" class="ti-dk" fill="#1f4fd1"/><rect x="-18" y="-4" width="36" height="10" class="ti-dk" fill="#1f4fd1"/><ellipse cx="0" cy="-4" rx="18" ry="6" class="ti-br" fill="#2f6bff"/><path d="M-8 -4h16M0 -8v8" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="220" y="-35" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">R2</text><text class="ta" x="220" y="-21" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">BDR</text></g><g class="tnode"><g transform="translate(110,150)"><rect x="-21" y="-10" width="42" height="20" rx="5" class="ti-br" fill="#2f6bff"/><path d="M-12 -3h22l-4 -3M12 3h-22l4 3" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="139" y="153" text-anchor="start" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">SW1</text></g><g class="tnode"><g transform="translate(0,300)"><ellipse cx="0" cy="6" rx="18" ry="6" class="ti-dk" fill="#1f4fd1"/><rect x="-18" y="-4" width="36" height="10" class="ti-dk" fill="#1f4fd1"/><ellipse cx="0" cy="-4" rx="18" ry="6" class="ti-br" fill="#2f6bff"/><path d="M-8 -4h16M0 -8v8" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="0" y="329" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">R3</text><text class="ta" x="0" y="343" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">DROTHER</text></g><g class="tnode"><g transform="translate(220,300)"><ellipse cx="0" cy="6" rx="18" ry="6" class="ti-dk" fill="#1f4fd1"/><rect x="-18" y="-4" width="36" height="10" class="ti-dk" fill="#1f4fd1"/><ellipse cx="0" cy="-4" rx="18" ry="6" class="ti-br" fill="#2f6bff"/><path d="M-8 -4h16M0 -8v8" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="220" y="329" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">R4</text><text class="ta" x="220" y="343" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">DROTHER</text></g></svg></div><figcaption>Patru routere OSPF pe același segment, 10.0.0.0/24</figcaption></figure>
+<p>Pe R1:</p>
+<pre><code>R1(config)# interface g0/0
+R1(config-if)# ip address 10.0.0.1 255.255.255.0
+R1(config-if)# ip ospf priority 200
+R1(config-if)# no shutdown
+R1(config-if)# exit
+R1(config)# router ospf 1
+R1(config-router)# router-id 1.1.1.1
+R1(config-router)# network 10.0.0.0 0.0.0.255 area 0
+</code></pre>
+<p>Celelalte trei au aceleași comenzi, cu adresa, router <span class="nw">ID-ul</span> și prioritatea lor. Iată ce vede R3:</p>
+<pre><code>R3# show ip ospf neighbor
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+1.1.1.1         200   FULL/DR         00:00:39    10.0.0.1        GigabitEthernet0/0
+2.2.2.2         100   FULL/BDR        00:00:39    10.0.0.2        GigabitEthernet0/0
+4.4.4.4           1   2WAY/DROTHER    00:00:39    10.0.0.4        GigabitEthernet0/0
+</code></pre>
+<p>Iar R1, care e DR, e FULL cu toate:</p>
+<pre><code>R1# show ip ospf neighbor
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2         100   FULL/BDR        00:00:39    10.0.0.2        GigabitEthernet0/0
+3.3.3.3           1   FULL/DROTHER    00:00:39    10.0.0.3        GigabitEthernet0/0
+4.4.4.4           1   FULL/DROTHER    00:00:39    10.0.0.4        GigabitEthernet0/0
+</code></pre>
+<p>R3 și R4 rămân în 2WAY unul cu celălalt, pentru că niciunul nu e DR sau BDR. Pentru ele e starea finală, nu o problemă.</p>
+<aside class="cta-inline" aria-label="Routerel în Google Play"><img src="../../assets/icon-96.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><p><strong>Exersează OSPF pe telefon.</strong> 90+ întrebări cu explicații și 5 laboratoare de depanare în simulatorul de&nbsp;rețea.</p><a class="cta-inline-link" data-play data-soon-href="../../" href="../../"><span data-when="live">Descarcă din Google&nbsp;Play</span><span data-when="soon">Routerel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="cta-inline-ios">Deocamdată doar pe Android.</p></aside>
+<h2 id="ce-inseamna-starile">Ce înseamnă&nbsp;stările</h2>
+<div class="table-scroll"><p class="table-hint" aria-hidden="true">glisează<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p><div class="table-wrap" role="region" tabindex="0" aria-label="Tabel (se derulează pe orizontală)"><table>
+<thead>
+<tr>
+<th>Starea</th>
+<th>Ce îți spune</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code class="nw">FULL/DR</code> sau <code class="nw">FULL/BDR</code></td>
+<td class="tw">adiacența e completă, iar vecinul e DR sau BDR</td>
+</tr>
+<tr>
+<td><code class="nw">FULL/DROTHER</code></td>
+<td class="tw">completă, văzută de pe DR sau BDR; vecinul nu are niciunul dintre roluri</td>
+</tr>
+<tr>
+<td><code class="nw"><span class="nw">FULL/</span>  <span class="nw">-</span></code></td>
+<td class="tw">completă pe o legătură <span class="nw">point-to-point</span>, care nu are DR</td>
+</tr>
+<tr>
+<td><code class="nw">2WAY/DROTHER</code></td>
+<td>normală între două routere DROTHER</td>
+</tr>
+<tr>
+<td><code class="nw">INIT</code></td>
+<td class="tw">auzi vecinul, dar <span class="nw">Hello-ul</span> lui nu te conține încă: dacă rămâne așa, <span class="nw">Hello-urile</span> tale nu ajung la el</td>
+</tr>
+<tr>
+<td><code class="nw">EXSTART</code> sau <code class="nw">EXCHANGE</code></td>
+<td class="tw">la EXSTART vecinii stabilesc cine conduce schimbul (master/slave), la EXCHANGE își trimit rezumatele bazelor de date; dacă rămâne aici, verifică <span class="nw">MTU-ul</span> la ambele capete</td>
+</tr>
+<tr>
+<td><code class="nw">LOADING</code></td>
+<td>se cer ultimele detalii care lipsesc</td>
+</tr>
+</tbody></table></div></div>
+<p>Așa arată un MTU diferit. Legătura dintre R1 și R2 e directă, iar R2 are pe ea <code class="nw">ip mtu 1400</code>:</p>
+<pre><code>R1# show ip ospf neighbor
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2           1   EXCHANGE/DR     00:00:40    10.0.0.2        GigabitEthernet0/0
+</code></pre>
+<pre><code>R2# show ip ospf neighbor
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+1.1.1.1           1   EXSTART/BDR     00:00:39    10.0.0.1        GigabitEthernet0/0
+</code></pre>
+<h2 id="vecinul-lipseste-ce-verifici">Vecinul lipsește: ce&nbsp;verifici</h2>
+<ul>
+<li><strong><span class="nw">Ping-ul</span> merge, dar vecinul nu apare.</strong> Compară timerele și zona la ambele capete cu <code>show ip ospf interface g0/0</code>. Cu un hello interval diferit, cele două routere se ignoră. Aici R1 are Hello 10, iar R2 are Hello 5 (fragmente):</li>
+</ul>
+<pre><code>R1# show ip ospf interface g0/0
+  ...
+  Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5
+</code></pre>
+<pre><code>R2# show ip ospf interface g0/0
+  ...
+  Timer intervals configured, Hello 5, Dead 20, Wait 20, Retransmit 5
+</code></pre>
+<ul>
+<li><strong>OSPF nu rulează pe interfață.</strong> Dacă interfața nu apare în <code>show ip ospf interface brief</code>, nicio comandă <code class="nw">network</code> nu se potrivește cu adresa ei.</li>
+<li><strong>Interfața e pasivă.</strong> Își anunță rețeaua, dar nu trimite <span class="nw">Hello-uri</span>, deci acolo nu se formează vecini. O cauți în <code class="nw">show ip protocols</code>.</li>
+<li><strong>Rețea sau mască diferită</strong> la cele două capete ale unei legături Ethernet.</li>
+<li><strong>Toți vecinii sunt în 2WAY și nu există DR.</strong> Toate routerele de pe segment au prioritatea 0; măcar unul are nevoie de o valoare mai mare.</li>
+<li><strong><span class="nw">DR-ul</span> e alt router decât voiai.</strong> Alegerea nu se reface singură: o prioritate mai mare contează abia la următoarea alegere, de exemplu după <code class="nw">clear ip ospf process</code> pe <span class="nw">DR-ul</span> și <span class="nw">BDR-ul</span> de acum.</li>
+</ul>
+<p>Tot subiectul e în <a href="../../ghiduri/ospf/">ghidul despre OSPF</a>.</p>
+<div class="cta-box cta-box--article cta-play has-qr"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><path d="M19 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M37 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle cx="15" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle cx="49" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg><div class="cta-main"><h3>Exersează <code class="nw">show ip ospf neighbor</code> în&nbsp;simulator</h3><p>5 laboratoare de depanare în simulatorul de rețea din Routerel, printre ele unul unde două routere își răspund la ping, dar nu devin vecine OSPF până nu repari configurația, plus 90+ întrebări despre OSPF, fiecare explicată imediat după&nbsp;răspuns.</p><div class="cta-get"><div class="cta-android"><a class="play" data-play data-soon-href="../../" href="../../"><svg viewBox="0 0 26 28" aria-hidden="true" focusable="false"><path d="M3 2.6v22.8c0 1.2 1.3 1.9 2.3 1.3l19.4-11.4c1-.6 1-2 0-2.6L5.3 1.3C4.3.7 3 1.4 3 2.6z" fill="url(#rtl-play)"/><path d="M3 2.6v22.8c0 .5.2.9.5 1.1L15 14 3.5 1.5c-.3.2-.5.6-.5 1.1z" fill="#fff" opacity=".18"/></svg><span><small data-when="live">Descarcă din</small><small data-when="soon">În curând pe</small><strong>Google Play</strong></span></a><p class="cta-trial" data-when="live">7 zile gratuite pentru abonații&nbsp;noi</p></div><p class="cta-ios">Deocamdată doar pe Android. Ghidurile și <span class="nw">tool-urile</span> gratuite de pe site merg și pe iPhone.</p></div></div><figure class="cta-qr"><img src="../../assets/qr/command-show-ip-ospf-neighbor.svg" width="132" height="132" alt="Cod QR spre Routerel în Google Play" loading="lazy" decoding="async"><figcaption>Scanează cu<br>telefonul Android</figcaption></figure></div><h2 id="intrebari-frecvente">Întrebări frecvente</h2>
+<div class="faq faq--article"><details><summary><span class="q">Ce înseamnă FULL/DR la OSPF?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>FULL înseamnă că adiacența e completă și cele două routere au aceeași bază de date. Partea de după „/” e rolul vecinului pe segmentul acela, deci FULL/DR înseamnă că vecinul e DR, nu routerul pe care scrii comanda.</p></div></details><details><summary><span class="q">Starea 2WAY e o problemă?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Nu între două routere DROTHER de pe același segment Ethernet: se opresc la 2WAY și ajung FULL doar cu <span class="nw">DR-ul</span> și cu <span class="nw">BDR-ul</span>. E o problemă dacă toți vecinii sunt în 2WAY și segmentul nu are DR, adică atunci când toate routerele au prioritatea 0.</p></div></details><details><summary><span class="q">De ce <code class="nw">show ip ospf neighbor</code> nu afișează nimic?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Fie routerul nu trimite <span class="nw">Hello-uri</span> pe interfață (nicio comandă network nu se potrivește sau interfața e pasivă), fie cele două capete nu își acceptă <span class="nw">Hello-urile</span>: zonă diferită, hello sau dead interval diferit, rețea sau mască diferită.</p></div></details><details><summary><span class="q">Ce este Dead Time în <code class="nw">show ip ospf neighbor</code>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Timpul rămas până când vecinul e declarat căzut. Pornește din nou de la dead interval (40 de secunde, implicit, pe Ethernet) la fiecare Hello primit, deci <span class="nw">n-ar</span> trebui să ajungă aproape de zero.</p></div></details></div>
+      
+      <section class="related" aria-labelledby="rel-title">
+        <h2 id="rel-title">Citește și</h2>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../ghiduri/ospf/"><span class="tagline">Ghid · 16 min</span><h3>OSPF explicat: configurare și depanare OSPFv2&nbsp;(2026)</h3><p>OSPF <span class="nw">single-area</span> pe înțeles: router ID, vecini și stări, DR/BDR, cost, configurare cu network și ip ospf, comenzi show, depanare și exerciții rezolvate.</p></a><a class="card post-card lift" href="../../ghiduri/comenzi-cisco-ios/"><span class="tagline">Ghid · 13 min</span><h3>Comenzile Cisco IOS de bază (fișă pentru&nbsp;CCNA)</h3><p>Fișa comenzilor Cisco IOS de bază pentru CCNA: modurile CLI, configurarea inițială, parole și SSH, interfețe, salvarea configurației, comenzi show și depanare.</p></a></div>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="../../"><img src="../../assets/icon-96.webp" alt="" width="36" height="36" loading="lazy"><span>Routerel</span></a>
+        <p>Exersezi CCNA pe telefon: întrebări cu explicații, repetiția greșelilor și simulări de examen. În română și engleză.</p>
+      </div>
+      <div><h2>Aplicația</h2><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../#cum-functioneaza">Cum funcționează</a></li><li><a href="../../#faq">Întrebări frecvente</a></li></ul></div>
+      <div><h2>Resurse</h2><ul><li><a href="../../ghiduri/">Ghiduri CCNA</a></li><li><a href="../../articole/">Articole CCNA</a></li><li><a href="../../comenzi/">Comenzi Cisco IOS</a></li><li><a href="../../test-ccna/">Test CCNA gratuit</a></li><li><a href="../../tools/">Tools gratuite</a></li><li><a href="../../en/" hreflang="en" lang="en" data-set-lang="en">English</a></li></ul></div>
+      <div><h2>Legal și contact</h2><ul><li><a href="../../privacy">Confidențialitate</a></li><li><a href="../../terms">Termeni de utilizare</a></li><li><a href="../../delete-account">Ștergerea contului</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      <p>Routerel este o aplicație independentă și nu este afiliată, sponsorizată sau aprobată de Cisco Systems, Inc. Cisco, CCNA și Cisco Networking Academy sunt mărci ale Cisco Systems, Inc.</p>
+      <p>© 2026 Routerel</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

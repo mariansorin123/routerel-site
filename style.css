@@ -747,7 +747,7 @@ html.is-ios .cta-inline .cta-inline-ios { display: block; }
 .toc ol { margin: 0; padding-left: 1.2em; }
 .toc a { font-weight: 800; text-decoration: none; }
 .toc a:hover { text-decoration: underline; }
-.prose pre { background: var(--code-bg); color: var(--code-fg); padding: 16px 18px; border-radius: 16px; overflow-x: auto; font-size: 0.9rem; line-height: 1.6; margin: 0 0 1.3em; }
+.prose pre { background: var(--code-bg); color: var(--code-fg); padding: 16px; border-radius: 16px; overflow-x: auto; font-size: 0.9rem; line-height: 1.6; margin: 0 0 1.3em; }
 .prose :not(pre) > code { background: var(--surface2); color: var(--ink-strong); padding: 0.1em 0.4em; border-radius: 6px; font-size: 0.9em; }
 .prose figure { margin: 1.6em 0; }
 .prose figure img { border-radius: 18px; border: 2px solid var(--line); }
@@ -1537,6 +1537,8 @@ summary .sim-soon { margin-right: auto; }
 .offer-alt .checklist svg { width: 20px; height: 20px; }
 
 /* ---------- Pagini de comandă și de eroare (previzualizare; tools/site/build-drafts.mjs): fișa de sus ---------- */
+/* comanda din titlu: stă întreagă pe un rând dacă încape; altfel se rupe la spații */
+.cmd-h { display: inline-block; }
 .ref-card { margin: 0 0 1.6em; padding: 16px; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 18px; background: var(--surface); }
 .prose .ref-card .ref-label { margin: 0 0 8px; font-size: 0.78rem; font-weight: 900; letter-spacing: 0.07em; text-transform: uppercase; color: var(--tag-ink, var(--muted)); }
 .prose .ref-card pre.ref-code { margin: 0; white-space: pre-wrap; overflow-wrap: normal; font-size: 0.95rem; }

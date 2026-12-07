@@ -1,0 +1,164 @@
+<!doctype html>
+<!-- Pagină generată. Nu o edita de mână: vezi tools/site/ (npm run build:guides / npm run sync:tools / npm run build:legal). -->
+<html lang="ro" class="play-soon" data-utm-medium="command" data-utm-campaign="switchport-trunk-native-vlan">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>switchport trunk native vlan: ce face și când îl schimbi</title>
+  <meta name="description" content="Ce face switchport trunk native vlan, când schimbi VLAN-ul nativ, un exemplu complet pe Cisco IOS, cum verifici și cum arată un native VLAN mismatch.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://routerel.app/comenzi/switchport-trunk-native-vlan/">
+  <link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/switchport-trunk-native-vlan/">
+  <link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/switchport-trunk-native-vlan/">
+  <link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/switchport-trunk-native-vlan/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Routerel">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="switchport trunk native vlan: ce face și când îl schimbi">
+  <meta property="og:description" content="Ce face switchport trunk native vlan, când schimbi VLAN-ul nativ, un exemplu complet pe Cisco IOS, cum verifici și cum arată un native VLAN mismatch.">
+  <meta property="og:url" content="https://routerel.app/comenzi/switchport-trunk-native-vlan/">
+  <meta property="og:image" content="https://routerel.app/assets/og-ro.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Routerel: mascota puiul de router și numele aplicației">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="switchport trunk native vlan: ce face și când îl schimbi">
+  <meta name="twitter:description" content="Ce face switchport trunk native vlan, când schimbi VLAN-ul nativ, un exemplu complet pe Cisco IOS, cum verifici și cum arată un native VLAN mismatch.">
+  <meta name="twitter:image" content="https://routerel.app/assets/og-ro.png">
+  <meta property="article:published_time" content="2026-12-01">
+  <meta property="article:modified_time" content="2026-12-01">
+  <meta name="routerel:updated" content="2026-12-01">
+  <link rel="preload" href="../../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/roboto-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css">
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("routerel-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}setTimeout(function(){if(!window.__rtl)d.classList.remove("js")},4000)})(document.documentElement)</script>
+  <script src="../../assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://routerel.app/comenzi/switchport-trunk-native-vlan/#article","headline":"switchport trunk native vlan: ce face și când îl schimbi","description":"Ce face switchport trunk native vlan, când schimbi VLAN-ul nativ, un exemplu complet pe Cisco IOS, cum verifici și cum arată un native VLAN mismatch.","inLanguage":"ro","datePublished":"2026-12-01","dateModified":"2026-12-01","keywords":"switchport trunk native vlan, native VLAN, VLAN nativ Cisco, native VLAN mismatch, trunk 802.1Q, Spanning Tree PVID inconsistent","author":{"@type":"Organization","name":"Routerel","url":"https://routerel.app/"},"publisher":{"@type":"Organization","name":"Routerel","logo":{"@type":"ImageObject","url":"https://routerel.app/assets/icon-512.png"}},"image":"https://routerel.app/assets/og-ro.png","mainEntityOfPage":"https://routerel.app/comenzi/switchport-trunk-native-vlan/","isPartOf":{"@id":"https://routerel.app/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Acasă","item":"https://routerel.app/"},{"@type":"ListItem","position":2,"name":"Comenzi","item":"https://routerel.app/comenzi/"},{"@type":"ListItem","position":3,"name":"switchport trunk native vlan: ce face și când îl schimbi","item":"https://routerel.app/comenzi/switchport-trunk-native-vlan/"}]},{"@type":"FAQPage","@id":"https://routerel.app/comenzi/switchport-trunk-native-vlan/#faq","inLanguage":"ro","mainEntity":[{"@type":"Question","name":"Care e VLAN-ul nativ implicit pe un switch Cisco?","acceptedAnswer":{"@type":"Answer","text":"VLAN 1, pe fiecare port trunk. Până îl schimbi, frame-urile fără tag de pe trunk aparțin VLAN-ului 1."}},{"@type":"Question","name":"VLAN-ul nativ trebuie să fie același la ambele capete ale trunk-ului?","acceptedAnswer":{"@type":"Answer","text":"Da. Comanda ține de un singur port, deci o scrii pe ambele switch-uri. Dacă cele două capete diferă, frame-urile trimise fără tag dintr-un VLAN ar ajunge în alt VLAN, așa că Spanning Tree blochează acele VLAN-uri pe legătură."}},{"@type":"Question","name":"VLAN-ul nativ poate fi și VLAN-ul de management?","acceptedAnswer":{"@type":"Answer","text":"E mai sigur să fie separate: alegi ca nativ un VLAN nefolosit, fără porturi de utilizatori, iar utilizatorii și managementul rămân în VLAN-uri cu tag."}},{"@type":"Question","name":"Cum revin la VLAN-ul nativ implicit?","acceptedAnswer":{"@type":"Answer","text":"Scrii no switchport trunk native vlan pe portul trunk. VLAN-ul nativ revine la VLAN 1; o faci la ambele capete."}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rtl-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#2f6bff"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs></svg>
+<a class="skip-link" href="#main">Sari la conținut</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../../" aria-label="Routerel, acasă"><img src="../../assets/icon-96.webp" alt="" width="36" height="36"><span>Routerel</span></a>
+    <nav class="main-nav" aria-label="Principal"><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../ghiduri/">Ghiduri</a></li><li><a href="../../articole/">Articole</a></li><li><a href="../../tools/">Tools</a></li><li><a href="../../#faq">FAQ</a></li></ul></nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Limba"><span aria-current="true" lang="ro">RO</span><a href="../../en/commands/switchport-trunk-native-vlan/" hreflang="en" lang="en" title="English">EN</a></div>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Schimbă tema"><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+      <a class="btn btn--sm header-cta" data-play data-soon-href="../../#preturi" href="../../#preturi"><span data-when="live">Încearcă gratuit</span><span data-when="soon">Vezi prețurile</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-nav" aria-label="Meniu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Principal" hidden>
+    <div class="container"><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../ghiduri/">Ghiduri</a></li><li><a href="../../articole/">Articole</a></li><li><a href="../../tools/">Tools</a></li><li><a href="../../#faq">FAQ</a></li></ul></div>
+  </nav>
+</header>
+<main id="main">
+  <div class="container section section--tight">
+    <article class="prose">
+      <nav class="crumbs" aria-label="Firimituri"><ol><li><a href="../../">Acasă</a></li><li><a href="../../comenzi/">Comenzi</a></li><li><span aria-current="page">switchport trunk native vlan: ce face și când îl schimbi</span></li></ol></nav>
+      <p class="eyebrow">Comandă Cisco IOS</p>
+      <h1><span class="cmd-h">switchport trunk native vlan:</span> ce face și când îl&nbsp;schimbi</h1>
+      <div class="article-meta">
+        <span class="avatar"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><circle cx="23" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="24" cy="31.5" r="3" fill="#1a1d24"/><circle cx="41" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="42" cy="31.5" r="3" fill="#1a1d24"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg></span>
+        <span>Echipa Routerel</span><span aria-hidden="true">·</span>
+        <span>Actualizat: <time datetime="2026-12-01">1 decembrie 2026</time></span><span aria-hidden="true">·</span>
+        <span>5 min de citit</span>
+      </div>
+      <div class="ref-card ref-card--cmd"><p class="ref-label">Sintaxa</p><pre class="ref-code"><code><span class="nw">switchport</span> <span class="nw">trunk</span> <span class="nw">native</span> <span class="nw">vlan</span> <span class="nw">vlan-id</span></code></pre><dl class="ref-meta"><div><dt>Mod</dt><dd>Configurarea interfeței (<code class="nw">SW1(<span class="nw">config-if</span>)#</code>), pe portul trunk, la ambele capete ale legăturii</dd></div><div><dt>Ce face</dt><dd>Alege <span class="nw">VLAN-ul</span> ale cărui <span class="nw">frame-uri</span> circulă fără tag pe un trunk 802.1Q (implicit VLAN 1)</dd></div><div><dt>Subiect CCNA</dt><dd><span class="nw">VLAN-uri</span> și <span class="nw">trunk-uri</span> (CCNA 2 · IEN)</dd></div><div><dt>În simulator</dt><dd>Da, în laboratorul „Managementul lui SW2 nu răspunde”</dd></div></dl></div>
+      <p class="lead">Un trunk 802.1Q duce mai multe <span class="nw">VLAN-uri</span> pe un singur cablu și pune tag pe <span class="nw">frame-uri</span>, în afară de cele <span class="nw">dintr-un</span> singur VLAN: <strong><span class="nw">VLAN-ul</span> nativ</strong> (native VLAN). Cu <code>switchport trunk native vlan</code> alegi care e acela. Implicit e VLAN 1, iar cele două capete ale <span class="nw">trunk-ului</span> trebuie să aibă aceeași valoare.</p>
+      <nav class="toc toc--fold" aria-labelledby="toc-title"><h2 id="toc-title">Cuprins</h2><button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc-list"><span class="toc-toggle-t">Cuprins</span> <span class="toc-toggle-n">6 secțiuni</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ol id="toc-list"><li><a href="#ce-face-comanda">Ce face comanda</a></li><li><a href="#exemplu-complet">Exemplu complet</a></li><li><a href="#cum-verifici">Cum verifici</a></li><li><a href="#cum-arata-un-mismatch">Cum arată un mismatch</a></li><li><a href="#greseli-frecvente">Greșeli frecvente</a></li><li><a href="#intrebari-frecvente">Întrebări frecvente</a></li></ol></nav>
+<h2 id="ce-face-comanda">Ce face&nbsp;comanda</h2>
+<ol>
+<li><span class="nw">Frame-urile</span> din <span class="nw">VLAN-ul</span> nativ pleacă pe trunk <strong>fără tag</strong>. Toate celelalte <span class="nw">VLAN-uri</span> au tag.</li>
+<li>Un frame care vine pe trunk fără tag e pus în <span class="nw">VLAN-ul</span> nativ.</li>
+<li>Setarea ține de un singur port. Celălalt switch <span class="nw">n-o</span> află, deci scrii comanda la ambele capete.</li>
+<li>Pe un port care nu e trunk, comanda e acceptată, dar nu are efect până când portul devine trunk.</li>
+</ol>
+<p><strong>Când îl schimbi:</strong> pe orice trunk dintre <span class="nw">switch-urile</span> tale. Mută <span class="nw">VLAN-ul</span> nativ de pe VLAN 1 pe un VLAN fără utilizatori și fără trafic de management. Așa dispare atacul double tagging, care are nevoie de un port al atacatorului în <span class="nw">VLAN-ul</span> nativ.</p>
+<h2 id="exemplu-complet">Exemplu complet</h2>
+<p>SW1 și SW2 sunt legate prin Fa0/24. PC1 și PC2 sunt în VLAN 10, iar VLAN 99 va fi <span class="nw">VLAN-ul</span> nativ, fără niciun port în el.</p>
+<figure class="topology"><div class="topology-frame"><svg class="topology-svg" xmlns="http://www.w3.org/2000/svg" viewBox="72.6 -54 96.6 408" width="97" height="408" style="--topo-w:97" role="img" aria-labelledby="topo-1-t topo-1-d"><title id="topo-1-t">Un trunk cu VLAN-ul nativ 99 la ambele capete</title><desc id="topo-1-d">Echipamente: PC1, VLAN 10; SW1; SW2; PC2, VLAN 10. Legături: SW1 Fa0/1 spre PC1; SW1 Fa0/24 spre SW2 Fa0/24 (nativ 99); SW2 Fa0/1 spre PC2.</desc><line class="tl" x1="110" y1="81" x2="110" y2="0" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><line class="tl" x1="110" y1="81" x2="110" y2="219" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><line class="tl" x1="110" y1="219" x2="110" y2="300" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><g class="tk tk--net"><rect x="78.6" y="141" width="62.8" height="18" rx="6" fill="#f2f4f7" stroke="#cdd2da" stroke-width="1"/><text x="110" y="154" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">nativ 99</text></g><g class="tk"><rect x="88.5" y="47.7" width="43" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="60.7" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/1</text></g><g class="tk"><rect x="85.2" y="113.4" width="49.6" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="126.4" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/24</text></g><g class="tk"><rect x="85.2" y="168.6" width="49.6" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="181.6" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/24</text></g><g class="tk"><rect x="88.5" y="234.3" width="43" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="247.3" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/1</text></g><g class="tnode"><g transform="translate(110,0)"><rect x="-15" y="-12" width="30" height="19" rx="4" class="ti-bg" fill="#f2f4f7"/><rect x="-15" y="-12" width="30" height="19" rx="4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4"/><path d="M-6 11h12M0 7v4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4" stroke-linecap="round"/></g><text class="tn" x="110" y="-37" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">PC1</text><text class="ta" x="110" y="-23" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">VLAN 10</text></g><g class="tnode"><g transform="translate(110,81)"><rect x="-21" y="-10" width="42" height="20" rx="5" class="ti-br" fill="#2f6bff"/><path d="M-12 -3h22l-4 -3M12 3h-22l4 3" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="139" y="84" text-anchor="start" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">SW1</text></g><g class="tnode"><g transform="translate(110,219)"><rect x="-21" y="-10" width="42" height="20" rx="5" class="ti-br" fill="#2f6bff"/><path d="M-12 -3h22l-4 -3M12 3h-22l4 3" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="139" y="222" text-anchor="start" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">SW2</text></g><g class="tnode"><g transform="translate(110,300)"><rect x="-15" y="-12" width="30" height="19" rx="4" class="ti-bg" fill="#f2f4f7"/><rect x="-15" y="-12" width="30" height="19" rx="4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4"/><path d="M-6 11h12M0 7v4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4" stroke-linecap="round"/></g><text class="tn" x="110" y="329" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">PC2</text><text class="ta" x="110" y="343" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">VLAN 10</text></g></svg></div><figcaption>Un trunk cu <span class="nw"><span class="nw">VLAN-ul</span></span> nativ 99 la ambele capete</figcaption></figure>
+<p>Pe SW1, apoi exact la fel pe SW2:</p>
+<pre><code>SW1(config)# vlan 99
+SW1(config-vlan)# name NATIVE
+SW1(config-vlan)# exit
+SW1(config)# interface fa0/24
+SW1(config-if)# switchport mode trunk
+SW1(config-if)# switchport trunk native vlan 99
+</code></pre>
+<p>Pe un switch de nivel 3 care știe și ISL, cum e 3560, <code>switchport trunk encapsulation dot1q</code> se scrie înainte de <code class="nw">switchport mode trunk</code>.</p>
+<aside class="cta-inline" aria-label="Routerel în Google Play"><img src="../../assets/icon-96.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><p><strong>Exersează <span class="nw">VLAN-urile</span> pe telefon.</strong> 90+ întrebări cu explicații și 10 laboratoare de depanare în simulatorul de&nbsp;rețea.</p><a class="cta-inline-link" data-play data-soon-href="../../" href="../../"><span data-when="live">Descarcă din Google&nbsp;Play</span><span data-when="soon">Routerel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="cta-inline-ios">Deocamdată doar pe Android.</p></aside>
+<h2 id="cum-verifici">Cum verifici</h2>
+<p><code class="nw">show interfaces trunk</code> are <span class="nw">VLAN-ul</span> nativ în ultima coloană a primului tabel, aici 99 (fragment):</p>
+<pre><code>SW1# show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Fa0/24      on           802.1q         trunking      99
+...
+</code></pre>
+<p><code>show interfaces fa0/24 switchport</code> îl arată cu numele <span class="nw">VLAN-ului</span> (fragment):</p>
+<pre><code>SW1# show interfaces fa0/24 switchport
+Name: Fa0/24
+Switchport: Enabled
+Administrative Mode: trunk
+Operational Mode: trunk
+...
+Trunking Native Mode VLAN: 99 (NATIVE)
+...
+</code></pre>
+<p>Dă comanda pe ambele <span class="nw">switch-uri</span> și compară. Faptul că VLAN 10 merge nu dovedește nimic aici, pentru că <span class="nw">frame-urile</span> lui au tag.</p>
+<h2 id="cum-arata-un-mismatch">Cum arată un&nbsp;mismatch</h2>
+<p>Mesajele de mai jos sunt de pe un switch cu <span class="nw">VLAN-ul</span> nativ 99 pe Fa0/24, în timp ce vecinul lui (încă numit Switch) are VLAN 1.</p>
+<p><strong>CDP</strong> arată cele două <span class="nw">VLAN-uri</span> native, întâi al tău, apoi al vecinului:</p>
+<p><code>%<span class="nw">CDP-4-NATIVE</span>_VLAN_MISMATCH: Native VLAN mismatch discovered on FastEthernet0/24 (99), with Switch FastEthernet0/24 (1).</code></p>
+<p><strong>Spanning Tree</strong> blochează portul numai în cele două <span class="nw">VLAN-uri</span> care nu se potrivesc, al tău (local) și al vecinului (peer); celelalte, ca VLAN 10, merg mai departe:</p>
+<p><code>%<span class="nw">SPANTREE-2-BLOCK</span>_PVID_LOCAL: Blocking FastEthernet0/24 on VLAN0099. Inconsistent local vlan.</code></p>
+<p><code>%<span class="nw">SPANTREE-2-BLOCK</span>_PVID_PEER: Blocking FastEthernet0/24 on VLAN0001. Inconsistent peer vlan.</code></p>
+<p>În <code class="nw">show <span class="nw">spanning-tree</span></code>, un astfel de port are starea <code class="nw">BKN*</code> și nota <code class="nw">*PVID_Inc</code>.</p>
+<h2 id="greseli-frecvente">Greșeli frecvente</h2>
+<ul>
+<li><strong>Ai schimbat un singur capăt.</strong> <span class="nw">VLAN-ul</span> nativ se setează separat pe fiecare switch, iar rezultatul e <span class="nw">mismatch-ul</span> de mai sus.</li>
+<li><strong><span class="nw">VLAN-ul</span> nu există.</strong> Comanda nu îl creează. Dacă VLAN 123 lipsește, în output apare <code>Trunking Native Mode VLAN: 123 (Inactive)</code>.</li>
+<li><strong><span class="nw">VLAN-ul</span> nativ nu e în lista permisă.</strong> După <code>switchport trunk allowed vlan 10,20</code>, VLAN 99 rămâne nativ, dar traficul lui nu mai trece pe trunk.</li>
+<li><strong>Utilizatori sau management în <span class="nw">VLAN-ul</span> nativ.</strong> <span class="nw">Lasă-l</span> gol.</li>
+<li><strong>La celălalt capăt e un router.</strong> La <span class="nw">router-on-a-stick</span>, routerul are nevoie de același VLAN nativ: <code>encapsulation dot1Q 99 native</code> pe subinterfață.</li>
+</ul>
+<p>Tot subiectul e în <a href="../../ghiduri/vlan-si-trunk/">ghidul despre <span class="nw">VLAN-uri</span> și <span class="nw">trunk-uri</span></a>.</p>
+<div class="cta-box cta-box--article cta-play has-qr"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><path d="M19 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M37 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle cx="15" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle cx="49" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg><div class="cta-main"><h3>Exersează <code>switchport trunk native vlan</code> în&nbsp;simulator</h3><p>10 laboratoare de depanare în simulatorul de rețea din Routerel, printre ele unul unde utilizatorii <span class="nw">n-au</span> nicio problemă, dar un switch nu poate fi administrat prin trunk până nu repari configurația, plus 90+ întrebări despre <span class="nw">VLAN-uri</span>, <span class="nw">trunk-uri</span> și rutarea între <span class="nw">VLAN-uri</span>, fiecare explicată imediat după&nbsp;răspuns.</p><div class="cta-get"><div class="cta-android"><a class="play" data-play data-soon-href="../../" href="../../"><svg viewBox="0 0 26 28" aria-hidden="true" focusable="false"><path d="M3 2.6v22.8c0 1.2 1.3 1.9 2.3 1.3l19.4-11.4c1-.6 1-2 0-2.6L5.3 1.3C4.3.7 3 1.4 3 2.6z" fill="url(#rtl-play)"/><path d="M3 2.6v22.8c0 .5.2.9.5 1.1L15 14 3.5 1.5c-.3.2-.5.6-.5 1.1z" fill="#fff" opacity=".18"/></svg><span><small data-when="live">Descarcă din</small><small data-when="soon">În curând pe</small><strong>Google Play</strong></span></a><p class="cta-trial" data-when="live">7 zile gratuite pentru abonații&nbsp;noi</p></div><p class="cta-ios">Deocamdată doar pe Android. Ghidurile și <span class="nw">tool-urile</span> gratuite de pe site merg și pe iPhone.</p></div></div><figure class="cta-qr"><img src="../../assets/qr/command-switchport-trunk-native-vlan.svg" width="132" height="132" alt="Cod QR spre Routerel în Google Play" loading="lazy" decoding="async"><figcaption>Scanează cu<br>telefonul Android</figcaption></figure></div><h2 id="intrebari-frecvente">Întrebări frecvente</h2>
+<div class="faq faq--article"><details><summary><span class="q">Care e <span class="nw">VLAN-ul</span> nativ implicit pe un switch Cisco?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>VLAN 1, pe fiecare port trunk. Până îl schimbi, <span class="nw">frame-urile</span> fără tag de pe trunk aparțin <span class="nw">VLAN-ului</span> 1.</p></div></details><details><summary><span class="q"><span class="nw">VLAN-ul</span> nativ trebuie să fie același la ambele capete ale <span class="nw">trunk-ului</span>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Da. Comanda ține de un singur port, deci o scrii pe ambele <span class="nw">switch-uri</span>. Dacă cele două capete diferă, <span class="nw">frame-urile</span> trimise fără tag <span class="nw">dintr-un</span> VLAN ar ajunge în alt VLAN, așa că Spanning Tree blochează acele <span class="nw">VLAN-uri</span> pe legătură.</p></div></details><details><summary><span class="q"><span class="nw">VLAN-ul</span> nativ poate fi și <span class="nw">VLAN-ul</span> de management?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>E mai sigur să fie separate: alegi ca nativ un VLAN nefolosit, fără porturi de utilizatori, iar utilizatorii și managementul rămân în <span class="nw">VLAN-uri</span> cu tag.</p></div></details><details><summary><span class="q">Cum revin la <span class="nw">VLAN-ul</span> nativ implicit?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Scrii <code>no switchport trunk native vlan</code> pe portul trunk. <span class="nw">VLAN-ul</span> nativ revine la VLAN 1; o faci la ambele capete.</p></div></details></div>
+      
+      <section class="related" aria-labelledby="rel-title">
+        <h2 id="rel-title">Citește și</h2>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../ghiduri/vlan-si-trunk/"><span class="tagline">Ghid · 14 min</span><h3><span class="nw">VLAN-uri</span> și <span class="nw">trunk-uri</span>: 802.1Q, native VLAN,&nbsp;<span class="nw">inter-VLAN</span></h3><p><span class="nw">VLAN-uri</span> și <span class="nw">trunk-uri</span> explicate: porturi access și trunk, <span class="nw">tag-ul</span> 802.1Q, native VLAN, DTP, rutarea între <span class="nw">VLAN-uri</span>, comenzi Cisco IOS, depanare și exerciții.</p></a><a class="card post-card lift" href="../../ghiduri/spanning-tree-stp/"><span class="tagline">Ghid · 14 min</span><h3>Spanning Tree (STP și RSTP): root bridge, porturi,&nbsp;comenzi</h3><p>Spanning Tree explicat pentru CCNA: alegerea root bridge, costuri, root port și designated port, RSTP, Rapid PVST+, PortFast, BPDU Guard, comenzi și exerciții.</p></a></div>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="../../"><img src="../../assets/icon-96.webp" alt="" width="36" height="36" loading="lazy"><span>Routerel</span></a>
+        <p>Exersezi CCNA pe telefon: întrebări cu explicații, repetiția greșelilor și simulări de examen. În română și engleză.</p>
+      </div>
+      <div><h2>Aplicația</h2><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../#cum-functioneaza">Cum funcționează</a></li><li><a href="../../#faq">Întrebări frecvente</a></li></ul></div>
+      <div><h2>Resurse</h2><ul><li><a href="../../ghiduri/">Ghiduri CCNA</a></li><li><a href="../../articole/">Articole CCNA</a></li><li><a href="../../comenzi/">Comenzi Cisco IOS</a></li><li><a href="../../test-ccna/">Test CCNA gratuit</a></li><li><a href="../../tools/">Tools gratuite</a></li><li><a href="../../en/" hreflang="en" lang="en" data-set-lang="en">English</a></li></ul></div>
+      <div><h2>Legal și contact</h2><ul><li><a href="../../privacy">Confidențialitate</a></li><li><a href="../../terms">Termeni de utilizare</a></li><li><a href="../../delete-account">Ștergerea contului</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      <p>Routerel este o aplicație independentă și nu este afiliată, sponsorizată sau aprobată de Cisco Systems, Inc. Cisco, CCNA și Cisco Networking Academy sunt mărci ale Cisco Systems, Inc.</p>
+      <p>© 2026 Routerel</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

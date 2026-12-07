@@ -498,7 +498,7 @@ Neighbor ID     Pri   State           Dead Time   Address         Interface
 1.1.1.1         200   FULL/DR         00:00:31    10.0.0.1        GigabitEthernet0/0/0
 2.2.2.2           1   FULL/DROTHER    00:00:39    10.0.0.2        GigabitEthernet0/0/0
 </code></pre>
-<p>The role in the State column belongs to the <strong>neighbor</strong>, not to the router you&#39;re typing on. Dead Time counts down from 40 and resets to 40 with every Hello received.</p>
+<p>The role in the State column belongs to the <strong>neighbor</strong>, not to the router you&#39;re typing on. Dead Time counts down from 40 and resets to 40 with every Hello received. For every column and state, and what to check when a neighbor is missing, see <a href="../../commands/show-ip-ospf-neighbor/"><code class="nw">show ip ospf neighbor</code></a>.</p>
 <h3 id="show-ip-route-ospf"><code class="nw">show ip route ospf</code></h3>
 <p>On R1 (with the code legend at the top trimmed):</p>
 <pre><code class="language-text">R1# show ip route ospf
@@ -656,7 +656,7 @@ R2(config-if)# no ip ospf dead-interval
       
       <section class="related" aria-labelledby="rel-title">
         <h2 id="rel-title">Read next</h2>
-        <div class="grid grid--2"><a class="card post-card lift" href="../../../en/guides/cisco-ios-basic-commands/"><span class="tagline">Guide · 13 min</span><h3>Basic Cisco IOS Commands: CCNA Cheat&nbsp;Sheet</h3><p>Basic Cisco IOS commands cheat sheet for CCNA: CLI modes, initial setup, passwords and SSH, interfaces, saving the config, show commands and troubleshooting.</p></a><a class="card post-card lift" href="../../../en/guides/dhcp-on-cisco/"><span class="tagline">Guide · 16 min</span><h3>DHCP on Cisco: Server, Relay and Troubleshooting&nbsp;(2026)</h3><p>DHCPv4 on Cisco explained: the DORA process, UDP 67/68, leases, router as server and client, ip <span class="nw">helper-address</span>, DHCP snooping, troubleshooting and exercises.</p></a></div>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../../en/guides/cisco-ios-basic-commands/"><span class="tagline">Guide · 13 min</span><h3>Basic Cisco IOS Commands: CCNA Cheat&nbsp;Sheet</h3><p>Basic Cisco IOS commands cheat sheet for CCNA: CLI modes, initial setup, passwords and SSH, interfaces, saving the config, show commands and troubleshooting.</p></a><a class="card post-card lift" href="../../../en/commands/show-ip-ospf-neighbor/"><span class="tagline">Command · 5 min</span><h3>show ip ospf neighbor: States and Output&nbsp;Explained</h3><p>What every column of show ip ospf neighbor means, the states FULL, 2WAY and EXSTART, DR and BDR roles, and what to check when a neighbor is missing.</p></a></div>
       </section>
     </article>
   </div>
@@ -669,11 +669,11 @@ R2(config-if)# no ip ospf dead-interval
         <p>CCNA practice on your phone: questions with explanations, spaced repetition and exam simulations. In English and Romanian.</p>
       </div>
       <div><h2>The app</h2><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/#how-it-works">How it works</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
-      <div><h2>Resources</h2><ul><li><a href="../../../en/guides/">CCNA guides</a></li><li><a href="../../../en/articles/">CCNA articles</a></li><li><a href="../../../en/ccna-practice-test/">Free practice test</a></li><li><a href="../../../en/tools/">Free tools</a></li><li><a href="../../../" hreflang="ro" lang="ro" data-set-lang="ro">Română</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="../../../en/guides/">CCNA guides</a></li><li><a href="../../../en/articles/">CCNA articles</a></li><li><a href="../../../en/commands/">Cisco IOS commands</a></li><li><a href="../../../en/ccna-practice-test/">Free practice test</a></li><li><a href="../../../en/tools/">Free tools</a></li><li><a href="../../../" hreflang="ro" lang="ro" data-set-lang="ro">Română</a></li></ul></div>
       <div><h2>Legal & contact</h2><ul><li><a href="../../../en/privacy">Privacy policy</a></li><li><a href="../../../en/terms">Terms of use</a></li><li><a href="../../../en/delete-account">Delete your account</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
     </div>
     <div class="disclaimer">
-      <p>Routerel is an independent app, not affiliated with, sponsored or endorsed by Cisco Systems, Inc. Cisco, CCNA and Cisco Networking Academy are trademarks of Cisco Systems, Inc.</p>
+      <p>Routerel is an independent app, not affiliated with, sponsored or endorsed by Cisco Systems, Inc. Cisco, CCNA and Cisco Networking Academy are trademarks of Cisco Systems, Inc.</p>
       <p>© 2026 Routerel</p>
     </div>
   </div>

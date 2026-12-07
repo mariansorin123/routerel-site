@@ -498,7 +498,7 @@ Neighbor ID     Pri   State           Dead Time   Address         Interface
 1.1.1.1         200   FULL/DR         00:00:31    10.0.0.1        GigabitEthernet0/0/0
 2.2.2.2           1   FULL/DROTHER    00:00:39    10.0.0.2        GigabitEthernet0/0/0
 </code></pre>
-<p>Rolul din coloana State e al <strong>vecinului</strong>, nu al routerului pe care rulezi comanda. Dead Time scade de la 40 și revine la 40 la fiecare Hello primit.</p>
+<p>Rolul din coloana State e al <strong>vecinului</strong>, nu al routerului pe care rulezi comanda. Dead Time scade de la 40 și revine la 40 la fiecare Hello primit. Ce înseamnă fiecare coloană și stare și ce verifici când lipsește un vecin: <a href="../../comenzi/show-ip-ospf-neighbor/"><code class="nw">show ip ospf neighbor</code></a>.</p>
 <h3 id="show-ip-route-ospf"><code class="nw">show ip route ospf</code></h3>
 <p>Pe R1 (am scos legenda de coduri de la început):</p>
 <pre><code class="language-text">R1# show ip route ospf
@@ -549,7 +549,7 @@ GigabitEthernet0/0/0 is up, line protocol is up
     Adjacent with neighbor 2.2.2.2
     Adjacent with neighbor 3.3.3.3  (Backup Designated Router)
 </code></pre>
-<p>(Ieșirea reală are câteva rânduri în plus.) E cea mai utilă comandă la depanare: zona, tipul de rețea, costul, timerele și <span class="nw">DR-ul</span>, toate <span class="nw">într-un</span> loc.</p>
+<p>(<span class="nw">Output-ul</span> real are câteva rânduri în plus.) E cea mai utilă comandă la depanare: zona, tipul de rețea, costul, timerele și <span class="nw">DR-ul</span>, toate <span class="nw">într-un</span> loc.</p>
 <h2 id="depanare-probleme-frecvente">Depanare: probleme&nbsp;frecvente</h2>
 <p>Verifică de jos în sus: interfețele sunt up/up și vecinul răspunde la <code class="nw">ping</code>; OSPF rulează pe interfața și în zona corectă (<code class="nw">show ip ospf interface</code>); vecinul apare și e FULL (<code class="nw">show ip ospf neighbor</code>); rutele ajung în tabelă (<code class="nw">show ip route ospf</code>).</p>
 <div class="table-scroll"><p class="table-hint" aria-hidden="true">glisează<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p><div class="table-wrap" role="region" tabindex="0" aria-label="Tabel (se derulează pe orizontală)"><table>
@@ -656,7 +656,7 @@ R2(config-if)# no ip ospf dead-interval
       
       <section class="related" aria-labelledby="rel-title">
         <h2 id="rel-title">Citește și</h2>
-        <div class="grid grid--2"><a class="card post-card lift" href="../../ghiduri/comenzi-cisco-ios/"><span class="tagline">Ghid · 13 min</span><h3>Comenzile Cisco IOS de bază (fișă pentru&nbsp;CCNA)</h3><p>Fișa comenzilor Cisco IOS de bază pentru CCNA: modurile CLI, configurarea inițială, parole și SSH, interfețe, salvarea configurației, comenzi show și depanare.</p></a><a class="card post-card lift" href="../../ghiduri/dhcp-cisco/"><span class="tagline">Ghid · 16 min</span><h3>Configurare DHCP pe Cisco: server, relay, depanare&nbsp;(2026)</h3><p>DHCPv4 pe Cisco explicat: procesul DORA, porturile UDP 67/68, lease, routerul ca server și client, ip <span class="nw">helper-address</span>, DHCP snooping, depanare și exerciții.</p></a></div>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../ghiduri/comenzi-cisco-ios/"><span class="tagline">Ghid · 13 min</span><h3>Comenzile Cisco IOS de bază (fișă pentru&nbsp;CCNA)</h3><p>Fișa comenzilor Cisco IOS de bază pentru CCNA: modurile CLI, configurarea inițială, parole și SSH, interfețe, salvarea configurației, comenzi show și depanare.</p></a><a class="card post-card lift" href="../../comenzi/show-ip-ospf-neighbor/"><span class="tagline">Comandă · 5 min</span><h3>show ip ospf neighbor: stările și cum citești&nbsp;<span class="nw">output-ul</span></h3><p>Ce înseamnă fiecare coloană din show ip ospf neighbor, stările FULL, 2WAY și EXSTART, rolurile DR și BDR și ce verifici când lipsește un vecin.</p></a></div>
       </section>
     </article>
   </div>
@@ -669,11 +669,11 @@ R2(config-if)# no ip ospf dead-interval
         <p>Exersezi CCNA pe telefon: întrebări cu explicații, repetiția greșelilor și simulări de examen. În română și engleză.</p>
       </div>
       <div><h2>Aplicația</h2><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../#cum-functioneaza">Cum funcționează</a></li><li><a href="../../#faq">Întrebări frecvente</a></li></ul></div>
-      <div><h2>Resurse</h2><ul><li><a href="../../ghiduri/">Ghiduri CCNA</a></li><li><a href="../../articole/">Articole CCNA</a></li><li><a href="../../test-ccna/">Test CCNA gratuit</a></li><li><a href="../../tools/">Tools gratuite</a></li><li><a href="../../en/" hreflang="en" lang="en" data-set-lang="en">English</a></li></ul></div>
+      <div><h2>Resurse</h2><ul><li><a href="../../ghiduri/">Ghiduri CCNA</a></li><li><a href="../../articole/">Articole CCNA</a></li><li><a href="../../comenzi/">Comenzi Cisco IOS</a></li><li><a href="../../test-ccna/">Test CCNA gratuit</a></li><li><a href="../../tools/">Tools gratuite</a></li><li><a href="../../en/" hreflang="en" lang="en" data-set-lang="en">English</a></li></ul></div>
       <div><h2>Legal și contact</h2><ul><li><a href="../../privacy">Confidențialitate</a></li><li><a href="../../terms">Termeni de utilizare</a></li><li><a href="../../delete-account">Ștergerea contului</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
     </div>
     <div class="disclaimer">
-      <p>Routerel este o aplicație independentă și nu este afiliată, sponsorizată sau aprobată de Cisco Systems, Inc. Cisco, CCNA și Cisco Networking Academy sunt mărci ale Cisco Systems, Inc.</p>
+      <p>Routerel este o aplicație independentă și nu este afiliată, sponsorizată sau aprobată de Cisco Systems, Inc. Cisco, CCNA și Cisco Networking Academy sunt mărci ale Cisco Systems, Inc.</p>
       <p>© 2026 Routerel</p>
     </div>
   </div>

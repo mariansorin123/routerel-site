@@ -1,0 +1,164 @@
+<!doctype html>
+<!-- Pagină generată. Nu o edita de mână: vezi tools/site/ (npm run build:guides / npm run sync:tools / npm run build:legal). -->
+<html lang="en" class="play-soon" data-utm-medium="command" data-utm-campaign="switchport-trunk-native-vlan-en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>switchport trunk native vlan: What It Does, When to Change It</title>
+  <meta name="description" content="What switchport trunk native vlan does, when to change it, a full Cisco IOS example, how to verify it and what a native VLAN mismatch looks like.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://routerel.app/en/commands/switchport-trunk-native-vlan/">
+  <link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/switchport-trunk-native-vlan/">
+  <link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/switchport-trunk-native-vlan/">
+  <link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/switchport-trunk-native-vlan/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../../assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Routerel">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:title" content="switchport trunk native vlan: What It Does, When to Change It">
+  <meta property="og:description" content="What switchport trunk native vlan does, when to change it, a full Cisco IOS example, how to verify it and what a native VLAN mismatch looks like.">
+  <meta property="og:url" content="https://routerel.app/en/commands/switchport-trunk-native-vlan/">
+  <meta property="og:image" content="https://routerel.app/assets/og-en.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Routerel: the router chick mascot and the app name">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="switchport trunk native vlan: What It Does, When to Change It">
+  <meta name="twitter:description" content="What switchport trunk native vlan does, when to change it, a full Cisco IOS example, how to verify it and what a native VLAN mismatch looks like.">
+  <meta name="twitter:image" content="https://routerel.app/assets/og-en.png">
+  <meta property="article:published_time" content="2026-12-01">
+  <meta property="article:modified_time" content="2026-12-01">
+  <meta name="routerel:updated" content="2026-12-01">
+  <link rel="preload" href="../../../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/roboto-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../style.css">
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("routerel-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}setTimeout(function(){if(!window.__rtl)d.classList.remove("js")},4000)})(document.documentElement)</script>
+  <script src="../../../assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://routerel.app/en/commands/switchport-trunk-native-vlan/#article","headline":"switchport trunk native vlan: What It Does, When to Change It","description":"What switchport trunk native vlan does, when to change it, a full Cisco IOS example, how to verify it and what a native VLAN mismatch looks like.","inLanguage":"en","datePublished":"2026-12-01","dateModified":"2026-12-01","keywords":"switchport trunk native vlan, native VLAN, change native VLAN Cisco, native VLAN mismatch, 802.1Q trunk, Spanning Tree PVID inconsistent","author":{"@type":"Organization","name":"Routerel","url":"https://routerel.app/"},"publisher":{"@type":"Organization","name":"Routerel","logo":{"@type":"ImageObject","url":"https://routerel.app/assets/icon-512.png"}},"image":"https://routerel.app/assets/og-en.png","mainEntityOfPage":"https://routerel.app/en/commands/switchport-trunk-native-vlan/","isPartOf":{"@id":"https://routerel.app/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://routerel.app/en/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://routerel.app/en/commands/"},{"@type":"ListItem","position":3,"name":"switchport trunk native vlan: What It Does, When to Change It","item":"https://routerel.app/en/commands/switchport-trunk-native-vlan/"}]},{"@type":"FAQPage","@id":"https://routerel.app/en/commands/switchport-trunk-native-vlan/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What is the default native VLAN on a Cisco switch?","acceptedAnswer":{"@type":"Answer","text":"VLAN 1, on every trunk port. Until you change it, untagged frames on the trunk belong to VLAN 1."}},{"@type":"Question","name":"Does the native VLAN have to match on both ends of a trunk?","acceptedAnswer":{"@type":"Answer","text":"Yes. The command is local to one port, so you enter it on both switches. If the two ends differ, untagged frames sent in one VLAN would be received in another, so Spanning Tree blocks those VLANs on the link."}},{"@type":"Question","name":"Should the native VLAN be the same as the management VLAN?","acceptedAnswer":{"@type":"Answer","text":"It is safer to keep them separate: pick an unused VLAN as native, with no user ports in it, and leave users and management in tagged VLANs."}},{"@type":"Question","name":"How do I reset the native VLAN to the default?","acceptedAnswer":{"@type":"Answer","text":"Enter no switchport trunk native vlan on the trunk port. The native VLAN goes back to VLAN 1; do it at both ends."}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rtl-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#2f6bff"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../../../en/" aria-label="Routerel home"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36"><span>Routerel</span></a>
+    <nav class="main-nav" aria-label="Main"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language"><a href="../../../comenzi/switchport-trunk-native-vlan/" hreflang="ro" lang="ro" title="Română">RO</a><span aria-current="true" lang="en">EN</span></div>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+      <a class="btn btn--sm header-cta" data-play data-soon-href="../../../en/#pricing" href="../../../en/#pricing"><span data-when="live">Try free</span><span data-when="soon">See pricing</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Main" hidden>
+    <div class="container"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+  </nav>
+</header>
+<main id="main">
+  <div class="container section section--tight">
+    <article class="prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../../../en/commands/">Commands</a></li><li><span aria-current="page">switchport trunk native vlan: What It Does, When to Change It</span></li></ol></nav>
+      <p class="eyebrow">Cisco IOS command</p>
+      <h1><span class="cmd-h">switchport trunk native vlan:</span> what it does and when to change&nbsp;it</h1>
+      <div class="article-meta">
+        <span class="avatar"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><circle cx="23" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="24" cy="31.5" r="3" fill="#1a1d24"/><circle cx="41" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="42" cy="31.5" r="3" fill="#1a1d24"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg></span>
+        <span>The Routerel team</span><span aria-hidden="true">·</span>
+        <span>Updated: <time datetime="2026-12-01">December 1, 2026</time></span><span aria-hidden="true">·</span>
+        <span>5 min read</span>
+      </div>
+      <div class="ref-card ref-card--cmd"><p class="ref-label">Syntax</p><pre class="ref-code"><code><span class="nw">switchport</span> <span class="nw">trunk</span> <span class="nw">native</span> <span class="nw">vlan</span> <span class="nw">vlan-id</span></code></pre><dl class="ref-meta"><div><dt>Mode</dt><dd>Interface configuration (<code class="nw">SW1(<span class="nw">config-if</span>)#</code>), on the trunk port, at both ends of the link</dd></div><div><dt>Does</dt><dd>Chooses the VLAN whose frames travel without a tag on an 802.1Q trunk (VLAN 1 by default)</dd></div><div><dt>CCNA topic</dt><dd>VLANs and trunks (CCNA 2 · IEN)</dd></div><div><dt>In the simulator</dt><dd>Yes, in the lab “SW2&#39;s management doesn&#39;t answer”</dd></div></dl></div>
+      <p class="lead">An 802.1Q trunk carries many VLANs over one cable and adds a tag to the frames, except for those in one VLAN: the <strong>native VLAN</strong>. <code>switchport trunk native vlan</code> chooses which VLAN that is. The default is VLAN 1, and both ends of the trunk must agree.</p>
+      <nav class="toc toc--fold" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc-list"><span class="toc-toggle-t">Contents</span> <span class="toc-toggle-n">6 sections</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ol id="toc-list"><li><a href="#what-the-command-does">What the command does</a></li><li><a href="#full-example">Full example</a></li><li><a href="#how-to-check-it">How to check it</a></li><li><a href="#what-a-mismatch-looks-like">What a mismatch looks like</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ol></nav>
+<h2 id="what-the-command-does">What the command&nbsp;does</h2>
+<ol>
+<li>Frames in the native VLAN are sent over the trunk <strong>without a tag</strong>. All the other VLANs are tagged.</li>
+<li>A frame that arrives on the trunk without a tag is placed in the native VLAN.</li>
+<li>The setting belongs to one port. The other switch doesn&#39;t learn it, so you enter the command at both ends.</li>
+<li>On a port that isn&#39;t a trunk, the command is accepted, but it has no effect until the port starts trunking.</li>
+</ol>
+<p><strong>When to change it:</strong> on any trunk between switches you manage. Move the native VLAN off VLAN 1, to a VLAN with no users and no management traffic in it. That defeats the <span class="nw">double-tagging</span> attack, which needs an attacker&#39;s port in the native VLAN.</p>
+<h2 id="full-example">Full example</h2>
+<p>SW1 and SW2 are connected through Fa0/24. PC1 and PC2 are in VLAN 10, and VLAN 99 will be the native VLAN, with no ports in it.</p>
+<figure class="topology"><div class="topology-frame"><svg class="topology-svg" xmlns="http://www.w3.org/2000/svg" viewBox="69.3 -54 99.9 408" width="100" height="408" style="--topo-w:100" role="img" aria-labelledby="topo-1-t topo-1-d"><title id="topo-1-t">A trunk with native VLAN 99 at both ends</title><desc id="topo-1-d">Devices: PC1, VLAN 10; SW1; SW2; PC2, VLAN 10. Links: SW1 Fa0/1 to PC1; SW1 Fa0/24 to SW2 Fa0/24 (native 99); SW2 Fa0/1 to PC2.</desc><line class="tl" x1="110" y1="81" x2="110" y2="0" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><line class="tl" x1="110" y1="81" x2="110" y2="219" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><line class="tl" x1="110" y1="219" x2="110" y2="300" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><g class="tk tk--net"><rect x="75.3" y="141" width="69.4" height="18" rx="6" fill="#f2f4f7" stroke="#cdd2da" stroke-width="1"/><text x="110" y="154" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">native 99</text></g><g class="tk"><rect x="88.5" y="47.7" width="43" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="60.7" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/1</text></g><g class="tk"><rect x="85.2" y="113.4" width="49.6" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="126.4" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/24</text></g><g class="tk"><rect x="85.2" y="168.6" width="49.6" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="181.6" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/24</text></g><g class="tk"><rect x="88.5" y="234.3" width="43" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="247.3" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/1</text></g><g class="tnode"><g transform="translate(110,0)"><rect x="-15" y="-12" width="30" height="19" rx="4" class="ti-bg" fill="#f2f4f7"/><rect x="-15" y="-12" width="30" height="19" rx="4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4"/><path d="M-6 11h12M0 7v4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4" stroke-linecap="round"/></g><text class="tn" x="110" y="-37" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">PC1</text><text class="ta" x="110" y="-23" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">VLAN 10</text></g><g class="tnode"><g transform="translate(110,81)"><rect x="-21" y="-10" width="42" height="20" rx="5" class="ti-br" fill="#2f6bff"/><path d="M-12 -3h22l-4 -3M12 3h-22l4 3" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="139" y="84" text-anchor="start" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">SW1</text></g><g class="tnode"><g transform="translate(110,219)"><rect x="-21" y="-10" width="42" height="20" rx="5" class="ti-br" fill="#2f6bff"/><path d="M-12 -3h22l-4 -3M12 3h-22l4 3" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="139" y="222" text-anchor="start" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">SW2</text></g><g class="tnode"><g transform="translate(110,300)"><rect x="-15" y="-12" width="30" height="19" rx="4" class="ti-bg" fill="#f2f4f7"/><rect x="-15" y="-12" width="30" height="19" rx="4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4"/><path d="M-6 11h12M0 7v4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4" stroke-linecap="round"/></g><text class="tn" x="110" y="329" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">PC2</text><text class="ta" x="110" y="343" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">VLAN 10</text></g></svg></div><figcaption>A trunk with native VLAN 99 at both ends</figcaption></figure>
+<p>On SW1, and then exactly the same on SW2:</p>
+<pre><code>SW1(config)# vlan 99
+SW1(config-vlan)# name NATIVE
+SW1(config-vlan)# exit
+SW1(config)# interface fa0/24
+SW1(config-if)# switchport mode trunk
+SW1(config-if)# switchport trunk native vlan 99
+</code></pre>
+<p>On a Layer 3 switch that also supports ISL, such as the 3560, <code>switchport trunk encapsulation dot1q</code> comes before <code class="nw">switchport mode trunk</code>.</p>
+<aside class="cta-inline" aria-label="Routerel on Google Play"><img src="../../../assets/icon-96.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><p><strong>Practice VLANs on your phone.</strong> 90+ questions with explanations and 10 troubleshooting labs in the network&nbsp;simulator.</p><a class="cta-inline-link" data-play data-soon-href="../../../en/" href="../../../en/"><span data-when="live">Get it on Google&nbsp;Play</span><span data-when="soon">Routerel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="cta-inline-ios">Android only for now.</p></aside>
+<h2 id="how-to-check-it">How to check&nbsp;it</h2>
+<p><code class="nw">show interfaces trunk</code> has the native VLAN in the last column of its first table, here 99 (excerpt):</p>
+<pre><code>SW1# show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Fa0/24      on           802.1q         trunking      99
+...
+</code></pre>
+<p><code>show interfaces fa0/24 switchport</code> shows it with the VLAN&#39;s name (excerpt):</p>
+<pre><code>SW1# show interfaces fa0/24 switchport
+Name: Fa0/24
+Switchport: Enabled
+Administrative Mode: trunk
+Operational Mode: trunk
+...
+Trunking Native Mode VLAN: 99 (NATIVE)
+...
+</code></pre>
+<p>Run it on both switches and compare. VLAN 10 working proves nothing here, because its frames are tagged.</p>
+<h2 id="what-a-mismatch-looks-like">What a mismatch looks&nbsp;like</h2>
+<p>These messages come from a switch whose Fa0/24 has native VLAN 99, while its neighbor (still named Switch) has VLAN 1.</p>
+<p><strong>CDP</strong> reports the two native VLANs, yours first and the neighbor&#39;s second:</p>
+<p><code>%<span class="nw">CDP-4-NATIVE</span>_VLAN_MISMATCH: Native VLAN mismatch discovered on FastEthernet0/24 (99), with Switch FastEthernet0/24 (1).</code></p>
+<p><strong>Spanning Tree</strong> blocks the port only in the two mismatched VLANs, yours (local) and the neighbor&#39;s (peer); the others, such as VLAN 10, keep working:</p>
+<p><code>%<span class="nw">SPANTREE-2-BLOCK</span>_PVID_LOCAL: Blocking FastEthernet0/24 on VLAN0099. Inconsistent local vlan.</code></p>
+<p><code>%<span class="nw">SPANTREE-2-BLOCK</span>_PVID_PEER: Blocking FastEthernet0/24 on VLAN0001. Inconsistent peer vlan.</code></p>
+<p>In <code class="nw">show <span class="nw">spanning-tree</span></code>, such a port has the status <code class="nw">BKN*</code> and the note <code class="nw">*PVID_Inc</code>.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Only one end was changed.</strong> The native VLAN is set separately on each switch, and the result is the mismatch above.</li>
+<li><strong>The VLAN doesn&#39;t exist.</strong> The command doesn&#39;t create it. With VLAN 123 missing, the output reads <code>Trunking Native Mode VLAN: 123 (Inactive)</code>.</li>
+<li><strong>The native VLAN isn&#39;t in the allowed list.</strong> After <code>switchport trunk allowed vlan 10,20</code>, VLAN 99 is still the native VLAN, but its traffic no longer crosses the trunk.</li>
+<li><strong>Users or management are in the native VLAN.</strong> Keep it empty.</li>
+<li><strong>A router is at the other end.</strong> With <span class="nw">router-on-a-stick</span>, the router needs the same native VLAN: <code>encapsulation dot1Q 99 native</code> on the subinterface.</li>
+</ul>
+<p>Read the whole topic in the <a href="../../guides/vlans-and-trunks/">VLANs and trunks guide</a>.</p>
+<div class="cta-box cta-box--article cta-play has-qr"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><path d="M19 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M37 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle cx="15" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle cx="49" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg><div class="cta-main"><h3>Practice <code>switchport trunk native vlan</code> in the&nbsp;simulator</h3><p>10 troubleshooting labs in the Routerel network simulator, including one where users have no problem but a switch can&#39;t be managed across the trunk until you fix it, plus 90+ questions on VLANs, trunks and <span class="nw">inter-VLAN</span> routing, each explained right after you&nbsp;answer.</p><div class="cta-get"><div class="cta-android"><a class="play" data-play data-soon-href="../../../en/" href="../../../en/"><svg viewBox="0 0 26 28" aria-hidden="true" focusable="false"><path d="M3 2.6v22.8c0 1.2 1.3 1.9 2.3 1.3l19.4-11.4c1-.6 1-2 0-2.6L5.3 1.3C4.3.7 3 1.4 3 2.6z" fill="url(#rtl-play)"/><path d="M3 2.6v22.8c0 .5.2.9.5 1.1L15 14 3.5 1.5c-.3.2-.5.6-.5 1.1z" fill="#fff" opacity=".18"/></svg><span><small data-when="live">Get it on</small><small data-when="soon">Coming soon to</small><strong>Google Play</strong></span></a><p class="cta-trial" data-when="live"><span class="nw">7-day</span> free trial for new&nbsp;subscribers</p></div><p class="cta-ios">Android only for now. The guides and free tools on this site work on your iPhone too.</p></div></div><figure class="cta-qr"><img src="../../../assets/qr/command-switchport-trunk-native-vlan-en.svg" width="132" height="132" alt="QR code for Routerel on Google Play" loading="lazy" decoding="async"><figcaption>Scan with your<br>Android phone</figcaption></figure></div><h2 id="frequently-asked-questions">Frequently asked&nbsp;questions</h2>
+<div class="faq faq--article"><details><summary><span class="q">What is the default native VLAN on a Cisco switch?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>VLAN 1, on every trunk port. Until you change it, untagged frames on the trunk belong to VLAN 1.</p></div></details><details><summary><span class="q">Does the native VLAN have to match on both ends of a trunk?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Yes. The command is local to one port, so you enter it on both switches. If the two ends differ, untagged frames sent in one VLAN would be received in another, so Spanning Tree blocks those VLANs on the link.</p></div></details><details><summary><span class="q">Should the native VLAN be the same as the management VLAN?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>It is safer to keep them separate: pick an unused VLAN as native, with no user ports in it, and leave users and management in tagged VLANs.</p></div></details><details><summary><span class="q">How do I reset the native VLAN to the default?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Enter <code>no switchport trunk native vlan</code> on the trunk port. The native VLAN goes back to VLAN 1; do it at both ends.</p></div></details></div>
+      
+      <section class="related" aria-labelledby="rel-title">
+        <h2 id="rel-title">Read next</h2>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../../en/guides/vlans-and-trunks/"><span class="tagline">Guide · 14 min</span><h3>VLANs and Trunks: 802.1Q, Native VLAN,&nbsp;<span class="nw">Inter-VLAN</span></h3><p>VLANs and trunks explained: access vs trunk ports, the 802.1Q tag, native VLAN, DTP, <span class="nw">inter-VLAN</span> routing, Cisco IOS configuration, troubleshooting and exercises.</p></a><a class="card post-card lift" href="../../../en/guides/spanning-tree-protocol/"><span class="tagline">Guide · 14 min</span><h3>Spanning Tree Protocol Explained: STP, RSTP, Root&nbsp;Bridge</h3><p>Spanning Tree for CCNA: root bridge election, port costs, root and designated ports, RSTP roles, Rapid PVST+, PortFast, BPDU Guard, IOS commands and exercises.</p></a></div>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="../../../en/"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36" loading="lazy"><span>Routerel</span></a>
+        <p>CCNA practice on your phone: questions with explanations, spaced repetition and exam simulations. In English and Romanian.</p>
+      </div>
+      <div><h2>The app</h2><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/#how-it-works">How it works</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="../../../en/guides/">CCNA guides</a></li><li><a href="../../../en/articles/">CCNA articles</a></li><li><a href="../../../en/commands/">Cisco IOS commands</a></li><li><a href="../../../en/ccna-practice-test/">Free practice test</a></li><li><a href="../../../en/tools/">Free tools</a></li><li><a href="../../../" hreflang="ro" lang="ro" data-set-lang="ro">Română</a></li></ul></div>
+      <div><h2>Legal & contact</h2><ul><li><a href="../../../en/privacy">Privacy policy</a></li><li><a href="../../../en/terms">Terms of use</a></li><li><a href="../../../en/delete-account">Delete your account</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      <p>Routerel is an independent app, not affiliated with, sponsored or endorsed by Cisco Systems, Inc. Cisco, CCNA and Cisco Networking Academy are trademarks of Cisco Systems, Inc.</p>
+      <p>© 2026 Routerel</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

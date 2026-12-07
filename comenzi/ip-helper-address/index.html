@@ -1,0 +1,154 @@
+<!doctype html>
+<!-- Pagină generată. Nu o edita de mână: vezi tools/site/ (npm run build:guides / npm run sync:tools / npm run build:legal). -->
+<html lang="ro" class="play-soon" data-utm-medium="command" data-utm-campaign="ip-helper-address">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ip helper-address: DHCP relay pe Cisco, pas cu pas | Routerel</title>
+  <meta name="description" content="Ce face ip helper-address, unde o pui, un exemplu complet de DHCP relay pe Cisco IOS, cum o verifici și greșelile care lasă PC-urile fără adresă.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://routerel.app/comenzi/ip-helper-address/">
+  <link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/ip-helper-address/">
+  <link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/ip-helper-address/">
+  <link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/ip-helper-address/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Routerel">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="ip helper-address: DHCP relay pe Cisco, pas cu pas | Routerel">
+  <meta property="og:description" content="Ce face ip helper-address, unde o pui, un exemplu complet de DHCP relay pe Cisco IOS, cum o verifici și greșelile care lasă PC-urile fără adresă.">
+  <meta property="og:url" content="https://routerel.app/comenzi/ip-helper-address/">
+  <meta property="og:image" content="https://routerel.app/assets/og-ro.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Routerel: mascota puiul de router și numele aplicației">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ip helper-address: DHCP relay pe Cisco, pas cu pas | Routerel">
+  <meta name="twitter:description" content="Ce face ip helper-address, unde o pui, un exemplu complet de DHCP relay pe Cisco IOS, cum o verifici și greșelile care lasă PC-urile fără adresă.">
+  <meta name="twitter:image" content="https://routerel.app/assets/og-ro.png">
+  <meta property="article:published_time" content="2026-12-01">
+  <meta property="article:modified_time" content="2026-12-01">
+  <meta name="routerel:updated" content="2026-12-01">
+  <link rel="preload" href="../../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/roboto-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css">
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("routerel-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}setTimeout(function(){if(!window.__rtl)d.classList.remove("js")},4000)})(document.documentElement)</script>
+  <script src="../../assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://routerel.app/comenzi/ip-helper-address/#article","headline":"ip helper-address: DHCP relay pe Cisco, pas cu pas","description":"Ce face ip helper-address, unde o pui, un exemplu complet de DHCP relay pe Cisco IOS, cum o verifici și greșelile care lasă PC-urile fără adresă.","inLanguage":"ro","datePublished":"2026-12-01","dateModified":"2026-12-01","keywords":"ip helper-address, DHCP relay Cisco, relay agent, giaddr","author":{"@type":"Organization","name":"Routerel","url":"https://routerel.app/"},"publisher":{"@type":"Organization","name":"Routerel","logo":{"@type":"ImageObject","url":"https://routerel.app/assets/icon-512.png"}},"image":"https://routerel.app/assets/og-ro.png","mainEntityOfPage":"https://routerel.app/comenzi/ip-helper-address/","isPartOf":{"@id":"https://routerel.app/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Acasă","item":"https://routerel.app/"},{"@type":"ListItem","position":2,"name":"Comenzi","item":"https://routerel.app/comenzi/"},{"@type":"ListItem","position":3,"name":"ip helper-address: DHCP relay pe Cisco, pas cu pas","item":"https://routerel.app/comenzi/ip-helper-address/"}]},{"@type":"FAQPage","@id":"https://routerel.app/comenzi/ip-helper-address/#faq","inLanguage":"ro","mainEntity":[{"@type":"Question","name":"Pe ce interfață configurez ip helper-address?","acceptedAnswer":{"@type":"Answer","text":"Pe interfața routerului care primește broadcast-urile DHCP ale clienților: interfața de gateway a clienților, subinterfața sau SVI-ul lor. Nu pe interfața spre serverul DHCP."}},{"@type":"Question","name":"Pot pune mai multe adrese cu ip helper-address?","acceptedAnswer":{"@type":"Answer","text":"Da. Cu mai multe adrese helper pe aceeași interfață, routerul trimite fiecare cerere DHCP la fiecare dintre ele. Așa îndrepți clienții spre două servere DHCP, pentru redundanță."}},{"@type":"Question","name":"Comanda ip helper-address trimite doar DHCP?","acceptedAnswer":{"@type":"Answer","text":"Nu. Implicit trimite și alte câteva broadcast-uri UDP, de exemplu TFTP, DNS și NetBIOS. Pentru CCNA, reține-o ca fiind comanda de DHCP relay."}},{"@type":"Question","name":"De ce are nevoie serverul DHCP de o rută înapoi?","acceptedAnswer":{"@type":"Answer","text":"Relay-ul scrie în giaddr adresa interfeței care a primit broadcast-ul (aici 192.168.10.1). Serverul răspunde la acea adresă, deci are nevoie de rută spre rețeaua clienților."}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rtl-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#2f6bff"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs></svg>
+<a class="skip-link" href="#main">Sari la conținut</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../../" aria-label="Routerel, acasă"><img src="../../assets/icon-96.webp" alt="" width="36" height="36"><span>Routerel</span></a>
+    <nav class="main-nav" aria-label="Principal"><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../ghiduri/">Ghiduri</a></li><li><a href="../../articole/">Articole</a></li><li><a href="../../tools/">Tools</a></li><li><a href="../../#faq">FAQ</a></li></ul></nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Limba"><span aria-current="true" lang="ro">RO</span><a href="../../en/commands/ip-helper-address/" hreflang="en" lang="en" title="English">EN</a></div>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Schimbă tema"><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+      <a class="btn btn--sm header-cta" data-play data-soon-href="../../#preturi" href="../../#preturi"><span data-when="live">Încearcă gratuit</span><span data-when="soon">Vezi prețurile</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-nav" aria-label="Meniu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Principal" hidden>
+    <div class="container"><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../ghiduri/">Ghiduri</a></li><li><a href="../../articole/">Articole</a></li><li><a href="../../tools/">Tools</a></li><li><a href="../../#faq">FAQ</a></li></ul></div>
+  </nav>
+</header>
+<main id="main">
+  <div class="container section section--tight">
+    <article class="prose">
+      <nav class="crumbs" aria-label="Firimituri"><ol><li><a href="../../">Acasă</a></li><li><a href="../../comenzi/">Comenzi</a></li><li><span aria-current="page">ip <span class="nw">helper-address</span>: DHCP relay pe Cisco, pas cu pas</span></li></ol></nav>
+      <p class="eyebrow">Comandă Cisco IOS</p>
+      <h1>ip&nbsp;<span class="nw">helper-address</span>: DHCP relay pe Cisco, pas cu&nbsp;pas</h1>
+      <div class="article-meta">
+        <span class="avatar"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><circle cx="23" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="24" cy="31.5" r="3" fill="#1a1d24"/><circle cx="41" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="42" cy="31.5" r="3" fill="#1a1d24"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg></span>
+        <span>Echipa Routerel</span><span aria-hidden="true">·</span>
+        <span>Actualizat: <time datetime="2026-12-01">1 decembrie 2026</time></span><span aria-hidden="true">·</span>
+        <span>5 min de citit</span>
+      </div>
+      <div class="ref-card ref-card--cmd"><p class="ref-label">Sintaxa</p><pre class="ref-code"><code><span class="nw">ip</span> <span class="nw">helper-address</span> <span class="nw">ip-server</span></code></pre><dl class="ref-meta"><div><dt>Mod</dt><dd>Configurarea interfeței (<code class="nw">R1(<span class="nw">config-if</span>)#</code>), pe interfața spre clienți, pe <span class="nw">SVI-ul</span> sau pe subinterfața lor</dd></div><div><dt>Ce face</dt><dd>Trimite <span class="nw">broadcast-urile</span> DHCP ale clienților, ca unicast, la un server DHCP din altă rețea</dd></div><div><dt>Subiect CCNA</dt><dd>DHCPv4 (CCNA 2 · IEN)</dd></div><div><dt>În simulator</dt><dd>Da, în laboratorul „VLAN 20 rămâne fără adrese”</dd></div></dl></div>
+      <p class="lead">Un client DHCP își caută serverul <span class="nw">printr-un</span> broadcast, iar routerele nu trimit <span class="nw">broadcast-urile</span> mai departe. Când serverul DHCP e în altă rețea, <code class="nw">ip <span class="nw">helper-address</span></code> face din router un <strong>DHCP relay agent</strong>: preia <span class="nw">broadcast-ul</span> clientului pe interfața LAN și îl trimite ca unicast la adresa serverului.</p>
+      <nav class="toc toc--fold" aria-labelledby="toc-title"><h2 id="toc-title">Cuprins</h2><button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc-list"><span class="toc-toggle-t">Cuprins</span> <span class="toc-toggle-n">5 secțiuni</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ol id="toc-list"><li><a href="#ce-face-comanda">Ce face comanda</a></li><li><a href="#exemplu-complet">Exemplu complet</a></li><li><a href="#cum-verifici">Cum verifici</a></li><li><a href="#greseli-frecvente">Greșeli frecvente</a></li><li><a href="#intrebari-frecvente">Întrebări frecvente</a></li></ol></nav>
+<h2 id="ce-face-comanda">Ce face&nbsp;comanda</h2>
+<ol>
+<li>Un PC fără adresă trimite un DHCPDISCOVER la 255.255.255.255.</li>
+<li>Interfața routerului care are <code>ip <span class="nw">helper-address</span> 10.0.0.1</code> îl primește și îl trimite ca unicast la 10.0.0.1. <span class="nw">Relay-ul</span> și serverul schimbă aceste mesaje pe portul UDP 67 la ambele capete.</li>
+<li><span class="nw">Relay-ul</span> scrie în <strong>giaddr</strong> adresa interfeței care a primit <span class="nw">broadcast-ul</span> (aici 192.168.10.1). După giaddr, serverul alege <span class="nw">pool-ul</span> pentru rețeaua aceea și răspunde la acea adresă, deci are nevoie de rută spre rețeaua clienților.</li>
+<li><span class="nw">Relay-ul</span> dă oferta mai departe <span class="nw">PC-ului</span>. La fel se întâmplă cu cererea (request) și confirmarea (acknowledgment).</li>
+</ol>
+<h2 id="exemplu-complet">Exemplu complet</h2>
+<p>R1 e <span class="nw">gateway-ul</span> clienților (192.168.10.1 pe G0/0). R2 e serverul DHCP, după legătura G0/1 a lui R1 (10.0.0.0/30).</p>
+<figure class="topology"><div class="topology-frame"><svg class="topology-svg" xmlns="http://www.w3.org/2000/svg" viewBox="49.5 -54 127 408" width="127" height="408" style="--topo-w:127" role="img" aria-labelledby="topo-1-t topo-1-d"><title id="topo-1-t">R1 trimite cererile DHCP ale PC-urilor la serverul R2</title><desc id="topo-1-d">Echipamente: PC1, client DHCP; R1, relay; R2, server DHCP. Legături: R1 G0/0 .1 spre PC1 (192.168.10.0/24); R1 G0/1 .2 spre R2 G0/0 .1 (10.0.0.0/30).</desc><line class="tl" x1="110" y1="150" x2="110" y2="0" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><line class="tl" x1="110" y1="150" x2="110" y2="300" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><g class="tk tk--net"><rect x="55.5" y="66" width="109" height="18" rx="6" fill="#f2f4f7" stroke="#cdd2da" stroke-width="1"/><text x="110" y="79" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">192.168.10.0/24</text></g><g class="tk tk--net"><rect x="68.7" y="216" width="82.6" height="18" rx="6" fill="#f2f4f7" stroke="#cdd2da" stroke-width="1"/><text x="110" y="229" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">10.0.0.0/30</text></g><g class="tk"><rect x="81.9" y="96" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="109" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/0 .1</text></g><g class="tk"><rect x="81.9" y="186" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="199" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/1 .2</text></g><g class="tk"><rect x="81.9" y="246" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="259" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/0 .1</text></g><g class="tnode"><g transform="translate(110,0)"><rect x="-15" y="-12" width="30" height="19" rx="4" class="ti-bg" fill="#f2f4f7"/><rect x="-15" y="-12" width="30" height="19" rx="4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4"/><path d="M-6 11h12M0 7v4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4" stroke-linecap="round"/></g><text class="tn" x="110" y="-37" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">PC1</text><text class="ta" x="110" y="-23" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">client DHCP</text></g><g class="tnode"><g transform="translate(110,150)"><ellipse cx="0" cy="6" rx="18" ry="6" class="ti-dk" fill="#1f4fd1"/><rect x="-18" y="-4" width="36" height="10" class="ti-dk" fill="#1f4fd1"/><ellipse cx="0" cy="-4" rx="18" ry="6" class="ti-br" fill="#2f6bff"/><path d="M-8 -4h16M0 -8v8" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="136" y="146" text-anchor="start" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">R1</text><text class="ta" x="136" y="160" text-anchor="start" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">relay</text></g><g class="tnode"><g transform="translate(110,300)"><ellipse cx="0" cy="6" rx="18" ry="6" class="ti-dk" fill="#1f4fd1"/><rect x="-18" y="-4" width="36" height="10" class="ti-dk" fill="#1f4fd1"/><ellipse cx="0" cy="-4" rx="18" ry="6" class="ti-br" fill="#2f6bff"/><path d="M-8 -4h16M0 -8v8" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="110" y="329" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">R2</text><text class="ta" x="110" y="343" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">server DHCP</text></g></svg></div><figcaption>R1 trimite cererile DHCP ale <span class="nw"><span class="nw">PC-urilor</span></span> la serverul R2</figcaption></figure>
+<p>Pe R1, <span class="nw">relay-ul</span>, pe interfața spre <span class="nw">PC-uri</span>:</p>
+<pre><code>R1(config)# interface g0/0
+R1(config-if)# ip address 192.168.10.1 255.255.255.0
+R1(config-if)# ip helper-address 10.0.0.1
+</code></pre>
+<p>Pe R2, serverul: un pool pentru rețeaua de la distanță și o rută înapoi spre ea.</p>
+<pre><code>R2(config)# ip dhcp excluded-address 192.168.10.1 192.168.10.10
+R2(config)# ip dhcp pool LAN10
+R2(dhcp-config)# network 192.168.10.0 255.255.255.0
+R2(dhcp-config)# default-router 192.168.10.1
+R2(dhcp-config)# exit
+R2(config)# ip route 192.168.10.0 255.255.255.0 10.0.0.2
+</code></pre>
+<aside class="cta-inline" aria-label="Routerel în Google Play"><img src="../../assets/icon-96.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><p><strong>Exersează DHCP pe telefon.</strong> 90+ întrebări cu explicații și 4 laboratoare de depanare în simulatorul de&nbsp;rețea.</p><a class="cta-inline-link" data-play data-soon-href="../../" href="../../"><span data-when="live">Descarcă din Google&nbsp;Play</span><span data-when="soon">Routerel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="cta-inline-ios">Deocamdată doar pe Android.</p></aside>
+<h2 id="cum-verifici">Cum verifici</h2>
+<p>Pe relay, <code class="nw">show ip interface</code> arată adresa helper a interfeței (fragment):</p>
+<pre><code>R1# show ip interface g0/0
+GigabitEthernet0/0 is up, line protocol is up
+  Internet address is 192.168.10.1/24
+  Broadcast address is 255.255.255.255
+  Address determined by setup command
+  MTU is 1500 bytes
+  Helper address is 10.0.0.1
+  Directed broadcast forwarding is disabled
+  ...
+</code></pre>
+<p>Pe server, <code class="nw">show ip dhcp binding</code> arată adresele date, iar pe PC <code class="nw">ipconfig /renew</code> (Windows) cere o adresă nouă.</p>
+<h2 id="greseli-frecvente">Greșeli frecvente</h2>
+<ul>
+<li><strong><span class="nw">Helper-ul</span> e pe interfața greșită.</strong> Locul lui e pe interfața care primește <span class="nw">broadcast-ul</span> (spre clienți), nu pe cea spre server.</li>
+<li><strong>Serverul nu are rută înapoi</strong> spre rețeaua clienților, așa că răspunsurile lui spre giaddr se pierd.</li>
+<li><strong>Nu există pool pentru rețeaua aceea,</strong> sau linia <code class="nw">network</code> a <span class="nw">pool-ului</span> nu se potrivește cu adresa interfeței <span class="nw">relay-ului</span>.</li>
+<li><strong>Un ACL oprește traficul</strong> dintre relay și server. Ei vorbesc pe portul UDP 67 la ambele capete; clienții folosesc portul 68.</li>
+<li><strong>Pe un switch de nivel 3,</strong> <span class="nw">helper-ul</span> se pune pe interfața VLAN (SVI) a <span class="nw">VLAN-ului</span> clienților, iar <code class="nw">ip routing</code> trebuie să fie pornit.</li>
+</ul>
+<p>Tot subiectul e în <a href="../../ghiduri/dhcp-cisco/">ghidul despre DHCP</a>.</p>
+<div class="cta-box cta-box--article cta-play has-qr"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><path d="M19 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M37 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle cx="15" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle cx="49" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg><div class="cta-main"><h3>Exersează <code class="nw">ip <span class="nw">helper-address</span></code> în&nbsp;simulator</h3><p>4 laboratoare de depanare în simulatorul de rețea din Routerel, printre ele un relay pe un switch de nivel 3, unde un VLAN nu primește adrese până nu repari configurația, plus 90+ întrebări despre DHCPv4, SLAAC și DHCPv6, fiecare explicată imediat după&nbsp;răspuns.</p><div class="cta-get"><div class="cta-android"><a class="play" data-play data-soon-href="../../" href="../../"><svg viewBox="0 0 26 28" aria-hidden="true" focusable="false"><path d="M3 2.6v22.8c0 1.2 1.3 1.9 2.3 1.3l19.4-11.4c1-.6 1-2 0-2.6L5.3 1.3C4.3.7 3 1.4 3 2.6z" fill="url(#rtl-play)"/><path d="M3 2.6v22.8c0 .5.2.9.5 1.1L15 14 3.5 1.5c-.3.2-.5.6-.5 1.1z" fill="#fff" opacity=".18"/></svg><span><small data-when="live">Descarcă din</small><small data-when="soon">În curând pe</small><strong>Google Play</strong></span></a><p class="cta-trial" data-when="live">7 zile gratuite pentru abonații&nbsp;noi</p></div><p class="cta-ios">Deocamdată doar pe Android. Ghidurile și <span class="nw">tool-urile</span> gratuite de pe site merg și pe iPhone.</p></div></div><figure class="cta-qr"><img src="../../assets/qr/command-ip-helper-address.svg" width="132" height="132" alt="Cod QR spre Routerel în Google Play" loading="lazy" decoding="async"><figcaption>Scanează cu<br>telefonul Android</figcaption></figure></div><h2 id="intrebari-frecvente">Întrebări frecvente</h2>
+<div class="faq faq--article"><details><summary><span class="q">Pe ce interfață configurez <code class="nw">ip <span class="nw">helper-address</span></code>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Pe interfața routerului care primește <span class="nw">broadcast-urile</span> DHCP ale clienților: interfața de gateway a clienților, subinterfața sau <span class="nw">SVI-ul</span> lor. Nu pe interfața spre serverul DHCP.</p></div></details><details><summary><span class="q">Pot pune mai multe adrese cu <code class="nw">ip <span class="nw">helper-address</span></code>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Da. Cu mai multe adrese helper pe aceeași interfață, routerul trimite fiecare cerere DHCP la fiecare dintre ele. Așa îndrepți clienții spre două servere DHCP, pentru redundanță.</p></div></details><details><summary><span class="q">Comanda <code class="nw">ip <span class="nw">helper-address</span></code> trimite doar DHCP?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Nu. Implicit trimite și alte câteva <span class="nw">broadcast-uri</span> UDP, de exemplu TFTP, DNS și NetBIOS. Pentru CCNA, <span class="nw">reține-o</span> ca fiind comanda de DHCP relay.</p></div></details><details><summary><span class="q">De ce are nevoie serverul DHCP de o rută înapoi?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p><span class="nw">Relay-ul</span> scrie în giaddr adresa interfeței care a primit <span class="nw">broadcast-ul</span> (aici 192.168.10.1). Serverul răspunde la acea adresă, deci are nevoie de rută spre rețeaua clienților.</p></div></details></div>
+      
+      <section class="related" aria-labelledby="rel-title">
+        <h2 id="rel-title">Citește și</h2>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../ghiduri/dhcp-cisco/"><span class="tagline">Ghid · 16 min</span><h3>Configurare DHCP pe Cisco: server, relay, depanare&nbsp;(2026)</h3><p>DHCPv4 pe Cisco explicat: procesul DORA, porturile UDP 67/68, lease, routerul ca server și client, ip <span class="nw">helper-address</span>, DHCP snooping, depanare și exerciții.</p></a><a class="card post-card lift" href="../../ghiduri/adrese-ipv6/"><span class="tagline">Ghid · 13 min</span><h3>Adresele IPv6 explicate (format, prescurtare,&nbsp;tipuri)</h3><p>Adresele IPv6 pe înțelesul tău: formatul pe 128 de biți, regulile de prescurtare, tipurile de adrese, <span class="nw">EUI-64</span> pas cu pas, SLAAC și DHCPv6, plus exerciții.</p></a></div>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="../../"><img src="../../assets/icon-96.webp" alt="" width="36" height="36" loading="lazy"><span>Routerel</span></a>
+        <p>Exersezi CCNA pe telefon: întrebări cu explicații, repetiția greșelilor și simulări de examen. În română și engleză.</p>
+      </div>
+      <div><h2>Aplicația</h2><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../#cum-functioneaza">Cum funcționează</a></li><li><a href="../../#faq">Întrebări frecvente</a></li></ul></div>
+      <div><h2>Resurse</h2><ul><li><a href="../../ghiduri/">Ghiduri CCNA</a></li><li><a href="../../articole/">Articole CCNA</a></li><li><a href="../../comenzi/">Comenzi Cisco IOS</a></li><li><a href="../../test-ccna/">Test CCNA gratuit</a></li><li><a href="../../tools/">Tools gratuite</a></li><li><a href="../../en/" hreflang="en" lang="en" data-set-lang="en">English</a></li></ul></div>
+      <div><h2>Legal și contact</h2><ul><li><a href="../../privacy">Confidențialitate</a></li><li><a href="../../terms">Termeni de utilizare</a></li><li><a href="../../delete-account">Ștergerea contului</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      <p>Routerel este o aplicație independentă și nu este afiliată, sponsorizată sau aprobată de Cisco Systems, Inc. Cisco, CCNA și Cisco Networking Academy sunt mărci ale Cisco Systems, Inc.</p>
+      <p>© 2026 Routerel</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

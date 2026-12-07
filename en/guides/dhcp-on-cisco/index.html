@@ -240,7 +240,7 @@ R2(config-if)# no shutdown
 <li>R1 replies by unicast to 192.168.20.1 (hence the route to LAN 20).</li>
 <li>R2 hands the reply to the client in LAN 20 on UDP port 68.</li>
 </ol>
-<p>The classic mistake is putting the helper on the interface that faces the server (G0/0/1 on R2). The command belongs where the <strong>clients&#39; broadcasts arrive</strong>.</p>
+<p>The classic mistake is putting the helper on the interface that faces the server (G0/0/1 on R2). The command belongs where the <strong>clients&#39; broadcasts arrive</strong>. The command also has its own page, with an example and the usual mistakes: <a href="../../commands/ip-helper-address/"><code class="nw">ip <span class="nw">helper-address</span></code></a>.</p>
 <h3 id="relaying-across-vlans">Relaying across&nbsp;VLANs</h3>
 <p>Each VLAN is a separate subnet with its own broadcast domain. If the DHCP server sits in a server VLAN, you add <code class="nw">ip <span class="nw">helper-address</span></code> to <strong>every</strong> gateway interface: each subinterface with <span class="nw">router-on-a-stick</span>, or each SVI on a Layer 3 switch.</p>
 <pre><code class="language-text">D1(config)# interface vlan 30
@@ -507,7 +507,7 @@ R1(dhcp-config)# lease 0 4
       
       <section class="related" aria-labelledby="rel-title">
         <h2 id="rel-title">Read next</h2>
-        <div class="grid grid--2"><a class="card post-card lift" href="../../../en/guides/ospf-explained/"><span class="tagline">Guide · 16 min</span><h3>OSPF Explained: <span class="nw">Single-Area</span> OSPFv2 Configuration&nbsp;(2026)</h3><p><span class="nw">Single-area</span> OSPF explained: router ID, neighbor states, DR/BDR election, cost, network and ip ospf configuration, show commands, troubleshooting and exercises.</p></a><a class="card post-card lift" href="../../../en/guides/cisco-ios-basic-commands/"><span class="tagline">Guide · 13 min</span><h3>Basic Cisco IOS Commands: CCNA Cheat&nbsp;Sheet</h3><p>Basic Cisco IOS commands cheat sheet for CCNA: CLI modes, initial setup, passwords and SSH, interfaces, saving the config, show commands and troubleshooting.</p></a></div>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../../en/commands/ip-helper-address/"><span class="tagline">Command · 5 min</span><h3>ip <span class="nw">helper-address</span>: DHCP Relay on Cisco, Step by&nbsp;Step</h3><p>What ip <span class="nw">helper-address</span> does, where to put it, a full DHCP relay example on Cisco IOS, how to verify it and the mistakes that leave PCs without an address.</p></a><a class="card post-card lift" href="../../../en/guides/ospf-explained/"><span class="tagline">Guide · 16 min</span><h3>OSPF Explained: <span class="nw">Single-Area</span> OSPFv2 Configuration&nbsp;(2026)</h3><p><span class="nw">Single-area</span> OSPF explained: router ID, neighbor states, DR/BDR election, cost, network and ip ospf configuration, show commands, troubleshooting and exercises.</p></a></div>
       </section>
     </article>
   </div>
@@ -520,11 +520,11 @@ R1(dhcp-config)# lease 0 4
         <p>CCNA practice on your phone: questions with explanations, spaced repetition and exam simulations. In English and Romanian.</p>
       </div>
       <div><h2>The app</h2><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/#how-it-works">How it works</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
-      <div><h2>Resources</h2><ul><li><a href="../../../en/guides/">CCNA guides</a></li><li><a href="../../../en/articles/">CCNA articles</a></li><li><a href="../../../en/ccna-practice-test/">Free practice test</a></li><li><a href="../../../en/tools/">Free tools</a></li><li><a href="../../../" hreflang="ro" lang="ro" data-set-lang="ro">Română</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="../../../en/guides/">CCNA guides</a></li><li><a href="../../../en/articles/">CCNA articles</a></li><li><a href="../../../en/commands/">Cisco IOS commands</a></li><li><a href="../../../en/ccna-practice-test/">Free practice test</a></li><li><a href="../../../en/tools/">Free tools</a></li><li><a href="../../../" hreflang="ro" lang="ro" data-set-lang="ro">Română</a></li></ul></div>
       <div><h2>Legal & contact</h2><ul><li><a href="../../../en/privacy">Privacy policy</a></li><li><a href="../../../en/terms">Terms of use</a></li><li><a href="../../../en/delete-account">Delete your account</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
     </div>
     <div class="disclaimer">
-      <p>Routerel is an independent app, not affiliated with, sponsored or endorsed by Cisco Systems, Inc. Cisco, CCNA and Cisco Networking Academy are trademarks of Cisco Systems, Inc.</p>
+      <p>Routerel is an independent app, not affiliated with, sponsored or endorsed by Cisco Systems, Inc. Cisco, CCNA and Cisco Networking Academy are trademarks of Cisco Systems, Inc.</p>
       <p>© 2026 Routerel</p>
     </div>
   </div>

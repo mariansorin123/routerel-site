@@ -1,0 +1,169 @@
+<!doctype html>
+<!-- Pagină generată. Nu o edita de mână: vezi tools/site/ (npm run build:guides / npm run sync:tools / npm run build:legal). -->
+<html lang="en" class="play-soon" data-utm-medium="command" data-utm-campaign="ip-nat-inside-source-en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ip nat inside source: Static NAT, Pool and PAT Overload</title>
+  <meta name="description" content="The three forms of ip nat inside source on Cisco IOS: static NAT, a pool and PAT overload, with a full example, how to verify it and common mistakes.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://routerel.app/en/commands/ip-nat-inside-source/">
+  <link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/ip-nat-inside-source/">
+  <link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/ip-nat-inside-source/">
+  <link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/ip-nat-inside-source/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../../assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Routerel">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:title" content="ip nat inside source: Static NAT, Pool and PAT Overload">
+  <meta property="og:description" content="The three forms of ip nat inside source on Cisco IOS: static NAT, a pool and PAT overload, with a full example, how to verify it and common mistakes.">
+  <meta property="og:url" content="https://routerel.app/en/commands/ip-nat-inside-source/">
+  <meta property="og:image" content="https://routerel.app/assets/og-en.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Routerel: the router chick mascot and the app name">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ip nat inside source: Static NAT, Pool and PAT Overload">
+  <meta name="twitter:description" content="The three forms of ip nat inside source on Cisco IOS: static NAT, a pool and PAT overload, with a full example, how to verify it and common mistakes.">
+  <meta name="twitter:image" content="https://routerel.app/assets/og-en.png">
+  <meta property="article:published_time" content="2026-12-01">
+  <meta property="article:modified_time" content="2026-12-01">
+  <meta name="routerel:updated" content="2026-12-01">
+  <link rel="preload" href="../../../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/roboto-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../style.css">
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("routerel-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}setTimeout(function(){if(!window.__rtl)d.classList.remove("js")},4000)})(document.documentElement)</script>
+  <script src="../../../assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://routerel.app/en/commands/ip-nat-inside-source/#article","headline":"ip nat inside source: Static NAT, Pool and PAT Overload","description":"The three forms of ip nat inside source on Cisco IOS: static NAT, a pool and PAT overload, with a full example, how to verify it and common mistakes.","inLanguage":"en","datePublished":"2026-12-01","dateModified":"2026-12-01","keywords":"ip nat inside source, ip nat inside source list overload, ip nat inside source static, NAT pool Cisco, PAT overload","author":{"@type":"Organization","name":"Routerel","url":"https://routerel.app/"},"publisher":{"@type":"Organization","name":"Routerel","logo":{"@type":"ImageObject","url":"https://routerel.app/assets/icon-512.png"}},"image":"https://routerel.app/assets/og-en.png","mainEntityOfPage":"https://routerel.app/en/commands/ip-nat-inside-source/","isPartOf":{"@id":"https://routerel.app/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://routerel.app/en/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://routerel.app/en/commands/"},{"@type":"ListItem","position":3,"name":"ip nat inside source: Static NAT, Pool and PAT Overload","item":"https://routerel.app/en/commands/ip-nat-inside-source/"}]},{"@type":"FAQPage","@id":"https://routerel.app/en/commands/ip-nat-inside-source/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What does overload do in ip nat inside source?","acceptedAnswer":{"@type":"Answer","text":"It turns the translation into PAT: many inside hosts share the same public address, and the router tells them apart by port. Without overload, every host needs its own address from the pool."}},{"@type":"Question","name":"Do I need a pool for PAT?","acceptedAnswer":{"@type":"Answer","text":"No. With ip nat inside source list 1 interface g0/1 overload, the router uses the address of the outside interface. You need a pool only if you have more public addresses to share."}},{"@type":"Question","name":"Which interface gets ip nat inside and which gets ip nat outside?","acceptedAnswer":{"@type":"Answer","text":"ip nat inside goes on the interface that faces your private network, ip nat outside on the one that faces the provider. ip nat inside source does nothing until both are set."}},{"@type":"Question","name":"What is the order of the addresses in static NAT?","acceptedAnswer":{"@type":"Answer","text":"The inside local address first (the private one, set on the server), then the inside global address (the public one, seen from the Internet)."}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rtl-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#2f6bff"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../../../en/" aria-label="Routerel home"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36"><span>Routerel</span></a>
+    <nav class="main-nav" aria-label="Main"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language"><a href="../../../comenzi/ip-nat-inside-source/" hreflang="ro" lang="ro" title="Română">RO</a><span aria-current="true" lang="en">EN</span></div>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+      <a class="btn btn--sm header-cta" data-play data-soon-href="../../../en/#pricing" href="../../../en/#pricing"><span data-when="live">Try free</span><span data-when="soon">See pricing</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Main" hidden>
+    <div class="container"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+  </nav>
+</header>
+<main id="main">
+  <div class="container section section--tight">
+    <article class="prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../../../en/commands/">Commands</a></li><li><span aria-current="page">ip nat inside source: Static NAT, Pool and PAT Overload</span></li></ol></nav>
+      <p class="eyebrow">Cisco IOS command</p>
+      <h1><span class="cmd-h">ip nat inside source:</span> static&nbsp;NAT, pool and PAT&nbsp;overload</h1>
+      <div class="article-meta">
+        <span class="avatar"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><circle cx="23" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="24" cy="31.5" r="3" fill="#1a1d24"/><circle cx="41" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="42" cy="31.5" r="3" fill="#1a1d24"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg></span>
+        <span>The Routerel team</span><span aria-hidden="true">·</span>
+        <span>Updated: <time datetime="2026-12-01">December 1, 2026</time></span><span aria-hidden="true">·</span>
+        <span>5 min read</span>
+      </div>
+      <div class="ref-card ref-card--cmd"><p class="ref-label">Syntax</p><pre class="ref-code"><code><span class="nw">ip</span> <span class="nw">nat</span> <span class="nw">inside</span> <span class="nw">source</span> <span class="nw">...</span></code></pre><dl class="ref-meta"><div><dt>Static NAT</dt><dd><code>ip nat inside source static <span class="nw">local-ip</span> <span class="nw">global-ip</span></code></dd></div><div><dt>Pool</dt><dd><code>ip nat inside source list acl pool name [overload]</code></dd></div><div><dt>PAT</dt><dd><code>ip nat inside source list acl interface name overload</code></dd></div><div><dt>Mode</dt><dd>Global configuration (<code class="nw">R1(config)#</code>)</dd></div><div><dt>Does</dt><dd>Tells the router which inside addresses to translate, and into what</dd></div><div><dt>CCNA topic</dt><dd>NAT for IPv4 (CCNA 3 · CEN)</dd></div><div><dt>In the simulator</dt><dd>Yes, in the lab “PAT: the LAN can&#39;t get to the Internet”</dd></div></dl></div>
+      <p class="lead"><code class="nw">ip nat inside source</code> is the command that holds the translation rule: which inside addresses the router translates, and into what. It has three forms that matter for the CCNA, and none of them works until the interfaces are marked with <code class="nw">ip nat inside</code> and <code class="nw">ip nat outside</code>.</p>
+      <nav class="toc toc--fold" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc-list"><span class="toc-toggle-t">Contents</span> <span class="toc-toggle-n">5 sections</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ol id="toc-list"><li><a href="#what-the-command-does">What the command does</a></li><li><a href="#full-example">Full example</a></li><li><a href="#how-to-check-it">How to check it</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ol></nav>
+<h2 id="what-the-command-does">What the command&nbsp;does</h2>
+<p><strong>Static NAT</strong> ties one private address to one public address, permanently and in both directions. It is for servers that must be reached from the Internet:</p>
+<pre><code>ip nat inside source static 192.168.10.50 203.0.113.5
+</code></pre>
+<p><strong>A pool</strong> gives each inside host its own public address, for as long as the translation lasts. The ACL says who is translated:</p>
+<pre><code>access-list 1 permit 192.168.10.0 0.0.0.255
+ip nat pool PUBLIC 203.0.113.1 203.0.113.4 netmask 255.255.255.248
+ip nat inside source list 1 pool PUBLIC
+</code></pre>
+<p><strong>PAT (overload)</strong> lets the whole network share one public address; the router tells the connections apart by port:</p>
+<pre><code>access-list 1 permit 192.168.10.0 0.0.0.255
+ip nat inside source list 1 interface g0/1 overload
+</code></pre>
+<p>In the last two, the ACL doesn&#39;t filter traffic. A <code class="nw">permit</code> means &quot;translate this address&quot;; whatever it doesn&#39;t match leaves untranslated.</p>
+<h2 id="full-example">Full example</h2>
+<p>R1 connects the LAN 192.168.10.0/24 to the provider. The PCs go out through PAT on the address of G0/1, and the server SRV is published at 203.0.113.5, an address from the block that the provider routes to R1.</p>
+<figure class="topology"><div class="topology-frame"><svg class="topology-svg" xmlns="http://www.w3.org/2000/svg" viewBox="-22 -57 261 477" width="261" height="477" style="--topo-w:261" role="img" aria-labelledby="topo-1-t topo-1-d"><title id="topo-1-t">R1 translates the LAN (inside) toward the provider (outside)</title><desc id="topo-1-d">Devices: PC1, .11; PC2, .12; SRV, .50; SW1; R1; ISP. Links: SW1 to PC1; SW1 to PC2; SW1 to SRV; R1 G0/0 .1 to SW1 (192.168.10.0/24); R1 G0/1 .2 to ISP .1 (198.51.100.0/30).</desc><line class="tl" x1="110" y1="106.4" x2="0" y2="0" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><line class="tl" x1="110" y1="106.4" x2="110" y2="0" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><line class="tl" x1="110" y1="106.4" x2="220" y2="0" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><line class="tl" x1="110" y1="228" x2="110" y2="106.4" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><line class="tl" x1="110" y1="228" x2="110" y2="380" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><g class="tk tk--net"><rect x="55.5" y="158.2" width="109" height="18" rx="6" fill="#f2f4f7" stroke="#cdd2da" stroke-width="1"/><text x="110" y="171.2" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">192.168.10.0/24</text></g><g class="tk tk--net"><rect x="55.5" y="295" width="109" height="18" rx="6" fill="#f2f4f7" stroke="#cdd2da" stroke-width="1"/><text x="110" y="308" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">198.51.100.0/30</text></g><g class="tk"><rect x="81.9" y="182.5" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="195.5" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/0 .1</text></g><g class="tk"><rect x="81.9" y="264.6" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="277.6" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/1 .2</text></g><g class="tk"><rect x="98.4" y="325.4" width="23.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="338.4" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">.1</text></g><g class="tnode"><g transform="translate(0,0)"><rect x="-15" y="-12" width="30" height="19" rx="4" class="ti-bg" fill="#f2f4f7"/><rect x="-15" y="-12" width="30" height="19" rx="4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4"/><path d="M-6 11h12M0 7v4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4" stroke-linecap="round"/></g><text class="tn" x="0" y="-37" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">PC1</text><text class="ta" x="0" y="-23" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">.11</text></g><g class="tnode"><g transform="translate(110,0)"><rect x="-15" y="-12" width="30" height="19" rx="4" class="ti-bg" fill="#f2f4f7"/><rect x="-15" y="-12" width="30" height="19" rx="4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4"/><path d="M-6 11h12M0 7v4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4" stroke-linecap="round"/></g><text class="tn" x="110" y="-37" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">PC2</text><text class="ta" x="110" y="-23" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">.12</text></g><g class="tnode"><g transform="translate(220,0)"><rect x="-12" y="-15" width="24" height="30" rx="5" class="ti-bg" fill="#f2f4f7"/><rect x="-12" y="-15" width="24" height="30" rx="5" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4"/><path d="M-6 -6h12M-6 0h12M-6 6h12" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4" stroke-linecap="round"/></g><text class="tn" x="220" y="-40" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">SRV</text><text class="ta" x="220" y="-26" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">.50</text></g><g class="tnode"><g transform="translate(110,106.4)"><rect x="-21" y="-10" width="42" height="20" rx="5" class="ti-br" fill="#2f6bff"/><path d="M-12 -3h22l-4 -3M12 3h-22l4 3" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="139" y="109.4" text-anchor="start" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">SW1</text></g><g class="tnode"><g transform="translate(110,228)"><ellipse cx="0" cy="6" rx="18" ry="6" class="ti-dk" fill="#1f4fd1"/><rect x="-18" y="-4" width="36" height="10" class="ti-dk" fill="#1f4fd1"/><ellipse cx="0" cy="-4" rx="18" ry="6" class="ti-br" fill="#2f6bff"/><path d="M-8 -4h16M0 -8v8" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="136" y="231" text-anchor="start" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">R1</text></g><g class="tnode"><g transform="translate(110,380)"><ellipse cx="0" cy="6" rx="18" ry="6" class="ti-dk" fill="#1f4fd1"/><rect x="-18" y="-4" width="36" height="10" class="ti-dk" fill="#1f4fd1"/><ellipse cx="0" cy="-4" rx="18" ry="6" class="ti-br" fill="#2f6bff"/><path d="M-8 -4h16M0 -8v8" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="110" y="409" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">ISP</text></g></svg></div><figcaption>R1 translates the LAN (inside) toward the provider (outside)</figcaption></figure>
+<p>On R1:</p>
+<pre><code>R1(config)# interface g0/0
+R1(config-if)# ip address 192.168.10.1 255.255.255.0
+R1(config-if)# ip nat inside
+R1(config-if)# no shutdown
+R1(config-if)# exit
+R1(config)# interface g0/1
+R1(config-if)# ip address 198.51.100.2 255.255.255.252
+R1(config-if)# ip nat outside
+R1(config-if)# no shutdown
+R1(config-if)# exit
+R1(config)# ip route 0.0.0.0 0.0.0.0 198.51.100.1
+R1(config)# access-list 1 permit 192.168.10.0 0.0.0.255
+R1(config)# ip nat inside source list 1 interface g0/1 overload
+R1(config)# ip nat inside source static 192.168.10.50 203.0.113.5
+</code></pre>
+<aside class="cta-inline" aria-label="Routerel on Google Play"><img src="../../../assets/icon-96.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><p><strong>Practice NAT on your phone.</strong> 45+ questions with explanations and 3 troubleshooting labs in the network&nbsp;simulator.</p><a class="cta-inline-link" data-play data-soon-href="../../../en/" href="../../../en/"><span data-when="live">Get it on Google&nbsp;Play</span><span data-when="soon">Routerel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="cta-inline-ios">Android only for now.</p></aside>
+<h2 id="how-to-check-it">How to check&nbsp;it</h2>
+<p>After PC1 and PC2 each send one ping to 192.0.2.80, on the Internet:</p>
+<pre><code>R1# show ip nat translations
+Pro  Inside global     Inside local       Outside local      Outside global
+---  203.0.113.5       192.168.10.50      ---                ---
+icmp 198.51.100.2:1    192.168.10.11:1    192.0.2.80:1       192.0.2.80:1
+icmp 198.51.100.2:2    192.168.10.12:1    192.0.2.80:1       192.0.2.80:2
+</code></pre>
+<p>The line with <code class="nw">---</code> is the static translation, in the table even without traffic. Both PCs go out as 198.51.100.2; they used the same ICMP identifier, 1, so the router gave PC2 a different one, 2.</p>
+<p>The rules and the interface roles are also in the running configuration:</p>
+<pre><code>R1# show running-config | include nat
+ ip nat inside
+ ip nat outside
+ip nat inside source list 1 interface GigabitEthernet0/1 overload
+ip nat inside source static 192.168.10.50 203.0.113.5
+</code></pre>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li><strong>The interface roles are swapped or missing.</strong> <code class="nw">show ip nat statistics</code> lists the inside and the outside interfaces. A LAN on subinterfaces needs <code class="nw">ip nat inside</code> on each one.</li>
+<li><strong><code class="nw">overload</code> is missing.</strong> With a pool of four addresses, only four hosts get out at the same time.</li>
+<li><strong>The ACL doesn&#39;t match all the inside networks,</strong> usually because of the wildcard mask.</li>
+<li><strong>The static addresses are in the wrong order.</strong> The private address comes first, then the public one.</li>
+<li><strong>The provider has no route to the pool.</strong> Addresses that aren&#39;t on the link between you, such as 203.0.113.0/29 here, must be routed to R1.</li>
+<li><strong>A static address is also inside the pool.</strong> Leave it out of the range, like .5 in the examples above.</li>
+</ul>
+<p>To publish a single port instead of a whole address, the static form takes a protocol and two ports: <code>ip nat inside source static tcp 192.168.10.50 443 198.51.100.2 443</code>.</p>
+<p>Read the whole topic in the <a href="../../guides/nat-and-pat/">NAT and PAT guide</a>.</p>
+<div class="cta-box cta-box--article cta-play has-qr"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><path d="M19 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M37 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle cx="15" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle cx="49" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg><div class="cta-main"><h3>Practice <code class="nw">ip nat inside source</code> in the&nbsp;simulator</h3><p>3 troubleshooting labs in the Routerel network simulator, including one where the PCs reach their router but not the Internet until you fix the translation, plus 45+ questions on NAT and PAT, each explained right after you&nbsp;answer.</p><div class="cta-get"><div class="cta-android"><a class="play" data-play data-soon-href="../../../en/" href="../../../en/"><svg viewBox="0 0 26 28" aria-hidden="true" focusable="false"><path d="M3 2.6v22.8c0 1.2 1.3 1.9 2.3 1.3l19.4-11.4c1-.6 1-2 0-2.6L5.3 1.3C4.3.7 3 1.4 3 2.6z" fill="url(#rtl-play)"/><path d="M3 2.6v22.8c0 .5.2.9.5 1.1L15 14 3.5 1.5c-.3.2-.5.6-.5 1.1z" fill="#fff" opacity=".18"/></svg><span><small data-when="live">Get it on</small><small data-when="soon">Coming soon to</small><strong>Google Play</strong></span></a><p class="cta-trial" data-when="live"><span class="nw">7-day</span> free trial for new&nbsp;subscribers</p></div><p class="cta-ios">Android only for now. The guides and free tools on this site work on your iPhone too.</p></div></div><figure class="cta-qr"><img src="../../../assets/qr/command-ip-nat-inside-source-en.svg" width="132" height="132" alt="QR code for Routerel on Google Play" loading="lazy" decoding="async"><figcaption>Scan with your<br>Android phone</figcaption></figure></div><h2 id="frequently-asked-questions">Frequently asked&nbsp;questions</h2>
+<div class="faq faq--article"><details><summary><span class="q">What does overload do in <code class="nw">ip nat inside source</code>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>It turns the translation into PAT: many inside hosts share the same public address, and the router tells them apart by port. Without overload, every host needs its own address from the pool.</p></div></details><details><summary><span class="q">Do I need a pool for PAT?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>No. With <code>ip nat inside source list 1 interface g0/1 overload</code>, the router uses the address of the outside interface. You need a pool only if you have more public addresses to share.</p></div></details><details><summary><span class="q">Which interface gets <code class="nw">ip nat inside</code> and which gets <code class="nw">ip nat outside</code>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p><code class="nw">ip nat inside</code> goes on the interface that faces your private network, <code class="nw">ip nat outside</code> on the one that faces the provider. <code class="nw">ip nat inside source</code> does nothing until both are set.</p></div></details><details><summary><span class="q">What is the order of the addresses in static NAT?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>The inside local address first (the private one, set on the server), then the inside global address (the public one, seen from the Internet).</p></div></details></div>
+      
+      <section class="related" aria-labelledby="rel-title">
+        <h2 id="rel-title">Read next</h2>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../../en/guides/nat-and-pat/"><span class="tagline">Guide · 15 min</span><h3>NAT and PAT Explained: Static, Dynamic, Overload&nbsp;(2026)</h3><p>NAT and PAT for CCNA: private ranges, inside local vs inside global, static, dynamic and overload, Cisco IOS config, verification, port forwarding, exercises.</p></a><a class="card post-card lift" href="../../../en/guides/cisco-acls/"><span class="tagline">Guide · 16 min</span><h3>Cisco ACLs Explained: Standard, Extended, Wildcards&nbsp;(2026)</h3><p>Cisco ACLs explained: standard vs extended, numbered vs named, wildcard masks, implicit deny, placement, IOS configuration, verification and exercises.</p></a></div>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="../../../en/"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36" loading="lazy"><span>Routerel</span></a>
+        <p>CCNA practice on your phone: questions with explanations, spaced repetition and exam simulations. In English and Romanian.</p>
+      </div>
+      <div><h2>The app</h2><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/#how-it-works">How it works</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="../../../en/guides/">CCNA guides</a></li><li><a href="../../../en/articles/">CCNA articles</a></li><li><a href="../../../en/commands/">Cisco IOS commands</a></li><li><a href="../../../en/ccna-practice-test/">Free practice test</a></li><li><a href="../../../en/tools/">Free tools</a></li><li><a href="../../../" hreflang="ro" lang="ro" data-set-lang="ro">Română</a></li></ul></div>
+      <div><h2>Legal & contact</h2><ul><li><a href="../../../en/privacy">Privacy policy</a></li><li><a href="../../../en/terms">Terms of use</a></li><li><a href="../../../en/delete-account">Delete your account</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      <p>Routerel is an independent app, not affiliated with, sponsored or endorsed by Cisco Systems, Inc. Cisco, CCNA and Cisco Networking Academy are trademarks of Cisco Systems, Inc.</p>
+      <p>© 2026 Routerel</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

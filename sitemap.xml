@@ -23,7 +23,7 @@
   </url>
   <url>
     <loc>https://routerel.app/articole/ccna-v2-2027/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/articole/ccna-v2-2027/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/articles/ccna-v2-2027-changes/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/articles/ccna-v2-2027-changes/"/>
@@ -57,6 +57,41 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/articles/best-ccna-resources-2026/"/>
   </url>
   <url>
+    <loc>https://routerel.app/comenzi/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/comenzi/ip-helper-address/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/ip-helper-address/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/ip-helper-address/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/ip-helper-address/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/comenzi/ip-nat-inside-source/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/ip-nat-inside-source/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/ip-nat-inside-source/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/ip-nat-inside-source/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/comenzi/show-ip-ospf-neighbor/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-ip-ospf-neighbor/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-ip-ospf-neighbor/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-ip-ospf-neighbor/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/comenzi/switchport-trunk-native-vlan/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/switchport-trunk-native-vlan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/switchport-trunk-native-vlan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/switchport-trunk-native-vlan/"/>
+  </url>
+  <url>
     <loc>https://routerel.app/delete-account</loc>
     <lastmod>2026-11-05</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/delete-account"/>
@@ -86,7 +121,7 @@
   </url>
   <url>
     <loc>https://routerel.app/en/articles/ccna-v2-2027-changes/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/articole/ccna-v2-2027/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/articles/ccna-v2-2027-changes/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/articles/ccna-v2-2027-changes/"/>
@@ -125,6 +160,41 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/test-ccna/subnetting/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/ccna-practice-test/subnetting/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/ccna-practice-test/subnetting/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/en/commands/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/en/commands/ip-helper-address/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/ip-helper-address/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/ip-helper-address/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/ip-helper-address/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/en/commands/ip-nat-inside-source/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/ip-nat-inside-source/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/ip-nat-inside-source/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/ip-nat-inside-source/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/en/commands/show-ip-ospf-neighbor/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-ip-ospf-neighbor/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-ip-ospf-neighbor/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-ip-ospf-neighbor/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/en/commands/switchport-trunk-native-vlan/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/switchport-trunk-native-vlan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/switchport-trunk-native-vlan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/switchport-trunk-native-vlan/"/>
   </url>
   <url>
     <loc>https://routerel.app/en/delete-account</loc>
@@ -212,7 +282,7 @@
   </url>
   <url>
     <loc>https://routerel.app/en/guides/what-is-ccna/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/ghiduri/ce-este-ccna/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/guides/what-is-ccna/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/guides/what-is-ccna/"/>
@@ -296,7 +366,7 @@
   </url>
   <url>
     <loc>https://routerel.app/ghiduri/ce-este-ccna/</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/ghiduri/ce-este-ccna/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/guides/what-is-ccna/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/guides/what-is-ccna/"/>

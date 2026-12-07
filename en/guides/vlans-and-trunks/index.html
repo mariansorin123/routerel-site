@@ -176,6 +176,7 @@
 <li><strong>Move the native VLAN off VLAN 1</strong> to a dedicated VLAN with no users in it (for example 999). This reduces the risk of a <strong><span class="nw">double-tagging</span></strong> attack: an attacker connected to a port in the native VLAN sends a frame with two tags; the first switch strips the outer one (the native VLAN&#39;s, which leaves on the trunk untagged), and the second switch reads the inner one and delivers the frame into a different VLAN.</li>
 <li><strong>Don&#39;t use the native VLAN for data or management.</strong></li>
 </ol>
+<p>The command that changes it, how to verify it and what a mismatch looks like are on the page about <a href="../../commands/switchport-trunk-native-vlan/"><code>switchport trunk native vlan</code></a>.</p>
 <h2 id="the-allowed-vlan-list">The allowed VLAN&nbsp;list</h2>
 <p>By default, a trunk lets <strong>all</strong> VLANs through. It&#39;s safer and cleaner to allow only what you need:</p>
 <pre><code class="language-text">S1(config-if)# switchport trunk allowed vlan 10,20,99,999
@@ -522,7 +523,7 @@ R1(config-if)# no shutdown
       
       <section class="related" aria-labelledby="rel-title">
         <h2 id="rel-title">Read next</h2>
-        <div class="grid grid--2"><a class="card post-card lift" href="../../../en/guides/dhcp-on-cisco/"><span class="tagline">Guide · 16 min</span><h3>DHCP on Cisco: Server, Relay and Troubleshooting&nbsp;(2026)</h3><p>DHCPv4 on Cisco explained: the DORA process, UDP 67/68, leases, router as server and client, ip <span class="nw">helper-address</span>, DHCP snooping, troubleshooting and exercises.</p></a><a class="card post-card lift" href="../../../en/guides/ospf-explained/"><span class="tagline">Guide · 16 min</span><h3>OSPF Explained: <span class="nw">Single-Area</span> OSPFv2 Configuration&nbsp;(2026)</h3><p><span class="nw">Single-area</span> OSPF explained: router ID, neighbor states, DR/BDR election, cost, network and ip ospf configuration, show commands, troubleshooting and exercises.</p></a></div>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../../en/commands/switchport-trunk-native-vlan/"><span class="tagline">Command · 5 min</span><h3>switchport trunk native vlan: What It Does, When to Change&nbsp;It</h3><p>What switchport trunk native vlan does, when to change it, a full Cisco IOS example, how to verify it and what a native VLAN mismatch looks like.</p></a><a class="card post-card lift" href="../../../en/guides/dhcp-on-cisco/"><span class="tagline">Guide · 16 min</span><h3>DHCP on Cisco: Server, Relay and Troubleshooting&nbsp;(2026)</h3><p>DHCPv4 on Cisco explained: the DORA process, UDP 67/68, leases, router as server and client, ip <span class="nw">helper-address</span>, DHCP snooping, troubleshooting and exercises.</p></a></div>
       </section>
     </article>
   </div>
@@ -535,11 +536,11 @@ R1(config-if)# no shutdown
         <p>CCNA practice on your phone: questions with explanations, spaced repetition and exam simulations. In English and Romanian.</p>
       </div>
       <div><h2>The app</h2><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/#how-it-works">How it works</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
-      <div><h2>Resources</h2><ul><li><a href="../../../en/guides/">CCNA guides</a></li><li><a href="../../../en/articles/">CCNA articles</a></li><li><a href="../../../en/ccna-practice-test/">Free practice test</a></li><li><a href="../../../en/tools/">Free tools</a></li><li><a href="../../../" hreflang="ro" lang="ro" data-set-lang="ro">Română</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="../../../en/guides/">CCNA guides</a></li><li><a href="../../../en/articles/">CCNA articles</a></li><li><a href="../../../en/commands/">Cisco IOS commands</a></li><li><a href="../../../en/ccna-practice-test/">Free practice test</a></li><li><a href="../../../en/tools/">Free tools</a></li><li><a href="../../../" hreflang="ro" lang="ro" data-set-lang="ro">Română</a></li></ul></div>
       <div><h2>Legal & contact</h2><ul><li><a href="../../../en/privacy">Privacy policy</a></li><li><a href="../../../en/terms">Terms of use</a></li><li><a href="../../../en/delete-account">Delete your account</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
     </div>
     <div class="disclaimer">
-      <p>Routerel is an independent app, not affiliated with, sponsored or endorsed by Cisco Systems, Inc. Cisco, CCNA and Cisco Networking Academy are trademarks of Cisco Systems, Inc.</p>
+      <p>Routerel is an independent app, not affiliated with, sponsored or endorsed by Cisco Systems, Inc. Cisco, CCNA and Cisco Networking Academy are trademarks of Cisco Systems, Inc.</p>
       <p>© 2026 Routerel</p>
     </div>
   </div>
