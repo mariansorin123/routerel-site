@@ -16,7 +16,7 @@
   var answered = 0, correct = 0;
 
   var TXT = lang === "ro"
-    ? { count: function (a, n, c) { return a + " din " + n + " rezolvate · " + c + " corecte"; }, result: function (c, n) { return "Ai răspuns corect la " + c + " din " + n + " (" + Math.round(c / n * 100) + "%)."; } }
+    ? { count: function (a, n, c) { return a + " din " + n + " rezolvate · " + (c === 1 ? c + " corectă" : (c % 100 >= 1 && c % 100 <= 19) || c === 0 ? c + " corecte" : c + " de corecte"); }, result: function (c, n) { return "Ai răspuns corect la " + c + " din " + n + " (" + Math.round(c / n * 100) + "%)."; } }
     : { count: function (a, n, c) { return a + " of " + n + " answered · " + c + " correct"; }, result: function (c, n) { return "You got " + c + " of " + n + " right (" + Math.round(c / n * 100) + "%)."; } };
 
   function shuffle(card) {

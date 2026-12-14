@@ -195,9 +195,12 @@ var CF_ANALYTICS_TOKEN = "770e57b2a5224f4d944b0b5b2de53a5f";
     var quiet = document.querySelectorAll("[data-final], [data-no-sticky]");
     var heroOut = false, footerIn = false, quietIn = [];
     var ticking = false;
+    var pbar = document.querySelector(".promo-bar");
     function update() {
       ticking = false;
       if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
+      // bara de ofertă stă în fluxul paginii; antetul fix coboară sub ea și urcă la 0 pe măsură ce bara iese din ecran
+      if (pbar && pbar.offsetHeight) doc.style.setProperty("--promo-y", Math.max(0, pbar.offsetHeight - window.scrollY) + "px");
       if (sticky) {
         var show = heroOut && !footerIn && quietIn.length === 0;
         sticky.classList.toggle("is-visible", show);
@@ -606,6 +609,192 @@ var CF_ANALYTICS_TOKEN = "770e57b2a5224f4d944b0b5b2de53a5f";
     document.body.appendChild(s);
   }
 
+  /* ---------- Oferta de Crăciun: bara de sus + pop-up (50% la prima lună din planul lunar, până pe 25 decembrie 2026) ----------
+     Bara e în HTML-ul paginilor (chrome.mjs), deci nu sare nimic la încărcare; scriptul mic din <head> pune clasa promo-off pe <html>
+     după expirare sau pe iPhone, înainte de desenare, și definește window.__promoLeft (zilele rămase). Pop-up-ul se construiește aici,
+     din JS, și apare o singură dată pe vizitator, la ~2 s după încărcarea paginii (nu peste conținut imediat). Clic pe bară îl
+     deschide oricând. Se închide cu X, Esc sau clic în afară.
+     Data (ceasul vizitatorului) și codul sunt aici și în <head>-ul din chrome.mjs; după data de mai jos nu pornește nimic.
+     Ca să oprești oferta mai devreme: PROMO_END = 0 aici, în chrome.mjs și în paginile scrise de mână (testul le compară). */
+  var PROMO_END = Date.UTC(2026, 11, 25, 21, 59, 59); // 25 dec 2026, 23:59:59 ora României (UTC+2)
+  var PROMO_CODE = "CHRISTMAS50";
+  var PROMO_KEY = "routerel-promo-christmas50";
+  var PROMO_TEXT = {
+    ro: {
+      title: "Reducere de Crăciun", seal: "−50%", sub: "la prima&nbsp;lună din abonamentul&nbsp;lunar", until: "Până pe 25&nbsp;decembrie",
+      body: "50% reducere la prima lună din abonamentul lunar, până pe 25 decembrie.",
+      instead: "În locul celor 7 zile gratuite",
+      codeLabel: "Codul tău", copy: "Copiază codul", copied: "Copiat",
+      play: "Descarcă din Google&nbsp;Play", playAria: "Descarcă Routerel din Google Play",
+      open: "Ai deja aplicația? Deschide oferta", more: "Cum folosesc codul și condiții",
+      how: "<strong>Unde pui codul:</strong> în aplicație, <strong>Cont</strong> → <strong>Abonament</strong> → <strong>Vezi&nbsp;abonamentul</strong> → <strong>Ai un cod de reducere?</strong> → <strong>Aplică</strong>. Ai nevoie de&nbsp;cont.",
+      terms: "Doar pentru planul lunar și doar pentru prima lună; apoi prețul normal. Înlocuiește proba gratuită de 7 zile. Nu se aplică abonaților de acum (cu abonament activ sau în probă). Dacă ai mai avut un abonament, aplicația îți poate arăta o ofertă de revenire în locul câmpului pentru cod. Valabil până pe 25 decembrie, ora 23:59 (ora&nbsp;României).",
+      close: "Închide oferta"
+    },
+    en: {
+      title: "Christmas discount", seal: "−50%", sub: "on the first&nbsp;month of the monthly&nbsp;plan", until: "Until December&nbsp;25",
+      body: "50% off your first month of the monthly plan, until December 25.",
+      instead: "Instead of the 7-day free trial",
+      codeLabel: "Your code", copy: "Copy code", copied: "Copied",
+      play: "Get it on Google&nbsp;Play", playAria: "Get Routerel on Google Play",
+      open: "Already have the app? Open the offer", more: "How to use the code, and terms",
+      how: "<strong>Where to enter it:</strong> in the app, <strong>Account</strong> → <strong>Subscription</strong> → <strong>See&nbsp;the&nbsp;subscription</strong> → <strong>Have a discount code?</strong> → <strong>Apply</strong>. You need an&nbsp;account.",
+      terms: "Monthly plan only, first month only; then the regular price. It replaces the 7-day free trial. It doesn’t apply to current subscribers (active subscription or trial). If you had a subscription before, the app may show its own win-back offer instead of the code field. Valid until December 25, 11:59&nbsp;PM (Romania&nbsp;time).",
+      close: "Close the offer"
+    }
+  };
+  // Felul paginii, pentru utm_content (ce fel de pagină aduce instalări).
+  function promoPage() {
+    var p = location.pathname.replace(/index\.html$/, "");
+    if (/^\/(en\/)?$/.test(p)) return "home";
+    if (/^\/(test-ccna|en\/ccna-practice-test)\//.test(p)) return "test";
+    if (/^\/(tools|en\/tools)\//.test(p)) return "tools";
+    if (/^\/(ghiduri|en\/guides)\//.test(p)) return "guide";
+    if (/^\/(articole|en\/articles)\//.test(p)) return "article";
+    return "other";
+  }
+  // Linkul din Play cu referrer-ul campaniei (utm_campaign=christmas50), în felul celorlalte butoane de pe site.
+  function promoPlayHref(page) {
+    var ref = "utm_source=routerel.app&utm_medium=popup&utm_campaign=christmas50&utm_content=" + page;
+    return PLAY_URL + (PLAY_URL.indexOf("?") < 0 ? "?" : "&") + "referrer=" + encodeURIComponent(ref);
+  }
+  var STAR = "M0-7 1.8-1.8 7 0 1.8 1.8 0 7-1.8 1.8-7 0-1.8-1.8z";
+  // Decor: mic, cu poziții fixe în px (nu se mută cu lățimea): sub X, în dreapta textului, și pe marginile benzii cu data (doar pe ecrane late).
+  var PROMO_DECO =
+    '<svg class="promo-deco promo-deco-a promo-tw" viewBox="-8 -8 16 16" aria-hidden="true" focusable="false"><path fill="#ffd479" d="' + STAR + '"/></svg>' +
+    '<svg class="promo-deco promo-deco-b" viewBox="-9 -9 18 18" aria-hidden="true" focusable="false"><path fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" d="M0-8v16M-7-4l14 8M-7 4l14-8"/></svg>' +
+    '<svg class="promo-deco promo-deco-c promo-tw promo-tw2" viewBox="-8 -8 16 16" aria-hidden="true" focusable="false"><path fill="#fff" d="' + STAR + '"/></svg>';
+
+  // Bara de ofertă: tot pe un rând, la orice mărime de font. Mai întâi dispar zilele, apoi textul butonului, apoi „prima lună cu”.
+  function fitPromoBar(bar) {
+    var tiers = ["promo-bar--t1", "promo-bar--t2", "promo-bar--t3"];
+    tiers.forEach(function (c) { bar.classList.remove(c); });
+    for (var i = 0; i < tiers.length && bar.scrollWidth > bar.clientWidth; i++) bar.classList.add(tiers[i]);
+  }
+
+  function setupPromo() {
+    if (Date.now() >= PROMO_END) return; // oferta s-a terminat: nimic nu mai pornește
+    var live = typeof PLAY_URL === "string" && /^https:\/\/play\.google\.com\//.test(PLAY_URL);
+    var bar = document.querySelector("[data-promo-open]");
+    if (!bar || !live || doc.classList.contains("is-ios") || doc.classList.contains("promo-off")) return; // fără bară în HTML (pagini legale, 404) nu e nimic de făcut
+    var T = PROMO_TEXT[lang] || PROMO_TEXT.en;
+    var page = promoPage();
+    var android = /Android/i.test(navigator.userAgent || "");
+    var wrap = null, opener = null, shown = false;
+    var fitRaf = 0;
+    function fit() { if (!fitRaf) fitRaf = requestAnimationFrame(function () { fitRaf = 0; fitPromoBar(bar); }); }
+    fitPromoBar(bar);
+    window.addEventListener("resize", fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    var left = function () { return window.__promoLeft ? window.__promoLeft() : ""; };
+
+    function remember() { try { localStorage.setItem(PROMO_KEY, "1"); } catch (e) { /* stocare indisponibilă: nimic */ } }
+    function close() {
+      if (!wrap) return;
+      remember();
+      document.removeEventListener("keydown", onKey, true);
+      var w = wrap; wrap = null;
+      w.classList.remove("is-in");
+      setTimeout(function () { if (w.parentNode) w.parentNode.removeChild(w); }, reduceMotion ? 0 : 220);
+      if (opener && opener.focus && document.contains(opener)) { try { opener.focus({ preventScroll: true }); } catch (e) { /* nimic */ } }
+    }
+    function onKey(e) {
+      if (!wrap) return;
+      if (e.key === "Escape") { e.preventDefault(); close(); return; }
+      if (e.key !== "Tab") return;
+      var f = wrap.querySelectorAll("a[href], button:not([disabled]), summary");
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1], at = document.activeElement;
+      var card = wrap.querySelector(".promo-card");
+      if (!wrap.contains(at)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && (at === first || at === card)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && at === last) { e.preventDefault(); first.focus(); }
+    }
+    function copy(btn, status) {
+      function done(ok) {
+        if (!ok) return;
+        btn.style.minWidth = btn.getBoundingClientRect().width + "px"; // lățimea rămâne aceeași când textul se schimbă
+        btn.querySelector("span").textContent = T.copied;
+        btn.classList.add("is-done");
+        status.textContent = T.copied + ": " + PROMO_CODE;
+        setTimeout(function () {
+          if (!btn.isConnected) return;
+          btn.querySelector("span").textContent = T.copy; btn.classList.remove("is-done"); status.textContent = "";
+        }, 2400);
+      }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = PROMO_CODE; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        btn.focus();
+        done(ok);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(PROMO_CODE).then(function () { done(true); }, fallback);
+      else fallback();
+    }
+    function show(manual) {
+      if (shown && wrap) return;
+      if (Date.now() >= PROMO_END) return;
+      if (!manual) {
+        // arătarea automată nu întrerupe pe cine scrie sau pe cine are meniul deschis: se încearcă din nou puțin mai târziu
+        var a0 = document.activeElement;
+        var menu = document.getElementById("mobile-nav");
+        if ((a0 && (/^(INPUT|TEXTAREA|SELECT)$/.test(a0.tagName) || a0.isContentEditable)) || (menu && !menu.hidden)) { setTimeout(function () { show(false); }, 4000); return; }
+        remember(); // o singură dată pe vizitator: socotit din clipa în care a apărut
+      }
+      shown = true;
+      var a = document.activeElement;
+      opener = a && a !== document.body ? a : null;
+      var play = promoPlayHref(page);
+      // Pe Android, linkul intent:// deschide aplicația direct pe ecranul de abonament cu codul; dacă aplicația lipsește,
+      // browserul merge la Google Play (S.browser_fallback_url), nu la o eroare.
+      var intent = "intent://paywall?code=" + PROMO_CODE + "#Intent;scheme=routerel;package=ro.routerel.app;S.browser_fallback_url=" + encodeURIComponent(play) + ";end";
+      var days = left();
+      wrap = document.createElement("div");
+      wrap.className = "promo";
+      wrap.innerHTML =
+        '<div class="promo-backdrop" data-promo-close></div>' +
+        '<section class="promo-card" role="dialog" aria-modal="true" aria-labelledby="promo-t" aria-describedby="promo-d" tabindex="-1">' +
+        '<div class="promo-hero">' + PROMO_DECO +
+        '<button type="button" class="promo-x" data-promo-close aria-label="' + T.close + '"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>' +
+        '<div class="promo-hero-row"><div class="promo-seal" aria-hidden="true"><span>' + T.seal + '</span></div>' +
+        '<div class="promo-hero-text"><h2 class="promo-title" id="promo-t">' + T.title + '</h2><p class="promo-sub" aria-hidden="true">' + T.sub + '</p></div></div>' +
+        '<p class="promo-until" aria-hidden="true"><span>' + T.until + '</span><span class="promo-left">' + days + '</span></p>' +
+        '</div>' +
+        '<p class="sr-only" id="promo-d">' + T.body + ' ' + days + '. ' + T.instead + '.</p>' +
+        '<div class="promo-main">' +
+        '<div class="promo-coupon"><div class="promo-coupon-main"><span class="promo-code-label">' + T.codeLabel + '</span><code class="promo-code-value">' + PROMO_CODE + '</code></div>' +
+        '<div class="promo-coupon-stub"><button type="button" class="btn btn--ghost btn--sm promo-copy"><span>' + T.copy + '</span></button></div></div>' +
+        '<p class="promo-status" role="status" aria-live="polite"></p>' +
+        '<a class="btn btn--block promo-play" href="' + play + '" rel="noopener" aria-label="' + T.playAria + '"><span>' + T.play + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>' +
+        '<p class="promo-instead">' + T.instead + '</p>' +
+        (android ? '<a class="promo-open" href="' + intent + '">' + T.open + '</a>' : '') +
+        '<details class="promo-more"><summary>' + T.more + '</summary><p class="promo-how">' + T.how + '</p><p class="promo-terms">' + T.terms + '</p></details>' +
+        '</div></section>';
+      document.body.appendChild(wrap);
+      wrap.addEventListener("click", function (e) {
+        var t = e.target;
+        if (!t.closest) return;
+        if (t.closest("[data-promo-close]")) { close(); return; }
+        var c = t.closest(".promo-copy");
+        if (c) copy(c, wrap.querySelector(".promo-status"));
+      });
+      document.addEventListener("keydown", onKey, true);
+      var card = wrap.querySelector(".promo-card");
+      requestAnimationFrame(function () { if (wrap) { wrap.classList.add("is-in"); card.focus({ preventScroll: true }); } });
+    }
+    bar.addEventListener("click", function () { show(true); }); // bara deschide oferta și după ce vizitatorul a închis-o
+    var seen = false;
+    try { seen = !!localStorage.getItem(PROMO_KEY); } catch (e) { /* stocare indisponibilă: se arată o dată pe pagină */ }
+    if (seen) return;
+    // Apare de la început, dar nu instantaneu: ~1,8 s după încărcarea paginii (nu strică LCP, iar pagina se vede întâi).
+    function arm() { setTimeout(function () { show(false); }, 1800); }
+    if (document.readyState === "complete") arm(); else window.addEventListener("load", arm);
+  }
+
   function init() {
     window.__rtl = true; // semnal pentru scriptul mic din <head> (dacă lipsește, animațiile de apariție se opresc)
     setupPlatform();
@@ -623,6 +812,7 @@ var CF_ANALYTICS_TOKEN = "770e57b2a5224f4d944b0b5b2de53a5f";
     setupMobileUi();
     setupTables();
     setupAnalytics();
+    setupPromo();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

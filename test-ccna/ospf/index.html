@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Pagină generată. Nu o edita de mână: vezi tools/site/ (npm run build:guides / npm run sync:tools / npm run build:legal). -->
-<html lang="ro" class="play-soon" data-utm-medium="test" data-utm-campaign="test-ccna-ospf">
+<html lang="ro" class="play-soon has-promo" data-utm-medium="test" data-utm-campaign="test-ccna-ospf">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -38,13 +38,15 @@
   <link rel="preload" href="../../assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/roboto-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../style.css">
-  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("routerel-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}setTimeout(function(){if(!window.__rtl)d.classList.remove("js")},4000)})(document.documentElement)</script>
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("routerel-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}var u=navigator.userAgent||"";window.__promoLeft=function(){var r=new Date(Date.now()+72e5),n=Math.round((Date.UTC(2026,11,25)-Date.UTC(r.getUTCFullYear(),r.getUTCMonth(),r.getUTCDate()))/864e5),b="\u00A0";if(document.documentElement.lang==="ro")return n<=0?"Ultima zi":n===1?"Mai e 1"+b+"zi":"Mai sunt "+n+(n%100===0||n%100>=20?" de":"")+b+"zile";return n<=0?"Last day":n+b+"day"+(n===1?"":"s")+" left"};if(Date.now()>=Date.UTC(2026,11,25,21,59,59)||/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))d.classList.add("promo-off");setTimeout(function(){if(!window.__rtl)d.classList.remove("js")},4000)})(document.documentElement)</script>
   <script src="../../assets/site.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Quiz","@id":"https://routerel.app/test-ccna/ospf/#quiz","name":"Test OSPF gratuit","description":"Un test CCNA gratuit despre OSPF: 10 întrebări, cu răspunsul și explicația fiecărei variante. Fără cont, direct în browser.","inLanguage":"ro","isAccessibleForFree":true,"about":{"@type":"Thing","name":"CCNA 200-301"},"publisher":{"@type":"Organization","name":"Routerel","url":"https://routerel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Acasă","item":"https://routerel.app/"},{"@type":"ListItem","position":2,"name":"Test CCNA","item":"https://routerel.app/test-ccna/"},{"@type":"ListItem","position":3,"name":"OSPF","item":"https://routerel.app/test-ccna/ospf/"}]}]}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rtl-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#2f6bff"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs></svg>
 <a class="skip-link" href="#main">Sari la conținut</a>
+<button type="button" class="promo-bar" data-promo-open aria-haspopup="dialog"><span class="promo-bar-main"><strong>−50%</strong><span class="promo-bar-mid"> prima lună cu </span> <strong>CHRISTMAS50</strong></span><span class="promo-bar-days" data-promo-days></span><span class="promo-bar-cta"><span class="promo-bar-cta-t">Vezi oferta</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span></button>
+<script>(function(s){var e=s.previousElementSibling&&s.previousElementSibling.querySelector("[data-promo-days]");if(e&&window.__promoLeft)e.textContent="· "+window.__promoLeft()})(document.currentScript)</script>
 <header class="site-header">
   <div class="container header-row">
     <a class="brand" href="../../" aria-label="Routerel, acasă"><img src="../../assets/icon-96.webp" alt="" width="36" height="36"><span>Routerel</span></a>
@@ -76,32 +78,32 @@
       <p class="pt-progress" data-pt-progress aria-live="polite">0 din 10 rezolvate · 0 corecte</p>
       <div class="pt-list" data-pt>
       <article class="pt-q" id="q1" data-q="0">
-        <p class="pt-num">Întrebarea 1 din 10 ·&nbsp;CCNA&nbsp;3&nbsp;·&nbsp;CEN</p>
+        <p class="pt-num"><span>Întrebarea 1 din 10</span> <span class="pt-part">CCNA&nbsp;3&nbsp;·&nbsp;CEN</span></p>
         <p class="pt-stem">Ce algoritm folosește OSPF pentru a calcula cele mai bune căi și ce metrică compară?</p>
         <div class="pt-opts" role="group" aria-label="Întrebarea 1 din 10"><button type="button" class="pt-opt" data-opt="a" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Algoritmul SPF (Dijkstra), pe baza costului cumulat</span></button><button type="button" class="pt-opt" data-opt="b" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Algoritmul DUAL, pe baza <span class="nw">bandwidth-ului</span> și a <span class="nw">delay-ului</span></span></button><button type="button" class="pt-opt" data-opt="c" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Algoritmul <span class="nw">Bellman-Ford</span>, pe baza numărului de <span class="nw">hop-uri</span></span></button><button type="button" class="pt-opt" data-opt="d" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Algoritmul SPF (Dijkstra), pe baza numărului de <span class="nw">hop-uri</span></span></button><button type="button" class="pt-opt" data-opt="e" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Algoritmul DUAL, pe baza costului cumulat</span></button></div>
         <div class="pt-feedback" aria-live="polite" hidden></div>
       </article>
       <article class="pt-q" id="q2" data-q="1">
-        <p class="pt-num">Întrebarea 2 din 10 ·&nbsp;CCNA&nbsp;3&nbsp;·&nbsp;CEN</p>
+        <p class="pt-num"><span>Întrebarea 2 din 10</span> <span class="pt-part">CCNA&nbsp;3&nbsp;·&nbsp;CEN</span></p>
         <p class="pt-stem">Designul cere ca toate routerele OSPFv2 să folosească 20 Gbps ca reference bandwidth pentru calculul costului. Ce comandă, introdusă în modul corect, face asta pe R1?</p>
         <div class="pt-opts" role="group" aria-label="Întrebarea 2 din 10"><button type="button" class="pt-opt" data-opt="a" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">R1(<span class="nw">config-router</span>)# <span class="nw">auto-cost</span> <span class="nw">reference-bandwidth</span> 20000</span></button><button type="button" class="pt-opt" data-opt="b" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">R1(<span class="nw">config-router</span>)# <span class="nw">auto-cost</span> <span class="nw">reference-bandwidth</span> 20000000</span></button><button type="button" class="pt-opt" data-opt="c" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">R1(<span class="nw">config-if</span>)# <span class="nw">auto-cost</span> <span class="nw">reference-bandwidth</span> 20000</span></button><button type="button" class="pt-opt" data-opt="d" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">R1(<span class="nw">config-if</span>)# bandwidth 20000000</span></button><button type="button" class="pt-opt" data-opt="e" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">R1(config)# ospf <span class="nw">reference-bandwidth</span> 20000</span></button></div>
         <div class="pt-feedback" aria-live="polite" hidden></div>
       </article>
       <article class="pt-q" id="q3" data-q="2" data-multi>
-        <p class="pt-num">Întrebarea 3 din 10 ·&nbsp;CCNA&nbsp;3&nbsp;·&nbsp;CEN</p>
+        <p class="pt-num"><span>Întrebarea 3 din 10</span> <span class="pt-part">CCNA&nbsp;3&nbsp;·&nbsp;CEN</span></p>
         <p class="pt-stem">Două routere OSPFv2 împart o legătură Ethernet, în aceeași subrețea. Care două setări trebuie să fie identice pe ambele interfețe ca routerele să devină vecini? (Alege două.)</p>
         <div class="pt-opts" role="group" aria-label="Întrebarea 3 din 10"><button type="button" class="pt-opt" data-opt="a" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Area ID</span></button><button type="button" class="pt-opt" data-opt="b" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Intervalele Hello și Dead</span></button><button type="button" class="pt-opt" data-opt="c" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text"><span class="nw">Bandwidth-ul</span> interfeței</span></button><button type="button" class="pt-opt" data-opt="d" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Router ID</span></button><button type="button" class="pt-opt" data-opt="e" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Prioritatea interfeței</span></button><button type="button" class="pt-opt" data-opt="f" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Costul interfeței</span></button></div>
         <div class="pt-multi"><p class="pt-hint">Alege 2 răspunsuri, apoi verifică.</p><button type="button" class="btn btn--sm pt-check" disabled>Verifică</button></div>
         <div class="pt-feedback" aria-live="polite" hidden></div>
       </article>
       <article class="pt-q" id="q4" data-q="3">
-        <p class="pt-num">Întrebarea 4 din 10 ·&nbsp;CCNA&nbsp;3&nbsp;·&nbsp;CEN</p>
+        <p class="pt-num"><span>Întrebarea 4 din 10</span> <span class="pt-part">CCNA&nbsp;3&nbsp;·&nbsp;CEN</span></p>
         <p class="pt-stem">Pe un segment Ethernet, R1 (router ID 10.1.1.1) este DR, iar R2 (router ID 10.1.1.2) este BDR. Toate interfețele folosesc prioritatea implicită. R3 (router ID 10.1.1.9) este conectat acum la același segment. Ce roluri au cele trei routere după ce R3 își formează adiacențele?</p>
         <div class="pt-opts" role="group" aria-label="Întrebarea 4 din 10"><button type="button" class="pt-opt" data-opt="a" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">R1 rămâne DR, R2 rămâne BDR, iar R3 devine DROTHER</span></button><button type="button" class="pt-opt" data-opt="b" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">R3 devine DR, R1 devine BDR, iar R2 devine DROTHER</span></button><button type="button" class="pt-opt" data-opt="c" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">R3 devine DR, R2 rămâne BDR, iar R1 devine DROTHER</span></button><button type="button" class="pt-opt" data-opt="d" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">R1 rămâne DR, R3 devine BDR, iar R2 devine DROTHER</span></button><button type="button" class="pt-opt" data-opt="e" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">R3 devine DR după un Dead interval, când routerele fac o nouă alegere</span></button></div>
         <div class="pt-feedback" aria-live="polite" hidden></div>
       </article>
       <article class="pt-q" id="q5" data-q="4">
-        <p class="pt-num">Întrebarea 5 din 10 ·&nbsp;CCNA&nbsp;3&nbsp;·&nbsp;CEN</p>
+        <p class="pt-num"><span>Întrebarea 5 din 10</span> <span class="pt-part">CCNA&nbsp;3&nbsp;·&nbsp;CEN</span></p>
         <p class="pt-stem">Privește <span class="nw">exhibit-ul</span>. R1 împarte traficul spre 10.70.40.0/24 pe două drumuri, cu reference <span class="nw">bandwidth-ul</span> implicit. Administratorul vrea ca tot traficul să folosească G0/0/1, iar G0/0/0 să preia automat doar dacă drumul prin G0/0/1 cade. Ce configurație obține asta?</p>
         <div class="table-scroll pt-exhibit"><p class="table-hint" aria-hidden="true">glisează<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p><div class="table-wrap pt-code" role="region" tabindex="0" aria-label="Exhibit"><pre><code>R1# show ip route ospf | begin 10.70.40
 O        10.70.40.0/24 [110/3] via 10.70.0.6, 00:05:10, GigabitEthernet0/0/1
@@ -110,21 +112,21 @@ O        10.70.40.0/24 [110/3] via 10.70.0.6, 00:05:10, GigabitEthernet0/0/1
         <div class="pt-feedback" aria-live="polite" hidden></div>
       </article>
       <article class="pt-q" id="q6" data-q="5" data-multi>
-        <p class="pt-num">Întrebarea 6 din 10 ·&nbsp;CCNA&nbsp;3&nbsp;·&nbsp;CEN</p>
+        <p class="pt-num"><span>Întrebarea 6 din 10</span> <span class="pt-part">CCNA&nbsp;3&nbsp;·&nbsp;CEN</span></p>
         <p class="pt-stem">R2 conectează area 0 la ISP. Administratorul vrea ca R2 să anunțe o rută implicită celorlalte routere OSPF, dar doar cât timp R2 are el însuși o rută implicită spre ISP. Care două configurații sunt necesare pe R2? (Alege două.)</p>
         <div class="pt-opts" role="group" aria-label="Întrebarea 6 din 10"><button type="button" class="pt-opt" data-opt="a" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">ip route 0.0.0.0 0.0.0.0 203.0.113.1</span></button><button type="button" class="pt-opt" data-opt="b" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text"><span class="nw">default-information</span> originate sub router ospf</span></button><button type="button" class="pt-opt" data-opt="c" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">network 0.0.0.0 255.255.255.255 area 0 sub router ospf</span></button><button type="button" class="pt-opt" data-opt="d" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">ip <span class="nw">default-gateway</span> 203.0.113.1 în configurația globală</span></button><button type="button" class="pt-opt" data-opt="e" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">ip ospf priority 255 pe interfața spre ISP</span></button><button type="button" class="pt-opt" data-opt="f" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text"><span class="nw">auto-cost</span> <span class="nw">reference-bandwidth</span> 1000 sub router ospf</span></button></div>
         <div class="pt-multi"><p class="pt-hint">Alege 2 răspunsuri, apoi verifică.</p><button type="button" class="btn btn--sm pt-check" disabled>Verifică</button></div>
         <div class="pt-feedback" aria-live="polite" hidden></div>
       </article>
       <article class="pt-q" id="q7" data-q="6" data-multi>
-        <p class="pt-num">Întrebarea 7 din 10 ·&nbsp;CCNA&nbsp;3&nbsp;·&nbsp;CEN</p>
+        <p class="pt-num"><span>Întrebarea 7 din 10</span> <span class="pt-part">CCNA&nbsp;3&nbsp;·&nbsp;CEN</span></p>
         <p class="pt-stem">Care două afirmații descriu OSPFv3 în comparație cu OSPFv2? (Alege două.)</p>
         <div class="pt-opts" role="group" aria-label="Întrebarea 7 din 10"><button type="button" class="pt-opt" data-opt="a" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Își trimite mesajele la adresele multicast FF02::5 și FF02::6</span></button><button type="button" class="pt-opt" data-opt="b" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Folosește adresa <span class="nw">link-local</span> a vecinului ca <span class="nw">next-hop</span> pentru rutele învățate</span></button><button type="button" class="pt-opt" data-opt="c" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Folosește un router ID de 128 de biți, scris ca adresă IPv6</span></button><button type="button" class="pt-opt" data-opt="d" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Își trimite <span class="nw">packet-urile</span> Hello la 224.0.0.5</span></button><button type="button" class="pt-opt" data-opt="e" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Are nevoie de o adresă global unicast pe fiecare legătură dintre routere</span></button><button type="button" class="pt-opt" data-opt="f" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Nu alege DR sau BDR pe segmentele Ethernet</span></button></div>
         <div class="pt-multi"><p class="pt-hint">Alege 2 răspunsuri, apoi verifică.</p><button type="button" class="btn btn--sm pt-check" disabled>Verifică</button></div>
         <div class="pt-feedback" aria-live="polite" hidden></div>
       </article>
       <article class="pt-q" id="q8" data-q="7">
-        <p class="pt-num">Întrebarea 8 din 10 ·&nbsp;CCNA&nbsp;3&nbsp;·&nbsp;CEN</p>
+        <p class="pt-num"><span>Întrebarea 8 din 10</span> <span class="pt-part">CCNA&nbsp;3&nbsp;·&nbsp;CEN</span></p>
         <p class="pt-stem">Privește <span class="nw">exhibit-ul</span>. R2 și R3 rulează OSPFv2 pe o legătură comună. După câteva minute, R3 îl arată în continuare pe R2 în starea EXSTART, iar între ele nu se schimbă nicio rută OSPF. Care este cauza cea mai probabilă?</p>
         <div class="table-scroll pt-exhibit"><p class="table-hint" aria-hidden="true">glisează<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p><div class="table-wrap pt-code" role="region" tabindex="0" aria-label="Exhibit"><pre><code>R3# show ip ospf neighbor
 
@@ -140,7 +142,7 @@ R2# show ip interface GigabitEthernet0/0/1 | include MTU
         <div class="pt-feedback" aria-live="polite" hidden></div>
       </article>
       <article class="pt-q" id="q9" data-q="8">
-        <p class="pt-num">Întrebarea 9 din 10 ·&nbsp;CCNA&nbsp;3&nbsp;·&nbsp;CEN</p>
+        <p class="pt-num"><span>Întrebarea 9 din 10</span> <span class="pt-part">CCNA&nbsp;3&nbsp;·&nbsp;CEN</span></p>
         <p class="pt-stem">Privește <span class="nw">exhibit-ul</span>. R1 și R2 sunt conectate prin interfețele G0/0/1, dar nu devin vecini OSPF. Singura comandă de timer din running <span class="nw">configuration-ul</span> lui R1 este ip ospf <span class="nw">hello-interval</span> 5 pe G0/0/1. Politica firmei cere timere OSPF implicite pe toate routerele. Ce comandă unică rezolvă problema și respectă politica?</p>
         <div class="table-scroll pt-exhibit"><p class="table-hint" aria-hidden="true">glisează<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p><div class="table-wrap pt-code" role="region" tabindex="0" aria-label="Exhibit"><pre><code>R1# show ip ospf interface GigabitEthernet0/0/1 | include Timer
   Timer intervals configured, Hello 5, Dead 20, Wait 20, Retransmit 5
@@ -151,7 +153,7 @@ R2# show ip ospf interface GigabitEthernet0/0/1 | include Timer
         <div class="pt-feedback" aria-live="polite" hidden></div>
       </article>
       <article class="pt-q" id="q10" data-q="9">
-        <p class="pt-num">Întrebarea 10 din 10 ·&nbsp;CCNA&nbsp;3&nbsp;·&nbsp;CEN</p>
+        <p class="pt-num"><span>Întrebarea 10 din 10</span> <span class="pt-part">CCNA&nbsp;3&nbsp;·&nbsp;CEN</span></p>
         <p class="pt-stem">Privește <span class="nw">exhibit-ul</span>. R1 și R2 sunt conectate direct prin legătura 10.50.12.0/30. Ambele interfețe sunt up/up și folosesc timerele implicite, dar show ip ospf neighbor este gol pe ambele routere. Care este cauza și cum se rezolvă?</p>
         <div class="table-scroll pt-exhibit"><p class="table-hint" aria-hidden="true">glisează<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p><div class="table-wrap pt-code" role="region" tabindex="0" aria-label="Exhibit"><pre><code>R1# show running-config | section router ospf
 router ospf 1
