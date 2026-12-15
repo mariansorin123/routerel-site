@@ -1,0 +1,162 @@
+<!doctype html>
+<!-- Pagină generată. Nu o edita de mână: vezi tools/site/ (npm run build:guides / npm run sync:tools / npm run build:legal). -->
+<html lang="en" class="play-soon has-promo" data-utm-medium="command" data-utm-campaign="show-interfaces-trunk-en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>show interfaces trunk: Read the Four Tables | Routerel</title>
+  <meta name="description" content="How to read show interfaces trunk: mode, encapsulation and native VLAN, then the three VLAN lists, and why an allowed VLAN can still be missing.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://routerel.app/en/commands/show-interfaces-trunk/">
+  <link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-interfaces-trunk/">
+  <link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-interfaces-trunk/">
+  <link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-interfaces-trunk/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../../assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Routerel">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:title" content="show interfaces trunk: Read the Four Tables | Routerel">
+  <meta property="og:description" content="How to read show interfaces trunk: mode, encapsulation and native VLAN, then the three VLAN lists, and why an allowed VLAN can still be missing.">
+  <meta property="og:url" content="https://routerel.app/en/commands/show-interfaces-trunk/">
+  <meta property="og:image" content="https://routerel.app/assets/og-en.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Routerel: the router chick mascot and the app name">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="show interfaces trunk: Read the Four Tables | Routerel">
+  <meta name="twitter:description" content="How to read show interfaces trunk: mode, encapsulation and native VLAN, then the three VLAN lists, and why an allowed VLAN can still be missing.">
+  <meta name="twitter:image" content="https://routerel.app/assets/og-en.png">
+  <meta property="article:published_time" content="2026-12-15">
+  <meta property="article:modified_time" content="2026-12-15">
+  <meta name="routerel:updated" content="2026-12-15">
+  <link rel="preload" href="../../../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/roboto-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../style.css">
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("routerel-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}var u=navigator.userAgent||"";window.__promoLeft=function(){var r=new Date(Date.now()+72e5),n=Math.round((Date.UTC(2026,11,25)-Date.UTC(r.getUTCFullYear(),r.getUTCMonth(),r.getUTCDate()))/864e5),b="\u00A0";if(document.documentElement.lang==="ro")return n<=0?"Ultima zi":n===1?"Mai e 1"+b+"zi":"Mai sunt "+n+(n%100===0||n%100>=20?" de":"")+b+"zile";return n<=0?"Last day":n+b+"day"+(n===1?"":"s")+" left"};if(Date.now()>=Date.UTC(2026,11,25,21,59,59)||/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))d.classList.add("promo-off");setTimeout(function(){if(!window.__rtl)d.classList.remove("js")},4000)})(document.documentElement)</script>
+  <script src="../../../assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://routerel.app/en/commands/show-interfaces-trunk/#article","headline":"show interfaces trunk: Read the Four Tables","description":"How to read show interfaces trunk: mode, encapsulation and native VLAN, then the three VLAN lists, and why an allowed VLAN can still be missing.","inLanguage":"en","datePublished":"2026-12-15","dateModified":"2026-12-15","keywords":"show interfaces trunk, show interface trunk, Cisco trunk verification, VLANs allowed on trunk, switchport trunk allowed vlan, Cisco IOS show commands","author":{"@type":"Organization","name":"Routerel","url":"https://routerel.app/"},"publisher":{"@type":"Organization","name":"Routerel","logo":{"@type":"ImageObject","url":"https://routerel.app/assets/icon-512.png"}},"image":"https://routerel.app/assets/og-en.png","mainEntityOfPage":"https://routerel.app/en/commands/show-interfaces-trunk/","isPartOf":{"@id":"https://routerel.app/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://routerel.app/en/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://routerel.app/en/commands/"},{"@type":"ListItem","position":3,"name":"show interfaces trunk: Read the Four Tables","item":"https://routerel.app/en/commands/show-interfaces-trunk/"}]},{"@type":"FAQPage","@id":"https://routerel.app/en/commands/show-interfaces-trunk/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Why is my trunk port not in show interfaces trunk?","acceptedAnswer":{"@type":"Answer","text":"The port is not trunking right now. Check show interfaces fa0/24 switchport: if the Operational Mode is static access, the port is an access port, or the two ends could not agree on a trunk. Set switchport mode trunk at both ends."}},{"@type":"Question","name":"What is the difference between the three VLAN lists?","acceptedAnswer":{"@type":"Answer","text":"The allowed list is what switchport trunk allowed vlan permits. The allowed and active list is that list reduced to the VLANs that exist on this switch. The forwarding list is the part of it that Spanning Tree forwards on this port."}},{"@type":"Question","name":"Why is a VLAN allowed on the trunk but missing from a later list?","acceptedAnswer":{"@type":"Answer","text":"It depends on which list. Missing from allowed and active: the VLAN doesn't exist on this switch or is shut down; create it with vlan and the number. In allowed and active but missing from forwarding: Spanning Tree blocks it on this port, or it is pruned."}},{"@type":"Question","name":"What does the Mode column mean?","acceptedAnswer":{"@type":"Answer","text":"on means the port was set with switchport mode trunk. desirable or auto means DTP negotiated the trunk with the other end. A port in auto never becomes a trunk if the neighbor is also in auto."}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rtl-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#2f6bff"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<button type="button" class="promo-bar" data-promo-open aria-haspopup="dialog"><span class="promo-bar-main"><strong>−50%</strong><span class="promo-bar-mid"> first month with </span> <strong>CHRISTMAS50</strong></span><span class="promo-bar-days" data-promo-days></span><span class="promo-bar-cta"><span class="promo-bar-cta-t">See offer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span></button>
+<script>(function(s){var e=s.previousElementSibling&&s.previousElementSibling.querySelector("[data-promo-days]");if(e&&window.__promoLeft)e.textContent="· "+window.__promoLeft()})(document.currentScript)</script>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../../../en/" aria-label="Routerel home"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36"><span>Routerel</span></a>
+    <nav class="main-nav" aria-label="Main"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language"><a href="../../../comenzi/show-interfaces-trunk/" hreflang="ro" lang="ro" title="Română">RO</a><span aria-current="true" lang="en">EN</span></div>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+      <a class="btn btn--sm header-cta" data-play data-soon-href="../../../en/#pricing" href="../../../en/#pricing"><span data-when="live">Try free</span><span data-when="soon">See pricing</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Main" hidden>
+    <div class="container"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+  </nav>
+</header>
+<main id="main">
+  <div class="container section section--tight">
+    <article class="prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../../../en/commands/">Commands</a></li><li><span aria-current="page">show interfaces trunk: Read the Four Tables</span></li></ol></nav>
+      <p class="eyebrow">Cisco IOS command</p>
+      <h1><span class="cmd-h">show interfaces trunk:</span> read the four&nbsp;tables</h1>
+      <div class="article-meta">
+        <span class="avatar"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><circle cx="23" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="24" cy="31.5" r="3" fill="#1a1d24"/><circle cx="41" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="42" cy="31.5" r="3" fill="#1a1d24"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg></span>
+        <span>The Routerel team</span><span aria-hidden="true">·</span>
+        <span>Updated: <time datetime="2026-12-15">December 15, 2026</time></span><span aria-hidden="true">·</span>
+        <span>5 min read</span>
+      </div>
+      <div class="ref-card ref-card--cmd"><p class="ref-label">Syntax</p><pre class="ref-code"><code><span class="nw">show</span> <span class="nw">interfaces</span> <span class="nw">trunk</span></code></pre><dl class="ref-meta"><div><dt>Mode</dt><dd>Privileged EXEC (<code class="nw">SW1#</code>), on a switch</dd></div><div><dt>Does</dt><dd>Lists the ports that work as trunks, with their encapsulation and native VLAN, and the VLANs each trunk carries</dd></div><div><dt>In Routerel</dt><dd>VLANs and trunks (CCNA 2 · IEN)</dd></div><div><dt>In the simulator</dt><dd>Yes, in the lab “VLAN 20 is split in two”</dd></div></dl></div>
+      <p class="lead"><code class="nw">show interfaces trunk</code> answers two questions about a link between switches: <strong>is it really a trunk</strong>, and <strong>which VLANs actually cross it</strong>. When a VLAN works on one switch and not through the link to the other, this is the first command to run.</p>
+      <nav class="toc toc--fold" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc-list"><span class="toc-toggle-t">Contents</span> <span class="toc-toggle-n">6 sections</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ol id="toc-list"><li><a href="#what-the-command-shows">What the command shows</a></li><li><a href="#full-example">Full example</a></li><li><a href="#two-traps">Two traps</a></li><li><a href="#what-to-check">What to check</a></li><li><a href="#try-it-in-the-simulator">Try it in the simulator</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ol></nav>
+<h2 id="what-the-command-shows">What the command&nbsp;shows</h2>
+<p>The output has four tables, one under the other. Each has one row for each trunk port.</p>
+<ul>
+<li><strong>The port table</strong> (Port, Mode, Encapsulation, Status, Native vlan). The mode (<code class="nw">on</code> is <code class="nw">switchport mode trunk</code>; <code class="nw">desirable</code> and <code class="nw">auto</code> come from negotiation), the encapsulation (<code class="nw">802.1q</code>), the status (<code class="nw">trunking</code>) and the native VLAN.</li>
+<li><strong>Vlans allowed on trunk</strong> (the <em>allowed</em> list). The list set with <code>switchport trunk allowed vlan</code>. If you never set one, it shows all the VLANs (<span class="nw">1-4094</span>).</li>
+<li><strong>Vlans allowed and active in management domain</strong> (the <em>allowed and active</em> list). The same list, reduced to the VLANs that <strong>exist on this switch</strong>.</li>
+<li><strong>Vlans in spanning tree forwarding state and not pruned</strong> (the <em>forwarding</em> list). The VLANs from the allowed and active list that Spanning Tree <strong>forwards</strong> on this port.</li>
+</ul>
+<p>A VLAN can only get from one list to the next. That is why the command is useful: the place where a VLAN disappears from the lists tells you why it doesn&#39;t work.</p>
+<h2 id="full-example">Full example</h2>
+<p>SW1 and SW2 are connected through the trunk Fa0/24. The trunk was set up to allow VLANs 10, 20 and 30, but only VLANs 10 and 20 exist on SW1.</p>
+<figure class="topology"><div class="topology-frame"><svg class="topology-svg" xmlns="http://www.w3.org/2000/svg" viewBox="79.2 -38 61.6 296" width="62" height="296" style="--topo-w:62" role="img" aria-labelledby="topo-1-t topo-1-d"><title id="topo-1-t">The trunk Fa0/24 between SW1 and SW2</title><desc id="topo-1-d">Devices: SW1; SW2. Links: SW1 Fa0/24 to SW2 Fa0/24 (trunk).</desc><line class="tl" x1="110" y1="0" x2="110" y2="220" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><g class="tk tk--net"><rect x="88.5" y="101" width="43" height="18" rx="6" fill="#f2f4f7" stroke="#cdd2da" stroke-width="1"/><text x="110" y="114" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">trunk</text></g><g class="tk"><rect x="85.2" y="57" width="49.6" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="70" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/24</text></g><g class="tk"><rect x="85.2" y="145" width="49.6" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="158" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/24</text></g><g class="tnode"><g transform="translate(110,0)"><rect x="-21" y="-10" width="42" height="20" rx="5" class="ti-br" fill="#2f6bff"/><path d="M-12 -3h22l-4 -3M12 3h-22l4 3" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="110" y="-21" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">SW1</text></g><g class="tnode"><g transform="translate(110,220)"><rect x="-21" y="-10" width="42" height="20" rx="5" class="ti-br" fill="#2f6bff"/><path d="M-12 -3h22l-4 -3M12 3h-22l4 3" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="110" y="247" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">SW2</text></g></svg></div><figcaption>The trunk Fa0/24 between SW1 and SW2</figcaption></figure>
+<p>On SW1:</p>
+<pre><code>SW1(config)# vlan 10
+SW1(config-vlan)# vlan 20
+SW1(config-vlan)# exit
+SW1(config)# interface fa0/24
+SW1(config-if)# switchport mode trunk
+SW1(config-if)# switchport trunk allowed vlan 10,20,30
+</code></pre>
+<p>The result:</p>
+<pre><code>SW1# show interfaces trunk
+
+Port        Mode         Encapsulation  Status        Native vlan
+Fa0/24      on           802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Fa0/24      10,20,30
+
+Port        Vlans allowed and active in management domain
+Fa0/24      10,20
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Fa0/24      10,20
+</code></pre>
+<ul>
+<li><strong>VLAN 30 is allowed but not active.</strong> It is in the <em>allowed</em> list but not in the <em>allowed and active</em> list, so it doesn&#39;t exist on SW1. The fix is <code class="nw">vlan 30</code>; the trunk is fine.</li>
+<li>A <strong>Status</strong> other than <code class="nw">trunking</code>, or a port that is not listed at all, means the link is not a trunk now.</li>
+</ul>
+<aside class="cta-inline" aria-label="Routerel on Google Play"><img src="../../../assets/icon-96.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><p><strong>Practice VLANs on your phone.</strong> 90+ questions with explanations and 10 troubleshooting labs in the network&nbsp;simulator.</p><a class="cta-inline-link" data-play data-soon-href="../../../en/" href="../../../en/"><span data-when="live">Get it on Google&nbsp;Play</span><span data-when="soon">Routerel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="cta-inline-ios">Android only for now.</p></aside>
+<h2 id="two-traps">Two traps</h2>
+<p><strong><code class="nw">allowed vlan</code> without <code class="nw">add</code> replaces the list.</strong> The command <code>switchport trunk allowed vlan 40</code> doesn&#39;t add VLAN 40, it leaves the trunk with VLAN 40 alone, and the other VLANs lose the link at once. To add one, use <code>switchport trunk allowed vlan add 40</code>. The <em>allowed</em> list shows the result immediately.</p>
+<p><strong>The two ends can disagree.</strong> <code class="nw">show interfaces trunk</code> shows only the switch you are on. A native VLAN of 1 on SW1 and 99 on SW2 shows up as two different values in the Native vlan column of the port table (see <a href="../switchport-trunk-native-vlan/">switchport trunk native vlan</a>), and a VLAN that is in the allowed list of SW1 but not in the one of SW2 doesn&#39;t cross the link at all, although SW1 shows it as allowed. Run the command on both.</p>
+<h2 id="what-to-check">What to&nbsp;check</h2>
+<ul>
+<li><strong>A VLAN works on SW1 but not through the link.</strong> Follow it through the three lists. If it is missing from the <em>allowed</em> list, add it with <code>switchport trunk allowed vlan add</code>. If it drops out between <em>allowed</em> and <em>allowed and active</em>, it doesn&#39;t exist on this switch. If it drops out before <em>forwarding</em>, Spanning Tree blocks it on this port.</li>
+<li><strong>The port is not in the list.</strong> Use <code>show interfaces fa0/24 switchport</code> and read the Operational Mode.</li>
+<li><strong>The Native vlan differs from the other switch.</strong> Match them at both ends.</li>
+</ul>
+<h2 id="try-it-in-the-simulator">Try it in the&nbsp;simulator</h2>
+<p><code class="nw">show interfaces trunk</code> is in the Routerel simulator, with the same four tables. One difference: with no <code class="nw">allowed vlan</code> list the <em>allowed</em> list shows <span class="nw">1-1005</span>, not <span class="nw">1-4094</span> as on a real switch, so the examples here set the list explicitly.</p>
+<div class="cta-box cta-box--article cta-play has-qr"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><path d="M19 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M37 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle cx="15" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle cx="49" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg><div class="cta-main"><h3>Practice <code class="nw">show interfaces trunk</code> in the&nbsp;simulator</h3><p>10 troubleshooting labs in the Routerel network simulator, including one where a VLAN works on one switch but not across the link between two switches, plus 90+ questions on VLANs, trunks and <span class="nw">inter-VLAN</span> routing, each explained right after you&nbsp;answer.</p><div class="cta-get"><div class="cta-android"><a class="play" data-play data-soon-href="../../../en/" href="../../../en/"><svg viewBox="0 0 26 28" aria-hidden="true" focusable="false"><path d="M3 2.6v22.8c0 1.2 1.3 1.9 2.3 1.3l19.4-11.4c1-.6 1-2 0-2.6L5.3 1.3C4.3.7 3 1.4 3 2.6z" fill="url(#rtl-play)"/><path d="M3 2.6v22.8c0 .5.2.9.5 1.1L15 14 3.5 1.5c-.3.2-.5.6-.5 1.1z" fill="#fff" opacity=".18"/></svg><span><small data-when="live">Get it on</small><small data-when="soon">Coming soon to</small><strong>Google Play</strong></span></a><p class="cta-trial" data-when="live"><span class="nw">7-day</span> free trial for new&nbsp;subscribers</p></div><p class="cta-ios">Android only for now. The guides and free tools on this site work on your iPhone too.</p></div></div><figure class="cta-qr"><img src="../../../assets/qr/command-show-interfaces-trunk-en.svg" width="132" height="132" alt="QR code for Routerel on Google Play" loading="lazy" decoding="async"><figcaption>Scan with your<br>Android phone</figcaption></figure></div><p>Read the whole topic in the <a href="../../guides/vlans-and-trunks/">VLANs and trunks guide</a>.</p>
+<h2 id="frequently-asked-questions">Frequently asked&nbsp;questions</h2>
+<div class="faq faq--article"><details><summary><span class="q">Why is my trunk port not in <code class="nw">show interfaces trunk</code>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>The port is not trunking right now. Check <code>show interfaces fa0/24 switchport</code>: if the Operational Mode is static access, the port is an access port, or the two ends could not agree on a trunk. Set <code class="nw">switchport mode trunk</code> at both ends.</p></div></details><details><summary><span class="q">What is the difference between the three VLAN lists?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>The <em>allowed</em> list is what <code>switchport trunk allowed vlan</code> permits. The <em>allowed and active</em> list is that list reduced to the VLANs that exist on this switch. The <em>forwarding</em> list is the part of it that Spanning Tree forwards on this port.</p></div></details><details><summary><span class="q">Why is a VLAN allowed on the trunk but missing from a later list?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>It depends on which list. Missing from <em>allowed and active</em>: the VLAN doesn&#39;t exist on this switch or is shut down; create it with <code class="nw">vlan</code> and the number. In <em>allowed and active</em> but missing from <em>forwarding</em>: Spanning Tree blocks it on this port, or it is pruned.</p></div></details><details><summary><span class="q">What does the Mode column mean?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p><code class="nw">on</code> means the port was set with <code class="nw">switchport mode trunk</code>. <code class="nw">desirable</code> or <code class="nw">auto</code> means DTP negotiated the trunk with the other end. A port in <code class="nw">auto</code> never becomes a trunk if the neighbor is also in <code class="nw">auto</code>.</p></div></details></div>
+      
+      <section class="related" aria-labelledby="rel-title">
+        <h2 id="rel-title">Read next</h2>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../../en/guides/vlans-and-trunks/"><span class="tagline">Guide · 14 min</span><h3>VLANs and Trunks: 802.1Q, Native VLAN,&nbsp;<span class="nw">Inter-VLAN</span></h3><p>VLANs and trunks explained: access vs trunk ports, the 802.1Q tag, native VLAN, DTP, <span class="nw">inter-VLAN</span> routing, Cisco IOS configuration and troubleshooting.</p></a><a class="card post-card lift" href="../../../en/commands/switchport-trunk-native-vlan/"><span class="tagline">Command · 5 min</span><h3>switchport trunk native vlan: When to Change&nbsp;It</h3><p>What switchport trunk native vlan does, when to change it, a full Cisco IOS example, how to verify it and what a native VLAN mismatch looks like.</p></a></div>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="../../../en/"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36" loading="lazy"><span>Routerel</span></a>
+        <p>CCNA practice on your phone: questions with explanations, spaced repetition and exam simulations. In English and Romanian.</p>
+      </div>
+      <div><h2>The app</h2><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/#how-it-works">How it works</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="../../../en/guides/">CCNA guides</a></li><li><a href="../../../en/articles/">CCNA articles</a></li><li><a href="../../../en/commands/">Cisco IOS commands</a></li><li><a href="../../../en/ccna-practice-test/">Free practice test</a></li><li><a href="../../../en/tools/">Free tools</a></li><li><a href="../../../" hreflang="ro" lang="ro" data-set-lang="ro">Română</a></li></ul></div>
+      <div><h2>Legal & contact</h2><ul><li><a href="../../../en/privacy">Privacy policy</a></li><li><a href="../../../en/terms">Terms of use</a></li><li><a href="../../../en/delete-account">Delete your account</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      <p>Routerel is an independent app, not affiliated with, sponsored or endorsed by Cisco Systems, Inc. Cisco, CCNA and Cisco Networking Academy are trademarks of Cisco Systems, Inc.</p>
+      <p>© 2026 Routerel</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

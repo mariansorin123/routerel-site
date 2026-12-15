@@ -1,0 +1,196 @@
+<!doctype html>
+<!-- Pagină generată. Nu o edita de mână: vezi tools/site/ (npm run build:guides / npm run sync:tools / npm run build:legal). -->
+<html lang="en" class="play-soon has-promo" data-utm-medium="command" data-utm-campaign="show-cdp-neighbors-en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>show cdp neighbors: How to Read the Output | Routerel</title>
+  <meta name="description" content="How to read show cdp neighbors: Device ID, local and remote port, holdtime, capability codes and platform, plus the detail form and turning CDP off.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://routerel.app/en/commands/show-cdp-neighbors/">
+  <link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-cdp-neighbors/">
+  <link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-cdp-neighbors/">
+  <link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-cdp-neighbors/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../../assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Routerel">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:title" content="show cdp neighbors: How to Read the Output | Routerel">
+  <meta property="og:description" content="How to read show cdp neighbors: Device ID, local and remote port, holdtime, capability codes and platform, plus the detail form and turning CDP off.">
+  <meta property="og:url" content="https://routerel.app/en/commands/show-cdp-neighbors/">
+  <meta property="og:image" content="https://routerel.app/assets/og-en.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Routerel: the router chick mascot and the app name">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="show cdp neighbors: How to Read the Output | Routerel">
+  <meta name="twitter:description" content="How to read show cdp neighbors: Device ID, local and remote port, holdtime, capability codes and platform, plus the detail form and turning CDP off.">
+  <meta name="twitter:image" content="https://routerel.app/assets/og-en.png">
+  <script src="../../../assets/practice-test.js" defer></script>
+  <meta property="article:published_time" content="2026-12-15">
+  <meta property="article:modified_time" content="2026-12-15">
+  <meta name="routerel:updated" content="2026-12-15">
+  <link rel="preload" href="../../../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/roboto-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../style.css">
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("routerel-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}var u=navigator.userAgent||"";window.__promoLeft=function(){var r=new Date(Date.now()+72e5),n=Math.round((Date.UTC(2026,11,25)-Date.UTC(r.getUTCFullYear(),r.getUTCMonth(),r.getUTCDate()))/864e5),b="\u00A0";if(document.documentElement.lang==="ro")return n<=0?"Ultima zi":n===1?"Mai e 1"+b+"zi":"Mai sunt "+n+(n%100===0||n%100>=20?" de":"")+b+"zile";return n<=0?"Last day":n+b+"day"+(n===1?"":"s")+" left"};if(Date.now()>=Date.UTC(2026,11,25,21,59,59)||/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))d.classList.add("promo-off");setTimeout(function(){if(!window.__rtl)d.classList.remove("js")},4000)})(document.documentElement)</script>
+  <script src="../../../assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://routerel.app/en/commands/show-cdp-neighbors/#article","headline":"show cdp neighbors: How to Read the Output","description":"How to read show cdp neighbors: Device ID, local and remote port, holdtime, capability codes and platform, plus the detail form and turning CDP off.","inLanguage":"en","datePublished":"2026-12-15","dateModified":"2026-12-15","keywords":"show cdp neighbors, show cdp neighbors detail, Cisco Discovery Protocol, CDP vs LLDP, no cdp run, Cisco IOS show commands","author":{"@type":"Organization","name":"Routerel","url":"https://routerel.app/"},"publisher":{"@type":"Organization","name":"Routerel","logo":{"@type":"ImageObject","url":"https://routerel.app/assets/icon-512.png"}},"image":"https://routerel.app/assets/og-en.png","mainEntityOfPage":"https://routerel.app/en/commands/show-cdp-neighbors/","isPartOf":{"@id":"https://routerel.app/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://routerel.app/en/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://routerel.app/en/commands/"},{"@type":"ListItem","position":3,"name":"show cdp neighbors: How to Read the Output","item":"https://routerel.app/en/commands/show-cdp-neighbors/"}]},{"@type":"FAQPage","@id":"https://routerel.app/en/commands/show-cdp-neighbors/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What does show cdp neighbors show?","acceptedAnswer":{"@type":"Answer","text":"One row for each Cisco device directly connected to the device: its Device ID (hostname), the local interface, the holdtime, the capability codes, the platform and the port at the other end."}},{"@type":"Question","name":"Why is a neighbor missing from show cdp neighbors?","acceptedAnswer":{"@type":"Answer","text":"CDP shows only directly connected neighbors that send CDP. Check that CDP is on at both ends (show cdp), that the port isn't set to no cdp enable and that the link is up. A device that is not from Cisco usually needs LLDP instead."}},{"@type":"Question","name":"What is the difference between show cdp neighbors and show cdp neighbors detail?","acceptedAnswer":{"@type":"Answer","text":"The detail form adds what the short one leaves out: the neighbor's IP address, its IOS version and its native VLAN and duplex. It is the quickest way to find a neighbor's management address."}},{"@type":"Question","name":"How do I turn CDP off?","acceptedAnswer":{"@type":"Answer","text":"no cdp run turns it off on the whole device, and no cdp enable turns it off on one interface. On ports toward users or the internet it is safer off, because CDP tells whoever listens the model and the IOS version of the device."}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rtl-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#2f6bff"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<button type="button" class="promo-bar" data-promo-open aria-haspopup="dialog"><span class="promo-bar-main"><strong>−50%</strong><span class="promo-bar-mid"> first month with </span> <strong>CHRISTMAS50</strong></span><span class="promo-bar-days" data-promo-days></span><span class="promo-bar-cta"><span class="promo-bar-cta-t">See offer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span></button>
+<script>(function(s){var e=s.previousElementSibling&&s.previousElementSibling.querySelector("[data-promo-days]");if(e&&window.__promoLeft)e.textContent="· "+window.__promoLeft()})(document.currentScript)</script>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../../../en/" aria-label="Routerel home"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36"><span>Routerel</span></a>
+    <nav class="main-nav" aria-label="Main"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language"><a href="../../../comenzi/show-cdp-neighbors/" hreflang="ro" lang="ro" title="Română">RO</a><span aria-current="true" lang="en">EN</span></div>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+      <a class="btn btn--sm header-cta" data-play data-soon-href="../../../en/#pricing" href="../../../en/#pricing"><span data-when="live">Try free</span><span data-when="soon">See pricing</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Main" hidden>
+    <div class="container"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+  </nav>
+</header>
+<main id="main">
+  <div class="container section section--tight">
+    <article class="prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../../../en/commands/">Commands</a></li><li><span aria-current="page">show cdp neighbors: How to Read the Output</span></li></ol></nav>
+      <p class="eyebrow">Cisco IOS command</p>
+      <h1><span class="cmd-h">show cdp neighbors:</span> how to read the&nbsp;output</h1>
+      <div class="article-meta">
+        <span class="avatar"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><circle cx="23" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="24" cy="31.5" r="3" fill="#1a1d24"/><circle cx="41" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="42" cy="31.5" r="3" fill="#1a1d24"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg></span>
+        <span>The Routerel team</span><span aria-hidden="true">·</span>
+        <span>Updated: <time datetime="2026-12-15">December 15, 2026</time></span><span aria-hidden="true">·</span>
+        <span>5 min read</span>
+      </div>
+      <div class="ref-card ref-card--cmd"><p class="ref-label">Syntax</p><pre class="ref-code"><code><span class="nw">show</span> <span class="nw">cdp</span> <span class="nw">neighbors</span> <span class="nw">[interface]</span> <span class="nw">[detail]</span></code></pre><dl class="ref-meta"><div><dt>Mode</dt><dd>User or privileged EXEC (<code class="nw">SW1&gt;</code> or <code class="nw">SW1#</code>), on a router or a switch</dd></div><div><dt>Does</dt><dd>Lists the Cisco devices directly cabled to this one: their name, the ports at both ends, the type and the model</dd></div><div><dt>In Routerel</dt><dd>Basic device configuration and management (CCNA 2 · IEN)</dd></div><div><dt>In the simulator</dt><dd>Yes, in the lab “The LLDP map is empty”</dd></div></dl></div>
+      <p class="lead"><code class="nw">show cdp neighbors</code> is the fastest way to find out <strong>what is cabled to this device</strong>. Cisco devices send CDP (Cisco Discovery Protocol) announcements to each other every 60 seconds, so without logging in anywhere else you can see the name of the neighbor, which of its ports is at the other end of the cable and what kind of device it is.</p>
+      <nav class="toc toc--fold" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc-list"><span class="toc-toggle-t">Contents</span> <span class="toc-toggle-n">7 sections</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ol id="toc-list"><li><a href="#what-the-command-does">What the command does</a></li><li><a href="#full-example">Full example</a></li><li><a href="#what-the-detail-form-adds">What the detail form adds</a></li><li><a href="#turn-cdp-off">Turn CDP off</a></li><li><a href="#what-to-check">What to check</a></li><li><a href="#try-it-two-free-questions">Try it: two free questions</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ol></nav>
+<h2 id="what-the-command-does">What the command&nbsp;does</h2>
+<ol>
+<li>Each interface with CDP on sends a short announcement to its neighbor, by default every 60 seconds, and keeps what it receives for the holdtime (180 seconds by default).</li>
+<li><code class="nw">show cdp neighbors</code> prints what the device has learned: one row per neighbor.</li>
+<li>If an entry is not refreshed within the holdtime, it disappears from the table. The <strong>Holdtme</strong> column counts down and resets to its full value at each announcement.</li>
+<li>CDP works at Layer 2, so it also works on a link that has no IP address yet. It sees only the <strong>directly connected</strong> devices.</li>
+</ol>
+<h2 id="full-example">Full example</h2>
+<p>SW1 is connected to R1 through Fa0/24 and to SW2 through Fa0/23.</p>
+<figure class="topology"><div class="topology-frame"><svg class="topology-svg" xmlns="http://www.w3.org/2000/svg" viewBox="79.2 -38 90 376" width="90" height="376" style="--topo-w:90" role="img" aria-labelledby="topo-1-t topo-1-d"><title id="topo-1-t">SW1 has two neighbors: R1 and SW2</title><desc id="topo-1-d">Devices: R1; SW1; SW2. Links: SW1 Fa0/24 to R1 G0/0; SW1 Fa0/23 to SW2 Fa0/23.</desc><line class="tl" x1="110" y1="150" x2="110" y2="0" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><line class="tl" x1="110" y1="150" x2="110" y2="300" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><g class="tk"><rect x="85.2" y="96" width="49.6" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="109" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/24</text></g><g class="tk"><rect x="91.8" y="36" width="36.4" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="49" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/0</text></g><g class="tk"><rect x="85.2" y="186" width="49.6" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="199" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/23</text></g><g class="tk"><rect x="85.2" y="246" width="49.6" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="259" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/23</text></g><g class="tnode"><g transform="translate(110,0)"><ellipse cx="0" cy="6" rx="18" ry="6" class="ti-dk" fill="#1f4fd1"/><rect x="-18" y="-4" width="36" height="10" class="ti-dk" fill="#1f4fd1"/><ellipse cx="0" cy="-4" rx="18" ry="6" class="ti-br" fill="#2f6bff"/><path d="M-8 -4h16M0 -8v8" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="110" y="-21" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">R1</text></g><g class="tnode"><g transform="translate(110,150)"><rect x="-21" y="-10" width="42" height="20" rx="5" class="ti-br" fill="#2f6bff"/><path d="M-12 -3h22l-4 -3M12 3h-22l4 3" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="139" y="153" text-anchor="start" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">SW1</text></g><g class="tnode"><g transform="translate(110,300)"><rect x="-21" y="-10" width="42" height="20" rx="5" class="ti-br" fill="#2f6bff"/><path d="M-12 -3h22l-4 -3M12 3h-22l4 3" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="110" y="327" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">SW2</text></g></svg></div><figcaption>SW1 has two neighbors: R1 and SW2</figcaption></figure>
+<p>The output has this layout (the model names and the capability codes depend on the devices):</p>
+<pre><code>SW1# show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone,
+                  D - Remote, C - CVTA, M - Two-port Mac Relay
+
+Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID
+SW2              Fas 0/23          150        S I         WS-C2960- Fas 0/23
+R1               Fas 0/24          152        R S I       CISCO2911 Gig 0/0
+
+Total cdp entries displayed : 2
+</code></pre>
+<p>Read one row from left to right. <strong>R1</strong> is the neighbor&#39;s name. It is reached through <strong>Fas 0/24</strong>, the port of <em>this</em> switch. The entry has 152 seconds left. It is a router and a switch at the same time (<strong>R S I</strong>: routing and switching capabilities) and the model is a 2911. The cable ends at <strong>Gig 0/0</strong> on R1.</p>
+<ul>
+<li><strong>Local Intrfce</strong> is the port of the device you typed the command on. <strong>Port ID</strong> is the port of the neighbor.</li>
+<li>The interface names are shortened (<code class="nw">Fas</code>, <code class="nw">Gig</code>, <code class="nw">Ten</code>), and the number is separated by a space.</li>
+<li><strong>Total cdp entries displayed</strong> closes the table on IOS 15; older versions don&#39;t print it.</li>
+<li><strong>Capability</strong> is a list of codes: <code class="nw">R</code> router, <code class="nw">S</code> switch, <code class="nw">H</code> host, <code class="nw">P</code> phone, <code class="nw">I</code> IGMP.</li>
+</ul>
+<aside class="cta-inline" aria-label="Routerel on Google Play"><img src="../../../assets/icon-96.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><p><strong>Practice the commands on your phone.</strong> 75+ questions with explanations and 45 troubleshooting labs in the network&nbsp;simulator.</p><a class="cta-inline-link" data-play data-soon-href="../../../en/" href="../../../en/"><span data-when="live">Get it on Google&nbsp;Play</span><span data-when="soon">Routerel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="cta-inline-ios">Android only for now.</p></aside>
+<h2 id="what-the-detail-form-adds">What the detail form&nbsp;adds</h2>
+<p><code class="nw">show cdp neighbors detail</code> prints a block for each neighbor, with what the short table doesn&#39;t have (excerpt):</p>
+<pre><code>SW1# show cdp neighbors detail
+-------------------------
+Device ID: R1
+Entry address(es):
+  IP address: 192.168.1.1
+Platform: cisco CISCO2911/K9, Capabilities: Router Switch IGMP
+Interface: FastEthernet0/24, Port ID (outgoing port): GigabitEthernet0/0
+Holdtime : 152 sec
+</code></pre>
+<p>After these lines come the IOS version of the neighbor, the native VLAN and the duplex. Two things to keep: the <strong>IP address</strong> (you now know where to connect to the neighbor) and the <strong>version</strong>.</p>
+<h2 id="turn-cdp-off">Turn CDP&nbsp;off</h2>
+<p>CDP gives the model and the IOS version of the device to anyone who listens on the cable, so it is turned off where it isn&#39;t needed:</p>
+<pre><code>SW1(config)# interface fa0/24
+SW1(config-if)# no cdp enable
+SW1(config-if)# exit
+SW1(config)# no cdp run
+</code></pre>
+<p><code class="nw">no cdp enable</code> is for one interface, <code class="nw">no cdp run</code> for the whole device. <code class="nw">show cdp</code> and <code class="nw">show cdp interface fa0/24</code> show the timers and whether CDP is on.</p>
+<h2 id="what-to-check">What to&nbsp;check</h2>
+<ul>
+<li><strong>A neighbor is missing.</strong> Is the link up (<code class="nw">show ip interface brief</code>, <code class="nw">show interfaces status</code>)? Is CDP on at both ends? On a Cisco device, LLDP is <strong>off</strong> by default, so a monitoring system that reads LLDP sees nothing until <code class="nw">lldp run</code>.</li>
+<li><strong>A neighbor shows up under another name.</strong> The table keeps the old name until the holdtime runs out, so after a <code class="nw">hostname</code> change the entry can show the old name for up to 180 seconds.</li>
+<li><strong>You need to know where a cable goes.</strong> Look at <strong>Port ID</strong>: it saves a walk to the rack.</li>
+</ul>
+<p>In the Routerel simulator <code class="nw">show cdp neighbors</code> and <code class="nw">show cdp neighbors detail</code> work, but the table is simpler than the one on a real device: the capability column shows only <code class="nw">R</code> or <code class="nw">S</code>, the model names are short, and the <code>Total cdp entries displayed</code> line is missing.</p>
+<h2 id="try-it-two-free-questions">Try it: two free&nbsp;questions</h2>
+<p>Two questions from the free part of the Routerel app. Tap an answer to see why each option is right or wrong.</p>
+<div class="pt-inline"><noscript><p class="tool-noscript">The questions need JavaScript. Turn it on in your browser and reload the page.</p></noscript><p class="pt-progress" data-pt-progress aria-live="polite">0 of 2 answered · 0 correct</p><div class="pt-list" data-pt>
+      <article class="pt-q" id="pq1" data-q="0">
+        <p class="pt-num"><span>Question 1 of 2</span> <span class="pt-part">CCNA&nbsp;2&nbsp;·&nbsp;IEN</span></p>
+        <p class="pt-stem">Refer to the exhibit. Which interface on <span class="nw">BR-RTR1</span> is cabled to <span class="nw">DIST-SW2</span>?</p>
+        <div class="table-scroll pt-exhibit"><p class="table-hint" aria-hidden="true">swipe<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p><div class="table-wrap pt-code" role="region" tabindex="0" aria-label="Exhibit"><pre><code>DIST-SW2# show cdp neighbors
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone,
+                  D - Remote, C - CVTA, M - Two-port Mac Relay
+
+Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID
+ACC-SW7          Gig 1/0/5         142             S I    C9200L-24 Gig 1/0/48
+BR-RTR1          Gig 1/0/1         167           R S I    ISR4331/K Gig 0/0/2
+
+Total cdp entries displayed : 2</code></pre></div></div>
+        <div class="pt-opts" role="group" aria-label="Question 1 of 2"><button type="button" class="pt-opt" data-opt="a" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">GigabitEthernet0/0/2</span></button><button type="button" class="pt-opt" data-opt="b" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">GigabitEthernet1/0/1</span></button><button type="button" class="pt-opt" data-opt="c" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">GigabitEthernet1/0/48</span></button><button type="button" class="pt-opt" data-opt="d" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">GigabitEthernet1/0/5</span></button></div>
+        <div class="pt-feedback" aria-live="polite" hidden></div>
+      </article>
+      <article class="pt-q" id="pq2" data-q="1" data-multi>
+        <p class="pt-num"><span>Question 2 of 2</span> <span class="pt-part">CCNA&nbsp;2&nbsp;·&nbsp;IEN</span></p>
+        <p class="pt-stem">Which two pieces of information about a neighbor are shown by show cdp neighbors detail but NOT by show cdp neighbors? (Choose two.)</p>
+        <div class="pt-opts" role="group" aria-label="Question 2 of 2"><button type="button" class="pt-opt" data-opt="a" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">The neighbor&#39;s IP address</span></button><button type="button" class="pt-opt" data-opt="b" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">The neighbor&#39;s IOS software version</span></button><button type="button" class="pt-opt" data-opt="c" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">The neighbor&#39;s platform (model)</span></button><button type="button" class="pt-opt" data-opt="d" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">The local interface that connects to the neighbor</span></button><button type="button" class="pt-opt" data-opt="e" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">The neighbor&#39;s host name (Device ID)</span></button><button type="button" class="pt-opt" data-opt="f" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">The remaining holdtime of the entry</span></button></div>
+        <div class="pt-multi"><p class="pt-hint">Select 2 answers, then check.</p><button type="button" class="btn btn--sm pt-check" disabled>Check</button></div>
+        <div class="pt-feedback" aria-live="polite" hidden></div>
+      </article>
+      </div></div><p>Read how the commands that check a device fit together in the <a href="../../guides/cisco-ios-basic-commands/">Cisco IOS basic commands guide</a>.</p>
+<div class="cta-box cta-box--article cta-play has-qr"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><path d="M19 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M37 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle cx="15" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle cx="49" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg><div class="cta-main"><h3>Practice <code class="nw">show cdp neighbors</code> in the&nbsp;simulator</h3><p>45 troubleshooting labs in the Routerel network simulator, including one where a monitoring system can&#39;t see the switch&#39;s neighbors, plus 75+ questions on basic device configuration and management, each explained right after you&nbsp;answer.</p><div class="cta-get"><div class="cta-android"><a class="play" data-play data-soon-href="../../../en/" href="../../../en/"><svg viewBox="0 0 26 28" aria-hidden="true" focusable="false"><path d="M3 2.6v22.8c0 1.2 1.3 1.9 2.3 1.3l19.4-11.4c1-.6 1-2 0-2.6L5.3 1.3C4.3.7 3 1.4 3 2.6z" fill="url(#rtl-play)"/><path d="M3 2.6v22.8c0 .5.2.9.5 1.1L15 14 3.5 1.5c-.3.2-.5.6-.5 1.1z" fill="#fff" opacity=".18"/></svg><span><small data-when="live">Get it on</small><small data-when="soon">Coming soon to</small><strong>Google Play</strong></span></a><p class="cta-trial" data-when="live"><span class="nw">7-day</span> free trial for new&nbsp;subscribers</p></div><p class="cta-ios">Android only for now. The guides and free tools on this site work on your iPhone too.</p></div></div><figure class="cta-qr"><img src="../../../assets/qr/command-show-cdp-neighbors-en.svg" width="132" height="132" alt="QR code for Routerel on Google Play" loading="lazy" decoding="async"><figcaption>Scan with your<br>Android phone</figcaption></figure></div><h2 id="frequently-asked-questions">Frequently asked&nbsp;questions</h2>
+<div class="faq faq--article"><details><summary><span class="q">What does <code class="nw">show cdp neighbors</code> show?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>One row for each Cisco device directly connected to the device: its Device ID (hostname), the local interface, the holdtime, the capability codes, the platform and the port at the other end.</p></div></details><details><summary><span class="q">Why is a neighbor missing from <code class="nw">show cdp neighbors</code>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>CDP shows only directly connected neighbors that send CDP. Check that CDP is on at both ends (<code class="nw">show cdp</code>), that the port isn&#39;t set to <code class="nw">no cdp enable</code> and that the link is up. A device that is not from Cisco usually needs LLDP instead.</p></div></details><details><summary><span class="q">What is the difference between <code class="nw">show cdp neighbors</code> and <code class="nw">show cdp neighbors detail</code>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>The detail form adds what the short one leaves out: the neighbor&#39;s IP address, its IOS version and its native VLAN and duplex. It is the quickest way to find a neighbor&#39;s management address.</p></div></details><details><summary><span class="q">How do I turn CDP off?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p><code class="nw">no cdp run</code> turns it off on the whole device, and <code class="nw">no cdp enable</code> turns it off on one interface. On ports toward users or the internet it is safer off, because CDP tells whoever listens the model and the IOS version of the device.</p></div></details></div>
+      
+      <section class="related" aria-labelledby="rel-title">
+        <h2 id="rel-title">Read next</h2>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../../en/guides/cisco-ios-basic-commands/"><span class="tagline">Guide · 13 min</span><h3>Basic Cisco IOS Commands: CCNA Cheat&nbsp;Sheet</h3><p>Basic Cisco IOS commands cheat sheet for CCNA: CLI modes, initial setup, passwords and SSH, interfaces, saving the config, show commands, troubleshooting.</p></a><a class="card post-card lift" href="../../../en/commands/switchport-trunk-native-vlan/"><span class="tagline">Command · 5 min</span><h3>switchport trunk native vlan: When to Change&nbsp;It</h3><p>What switchport trunk native vlan does, when to change it, a full Cisco IOS example, how to verify it and what a native VLAN mismatch looks like.</p></a></div>
+      </section>
+    </article>
+  </div>
+</main>
+<script type="application/json" id="pt-data">{"lang":"en","n":2,"t":{"count":"0 of 2 answered · 0 correct","right":"Correct","wrong":"Not quite","explanation":"Remember","result":"You got 0 of 2 right (0%)."},"q":[{"id":"ien-m02-q003","type":"single","choose":1,"correct":["a"],"why":{"a":"Correct: the Port ID column shows the neighbor&#39;s own interface.","b":"That is the Local Intrfce, the port on \u003cspan class=\"nw\">DIST-SW2\u003c/span> itself.","c":"That is the port of \u003cspan class=\"nw\">ACC-SW7\u003c/span>, the other neighbor.","d":"That is the \u003cspan class=\"nw\">DIST-SW2\u003c/span> port that connects to \u003cspan class=\"nw\">ACC-SW7\u003c/span>."},"explanation":"In show cdp neighbors, Local Intrfce is the port on the device where you typed the command, and Port ID is the port on the neighbor. Reading Device ID, Local Intrfce and Port ID together gives you one link of the topology."},{"id":"ien-m02-q005","type":"multi","choose":2,"correct":["a","b"],"why":{"a":"Correct: entry and management addresses appear only in the detailed output.","b":"Correct: the Version section appears only in the detailed output.","c":"The Platform column is already in the summary output.","d":"Local Intrfce is a column in the summary output.","e":"Device ID is the first column of the summary output.","f":"Holdtme is shown in both commands."},"explanation":"show cdp neighbors gives one line per neighbor: Device ID, local interface, holdtime, capabilities, platform and port ID. The detail version (and show cdp entry name for one neighbor) adds the neighbor&#39;s IP address and full IOS version, which help you reach and document the device."}]}</script>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="../../../en/"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36" loading="lazy"><span>Routerel</span></a>
+        <p>CCNA practice on your phone: questions with explanations, spaced repetition and exam simulations. In English and Romanian.</p>
+      </div>
+      <div><h2>The app</h2><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/#how-it-works">How it works</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="../../../en/guides/">CCNA guides</a></li><li><a href="../../../en/articles/">CCNA articles</a></li><li><a href="../../../en/commands/">Cisco IOS commands</a></li><li><a href="../../../en/ccna-practice-test/">Free practice test</a></li><li><a href="../../../en/tools/">Free tools</a></li><li><a href="../../../" hreflang="ro" lang="ro" data-set-lang="ro">Română</a></li></ul></div>
+      <div><h2>Legal & contact</h2><ul><li><a href="../../../en/privacy">Privacy policy</a></li><li><a href="../../../en/terms">Terms of use</a></li><li><a href="../../../en/delete-account">Delete your account</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      <p>Routerel is an independent app, not affiliated with, sponsored or endorsed by Cisco Systems, Inc. Cisco, CCNA and Cisco Networking Academy are trademarks of Cisco Systems, Inc.</p>
+      <p>© 2026 Routerel</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

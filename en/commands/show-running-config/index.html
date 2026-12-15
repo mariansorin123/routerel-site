@@ -1,0 +1,209 @@
+<!doctype html>
+<!-- Pagină generată. Nu o edita de mână: vezi tools/site/ (npm run build:guides / npm run sync:tools / npm run build:legal). -->
+<html lang="en" class="play-soon has-promo" data-utm-medium="command" data-utm-campaign="show-running-config-en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>show running-config: Filters, Startup Config and Saving</title>
+  <meta name="description" content="What show running-config shows, how it differs from startup-config, how to filter it with section, include and begin, and how to save the configuration.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://routerel.app/en/commands/show-running-config/">
+  <link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-running-config/">
+  <link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-running-config/">
+  <link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-running-config/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../../assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Routerel">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:title" content="show running-config: Filters, Startup Config and Saving">
+  <meta property="og:description" content="What show running-config shows, how it differs from startup-config, how to filter it with section, include and begin, and how to save the configuration.">
+  <meta property="og:url" content="https://routerel.app/en/commands/show-running-config/">
+  <meta property="og:image" content="https://routerel.app/assets/og-en.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Routerel: the router chick mascot and the app name">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="show running-config: Filters, Startup Config and Saving">
+  <meta name="twitter:description" content="What show running-config shows, how it differs from startup-config, how to filter it with section, include and begin, and how to save the configuration.">
+  <meta name="twitter:image" content="https://routerel.app/assets/og-en.png">
+  <script src="../../../assets/practice-test.js" defer></script>
+  <meta property="article:published_time" content="2026-12-11">
+  <meta property="article:modified_time" content="2026-12-11">
+  <meta name="routerel:updated" content="2026-12-11">
+  <link rel="preload" href="../../../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/roboto-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../style.css">
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("routerel-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}var u=navigator.userAgent||"";window.__promoLeft=function(){var r=new Date(Date.now()+72e5),n=Math.round((Date.UTC(2026,11,25)-Date.UTC(r.getUTCFullYear(),r.getUTCMonth(),r.getUTCDate()))/864e5),b="\u00A0";if(document.documentElement.lang==="ro")return n<=0?"Ultima zi":n===1?"Mai e 1"+b+"zi":"Mai sunt "+n+(n%100===0||n%100>=20?" de":"")+b+"zile";return n<=0?"Last day":n+b+"day"+(n===1?"":"s")+" left"};if(Date.now()>=Date.UTC(2026,11,25,21,59,59)||/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))d.classList.add("promo-off");setTimeout(function(){if(!window.__rtl)d.classList.remove("js")},4000)})(document.documentElement)</script>
+  <script src="../../../assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://routerel.app/en/commands/show-running-config/#article","headline":"show running-config: Filters, Startup Config and Saving","description":"What show running-config shows, how it differs from startup-config, how to filter it with section, include and begin, and how to save the configuration.","inLanguage":"en","datePublished":"2026-12-11","dateModified":"2026-12-11","keywords":"show running-config, show run, running-config vs startup-config, show running-config | section, copy running-config startup-config, Cisco IOS show commands","author":{"@type":"Organization","name":"Routerel","url":"https://routerel.app/"},"publisher":{"@type":"Organization","name":"Routerel","logo":{"@type":"ImageObject","url":"https://routerel.app/assets/icon-512.png"}},"image":"https://routerel.app/assets/og-en.png","mainEntityOfPage":"https://routerel.app/en/commands/show-running-config/","isPartOf":{"@id":"https://routerel.app/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://routerel.app/en/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://routerel.app/en/commands/"},{"@type":"ListItem","position":3,"name":"show running-config: Filters, Startup Config and Saving","item":"https://routerel.app/en/commands/show-running-config/"}]},{"@type":"FAQPage","@id":"https://routerel.app/en/commands/show-running-config/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What is the difference between running-config and startup-config?","acceptedAnswer":{"@type":"Answer","text":"The running-config is the configuration in RAM, the one the device uses now; every command you enter changes it immediately. The startup-config is a copy in NVRAM that the device loads at boot. Changes reach the startup-config only when you save them."}},{"@type":"Question","name":"How do I save the configuration?","acceptedAnswer":{"@type":"Answer","text":"Enter copy running-config startup-config (or the older write memory) in privileged EXEC mode. The device answers Building configuration... and [OK]. Without it, a reload brings back the old startup-config."}},{"@type":"Question","name":"What is the difference between section and include?","acceptedAnswer":{"@type":"Answer","text":"include shows only the lines that contain the text. section shows the whole block that starts with a line containing the text, with the indented lines under it, so show running-config | section ospf gives the full router ospf block."}},{"@type":"Question","name":"Why does show running-config stop at --More--?","acceptedAnswer":{"@type":"Answer","text":"The output is paged. Space shows the next page, Enter the next line and q stops it. terminal length 0 turns paging off for the session."}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rtl-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#2f6bff"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<button type="button" class="promo-bar" data-promo-open aria-haspopup="dialog"><span class="promo-bar-main"><strong>−50%</strong><span class="promo-bar-mid"> first month with </span> <strong>CHRISTMAS50</strong></span><span class="promo-bar-days" data-promo-days></span><span class="promo-bar-cta"><span class="promo-bar-cta-t">See offer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span></button>
+<script>(function(s){var e=s.previousElementSibling&&s.previousElementSibling.querySelector("[data-promo-days]");if(e&&window.__promoLeft)e.textContent="· "+window.__promoLeft()})(document.currentScript)</script>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../../../en/" aria-label="Routerel home"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36"><span>Routerel</span></a>
+    <nav class="main-nav" aria-label="Main"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language"><a href="../../../comenzi/show-running-config/" hreflang="ro" lang="ro" title="Română">RO</a><span aria-current="true" lang="en">EN</span></div>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+      <a class="btn btn--sm header-cta" data-play data-soon-href="../../../en/#pricing" href="../../../en/#pricing"><span data-when="live">Try free</span><span data-when="soon">See pricing</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Main" hidden>
+    <div class="container"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+  </nav>
+</header>
+<main id="main">
+  <div class="container section section--tight">
+    <article class="prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../../../en/commands/">Commands</a></li><li><span aria-current="page">show <span class="nw">running-config</span>: Filters, Startup Config and Saving</span></li></ol></nav>
+      <p class="eyebrow">Cisco IOS command</p>
+      <h1><span class="cmd-h">show <span class="nw">running-config</span>:</span> filters, startup config and&nbsp;saving</h1>
+      <div class="article-meta">
+        <span class="avatar"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><circle cx="23" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="24" cy="31.5" r="3" fill="#1a1d24"/><circle cx="41" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="42" cy="31.5" r="3" fill="#1a1d24"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg></span>
+        <span>The Routerel team</span><span aria-hidden="true">·</span>
+        <span>Updated: <time datetime="2026-12-11">December 11, 2026</time></span><span aria-hidden="true">·</span>
+        <span>5 min read</span>
+      </div>
+      <div class="ref-card ref-card--cmd"><p class="ref-label">Syntax</p><pre class="ref-code"><code><span class="nw">show</span> <span class="nw">running-config</span> <span class="nw">[|</span> <span class="nw">section</span> <span class="nw">|</span> <span class="nw">include</span> <span class="nw">|</span> <span class="nw">begin</span> <span class="nw">|</span> <span class="nw">exclude</span> <span class="nw">text]</span></code></pre><dl class="ref-meta"><div><dt>Mode</dt><dd>Privileged EXEC (<code class="nw">R1#</code>); in configuration mode, <code class="nw">do show <span class="nw">running-config</span></code></dd></div><div><dt>Does</dt><dd>Shows the configuration the device is using right now, which lives in RAM</dd></div><div><dt>In Routerel</dt><dd>Basic device configuration (CCNA 1 · ITN)</dd></div></dl></div>
+      <p class="lead"><code class="nw">show <span class="nw">running-config</span></code> prints the configuration the device is using right now: hostname, interfaces, routing, passwords, lines. It is the command you use to check what you configured, and the one you filter when the output has hundreds of lines and you only need the part about OSPF or the default route.</p>
+      <nav class="toc toc--fold" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc-list"><span class="toc-toggle-t">Contents</span> <span class="toc-toggle-n">7 sections</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ol id="toc-list"><li><a href="#running-config-and-startup-config"><span class="nw">Running-config</span> and <span class="nw">startup-config</span></a></li><li><a href="#what-the-difference-looks-like">What the difference looks like</a></li><li><a href="#filtering-the-output">Filtering the output</a></li><li><a href="#useful-habits">Useful habits</a></li><li><a href="#what-goes-wrong">What goes wrong</a></li><li><a href="#try-it-two-free-questions">Try it: two free questions</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ol></nav>
+<h2 id="running-config-and-startup-config"><span class="nw">Running-config</span> and&nbsp;<span class="nw">startup-config</span></h2>
+<p>A Cisco device keeps two configurations:</p>
+<ul>
+<li><strong><span class="nw">running-config</span></strong> is in RAM. It is the active one: every command you type changes it at once, and it is lost at reload.</li>
+<li><strong><span class="nw">startup-config</span></strong> is in NVRAM. The device loads it at boot. It changes only when you save.</li>
+</ul>
+<p>A device that was never saved says so:</p>
+<pre><code>R1# show startup-config
+startup-config is not present
+</code></pre>
+<p>Saving is a copy from RAM to NVRAM:</p>
+<pre><code>R1# copy running-config startup-config
+Destination filename [startup-config]? 
+Building configuration...
+[OK]
+</code></pre>
+<p>Press Enter at the <code class="nw">Destination filename</code> question. <code class="nw">write memory</code> does the same thing.</p>
+<h2 id="what-the-difference-looks-like">What the difference looks&nbsp;like</h2>
+<p>Change the hostname of the saved router and compare the two:</p>
+<pre><code>R1(config)# hostname EDGE
+EDGE(config)# end
+EDGE# show running-config | include hostname
+hostname EDGE
+EDGE# show startup-config | include hostname
+hostname R1
+</code></pre>
+<p>The <span class="nw">running-config</span> already says EDGE, the <span class="nw">startup-config</span> still says R1. After <code class="nw">write memory</code> (or <code>copy <span class="nw">running-config</span> <span class="nw">startup-config</span></code>), both say EDGE:</p>
+<pre><code>EDGE# write memory
+Building configuration...
+[OK]
+EDGE# show startup-config | include hostname
+hostname EDGE
+</code></pre>
+<aside class="cta-inline" aria-label="Routerel on Google Play"><img src="../../../assets/icon-96.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><p><strong>Practice the commands on your phone.</strong> 75+ questions with explanations and 45 troubleshooting labs in the network&nbsp;simulator.</p><a class="cta-inline-link" data-play data-soon-href="../../../en/" href="../../../en/"><span data-when="live">Get it on Google&nbsp;Play</span><span data-when="soon">Routerel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="cta-inline-ios">Android only for now.</p></aside>
+<h2 id="filtering-the-output">Filtering the&nbsp;output</h2>
+<p>After the command you can add <code class="nw">|</code> and a filter. The text is <span class="nw">case-sensitive</span>. The four filters you need:</p>
+<ul>
+<li><strong><code class="nw">| section text</code></strong> keeps the block that starts with a line containing the text, with the indented lines under it.</li>
+<li><strong><code class="nw">| include text</code></strong> keeps only the lines that contain the text.</li>
+<li><strong><code class="nw">| exclude text</code></strong> keeps everything except the lines that contain the text.</li>
+<li><strong><code class="nw">| begin text</code></strong> keeps everything from the first line that contains the text to the end.</li>
+</ul>
+<p>On a router with OSPF, a default route and vty lines:</p>
+<pre><code>R1# show running-config | section ospf
+router ospf 1
+ router-id 1.1.1.1
+ network 10.0.12.0 0.0.0.3 area 0
+</code></pre>
+<pre><code>R1# show running-config | include ip route
+ip route 0.0.0.0 0.0.0.0 10.0.12.2
+</code></pre>
+<pre><code>R1# show running-config | begin line vty
+line vty 0 4
+ password cisco
+ login
+!
+!
+!
+end
+</code></pre>
+<p>The last example shows something to watch: the vty password is there in clear text. A password set with <code class="nw">password</code> is readable in the <span class="nw">running-config</span> unless you enable <code>service <span class="nw">password-encryption</span></code>; <code class="nw">enable secret</code> is stored as a hash instead.</p>
+<h2 id="useful-habits">Useful habits</h2>
+<ul>
+<li><strong>From configuration mode, use <code class="nw">do</code>.</strong> <code>do show <span class="nw">running-config</span> | section ospf</code> runs the show command without leaving <code class="nw">R1(config)#</code>.</li>
+<li><strong>The output is paged.</strong> At <code class="nw">--More--</code>, Space shows the next page, Enter one more line and <code class="nw">q</code> stops it. <code class="nw">terminal length 0</code> turns paging off for the session.</li>
+<li><strong>Shortened forms work.</strong> <code class="nw">show run</code> and <code class="nw">sh run | sec ospf</code> are the same command.</li>
+<li><strong><code class="nw">section</code> beats scrolling.</strong> To check one protocol or one interface, filter instead of reading the whole output.</li>
+</ul>
+<h2 id="what-goes-wrong">What goes&nbsp;wrong</h2>
+<ul>
+<li><strong>You configured and reloaded, and the changes are gone.</strong> The <span class="nw">running-config</span> was never copied to the <span class="nw">startup-config</span>.</li>
+<li><strong>You saved a mistake.</strong> <code>copy <span class="nw">running-config</span> <span class="nw">startup-config</span></code> also saves the wrong configuration. Check with <code class="nw">show <span class="nw">running-config</span></code> first.</li>
+<li><strong>A filter shows nothing.</strong> The filter is <span class="nw">case-sensitive</span> (<code class="nw">OSPF</code> is not <code class="nw">ospf</code>), or the text isn&#39;t in the configuration.</li>
+</ul>
+<h2 id="try-it-two-free-questions">Try it: two free&nbsp;questions</h2>
+<p>Two questions from the free part of the Routerel app. Tap an answer to see why each option is right or wrong.</p>
+<div class="pt-inline"><noscript><p class="tool-noscript">The questions need JavaScript. Turn it on in your browser and reload the page.</p></noscript><p class="pt-progress" data-pt-progress aria-live="polite">0 of 2 answered · 0 correct</p><div class="pt-list" data-pt>
+      <article class="pt-q" id="pq1" data-q="0" data-multi>
+        <p class="pt-num"><span>Question 1 of 2</span> <span class="pt-part">CCNA&nbsp;1&nbsp;·&nbsp;ITN</span></p>
+        <p class="pt-stem">A technician enters hostname <span class="nw">CORE-SW</span> at the Switch(config)# prompt and presses Enter. Which two statements are true right after this? (Choose two.)</p>
+        <div class="pt-opts" role="group" aria-label="Question 1 of 2"><button type="button" class="pt-opt" data-opt="a" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">The prompt changes to <span class="nw">CORE-SW</span>(config)#.</span></button><button type="button" class="pt-opt" data-opt="b" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">The new hostname is stored in the <span class="nw">running-config</span> in RAM.</span></button><button type="button" class="pt-opt" data-opt="c" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">The new hostname is written to the <span class="nw">startup-config</span> in NVRAM.</span></button><button type="button" class="pt-opt" data-opt="d" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">The new hostname takes effect only after the switch reloads.</span></button><button type="button" class="pt-opt" data-opt="e" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">The old hostname stays in the <span class="nw">running-config</span> next to the new one.</span></button></div>
+        <div class="pt-multi"><p class="pt-hint">Select 2 answers, then check.</p><button type="button" class="btn btn--sm pt-check" disabled>Check</button></div>
+        <div class="pt-feedback" aria-live="polite" hidden></div>
+      </article>
+      <article class="pt-q" id="pq2" data-q="1">
+        <p class="pt-num"><span>Question 2 of 2</span> <span class="pt-part">CCNA&nbsp;3&nbsp;·&nbsp;CEN</span></p>
+        <p class="pt-stem">Refer to the exhibit. An administrator typed show <span class="nw">running-config</span>, a pipe, a filter keyword and the expression &quot;router ospf&quot;. The output shows the whole OSPF block and nothing else. Which filter keyword was used?</p>
+        <div class="table-scroll pt-exhibit"><p class="table-hint" aria-hidden="true">swipe<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p><div class="table-wrap pt-code" role="region" tabindex="0" aria-label="Exhibit"><pre><code>router ospf 10
+ router-id 3.3.3.3
+ passive-interface GigabitEthernet0/0/1
+ network 10.33.0.0 0.0.0.3 area 0
+ network 172.18.6.0 0.0.0.255 area 0
+R3#</code></pre></div></div>
+        <div class="pt-opts" role="group" aria-label="Question 2 of 2"><button type="button" class="pt-opt" data-opt="a" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">section</span></button><button type="button" class="pt-opt" data-opt="b" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">include</span></button><button type="button" class="pt-opt" data-opt="c" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">begin</span></button><button type="button" class="pt-opt" data-opt="d" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">exclude</span></button></div>
+        <div class="pt-feedback" aria-live="polite" hidden></div>
+      </article>
+      </div></div><p>Read the whole topic in the <a href="../../guides/cisco-ios-basic-commands/">Cisco IOS basic commands guide</a>.</p>
+<div class="cta-box cta-box--article cta-play has-qr"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><path d="M19 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M37 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle cx="15" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle cx="49" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg><div class="cta-main"><h3>Practice <code class="nw">show <span class="nw">running-config</span></code> in the&nbsp;simulator</h3><p>45 troubleshooting labs in the Routerel network simulator, where you check every fix with the same show commands, plus 75+ questions on basic device configuration, each explained right after you&nbsp;answer.</p><div class="cta-get"><div class="cta-android"><a class="play" data-play data-soon-href="../../../en/" href="../../../en/"><svg viewBox="0 0 26 28" aria-hidden="true" focusable="false"><path d="M3 2.6v22.8c0 1.2 1.3 1.9 2.3 1.3l19.4-11.4c1-.6 1-2 0-2.6L5.3 1.3C4.3.7 3 1.4 3 2.6z" fill="url(#rtl-play)"/><path d="M3 2.6v22.8c0 .5.2.9.5 1.1L15 14 3.5 1.5c-.3.2-.5.6-.5 1.1z" fill="#fff" opacity=".18"/></svg><span><small data-when="live">Get it on</small><small data-when="soon">Coming soon to</small><strong>Google Play</strong></span></a><p class="cta-trial" data-when="live"><span class="nw">7-day</span> free trial for new&nbsp;subscribers</p></div><p class="cta-ios">Android only for now. The guides and free tools on this site work on your iPhone too.</p></div></div><figure class="cta-qr"><img src="../../../assets/qr/command-show-running-config-en.svg" width="132" height="132" alt="QR code for Routerel on Google Play" loading="lazy" decoding="async"><figcaption>Scan with your<br>Android phone</figcaption></figure></div><h2 id="frequently-asked-questions">Frequently asked&nbsp;questions</h2>
+<div class="faq faq--article"><details><summary><span class="q">What is the difference between <span class="nw">running-config</span> and <span class="nw">startup-config</span>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>The <span class="nw">running-config</span> is the configuration in RAM, the one the device uses now; every command you enter changes it immediately. The <span class="nw">startup-config</span> is a copy in NVRAM that the device loads at boot. Changes reach the <span class="nw">startup-config</span> only when you save them.</p></div></details><details><summary><span class="q">How do I save the configuration?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Enter <code>copy <span class="nw">running-config</span> <span class="nw">startup-config</span></code> (or the older <code class="nw">write memory</code>) in privileged EXEC mode. The device answers <code class="nw">Building configuration...</code> and <code class="nw">[OK]</code>. Without it, a reload brings back the old <span class="nw">startup-config</span>.</p></div></details><details><summary><span class="q">What is the difference between <code class="nw">section</code> and <code class="nw">include</code>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p><code class="nw">include</code> shows only the lines that contain the text. <code class="nw">section</code> shows the whole block that starts with a line containing the text, with the indented lines under it, so <code>show <span class="nw">running-config</span> | section ospf</code> gives the full <code class="nw">router ospf</code> block.</p></div></details><details><summary><span class="q">Why does <code class="nw">show <span class="nw">running-config</span></code> stop at <code class="nw">--More--</code>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>The output is paged. Space shows the next page, Enter the next line and <code class="nw">q</code> stops it. <code class="nw">terminal length 0</code> turns paging off for the session.</p></div></details></div>
+      
+      <section class="related" aria-labelledby="rel-title">
+        <h2 id="rel-title">Read next</h2>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../../en/guides/cisco-ios-basic-commands/"><span class="tagline">Guide · 13 min</span><h3>Basic Cisco IOS Commands: CCNA Cheat&nbsp;Sheet</h3><p>Basic Cisco IOS commands cheat sheet for CCNA: CLI modes, initial setup, passwords and SSH, interfaces, saving the config, show commands, troubleshooting.</p></a><a class="card post-card lift" href="../../../en/commands/show-ip-interface-brief/"><span class="tagline">Command · 5 min</span><h3>show ip interface brief: How to Read up/up and&nbsp;down/down</h3><p>What every column of show ip interface brief means, what up/up, down/down and administratively down tell you, and what to check for each.</p></a></div>
+      </section>
+    </article>
+  </div>
+</main>
+<script type="application/json" id="pt-data">{"lang":"en","n":2,"t":{"count":"0 of 2 answered · 0 correct","right":"Correct","wrong":"Not quite","explanation":"Remember","result":"You got 0 of 2 right (0%)."},"q":[{"id":"itn-m07-q029","type":"multi","choose":2,"correct":["a","b"],"why":{"a":"Correct: the new hostname is applied at once and shows in the prompt.","b":"Correct: every configuration command updates the \u003cspan class=\"nw\">running-config\u003c/span>.","c":"NVRAM changes only when the configuration is explicitly saved.","d":"IOS applies configuration changes immediately; a reload would actually lose this unsaved change.","e":"A device has one hostname; the new command replaces the old line."},"explanation":"Configuration commands change the \u003cspan class=\"nw\">running-config\u003c/span> in RAM and take effect at once, which you can see when the prompt changes. Nothing is written to NVRAM until the configuration is saved with copy \u003cspan class=\"nw\">running-config\u003c/span> \u003cspan class=\"nw\">startup-config\u003c/span>. An unsaved change disappears after a reload or power loss."},{"id":"cen-m01-q033","type":"single","choose":1,"correct":["a"],"why":{"a":"Correct: section prints the matching line plus all its indented lines.","b":"include shows only lines that contain the expression, so just &quot;router ospf 10&quot; would appear.","c":"begin starts at the first match but keeps printing the rest of the configuration after the block.","d":"exclude hides the matching lines and shows everything else."},"explanation":"Output filters go after a pipe at the end of any show command. section shows a whole configuration block, include and exclude keep or remove individual lines, and begin shows everything from the first matching line onward. On a long configuration they save a lot of scrolling."}]}</script>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="../../../en/"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36" loading="lazy"><span>Routerel</span></a>
+        <p>CCNA practice on your phone: questions with explanations, spaced repetition and exam simulations. In English and Romanian.</p>
+      </div>
+      <div><h2>The app</h2><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/#how-it-works">How it works</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="../../../en/guides/">CCNA guides</a></li><li><a href="../../../en/articles/">CCNA articles</a></li><li><a href="../../../en/commands/">Cisco IOS commands</a></li><li><a href="../../../en/ccna-practice-test/">Free practice test</a></li><li><a href="../../../en/tools/">Free tools</a></li><li><a href="../../../" hreflang="ro" lang="ro" data-set-lang="ro">Română</a></li></ul></div>
+      <div><h2>Legal & contact</h2><ul><li><a href="../../../en/privacy">Privacy policy</a></li><li><a href="../../../en/terms">Terms of use</a></li><li><a href="../../../en/delete-account">Delete your account</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      <p>Routerel is an independent app, not affiliated with, sponsored or endorsed by Cisco Systems, Inc. Cisco, CCNA and Cisco Networking Academy are trademarks of Cisco Systems, Inc.</p>
+      <p>© 2026 Routerel</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

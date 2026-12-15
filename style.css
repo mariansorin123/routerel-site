@@ -1555,6 +1555,7 @@ summary .sim-soon { margin-right: auto; }
 /* ---------- Testul CCNA gratuit (previzualizare; assets/practice-test.js) ---------- */
 .pt-wrap { max-width: 760px; }
 .pt-progress { margin: 0 0 16px; font-weight: 900; color: var(--ink-strong); }
+.pt-inline { margin-bottom: 24px; }
 .pt-list { display: grid; gap: 20px; }
 .pt-list > * { min-width: 0; }
 .pt-list .cta-inline { margin: 0; }

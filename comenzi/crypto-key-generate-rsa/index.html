@@ -1,0 +1,187 @@
+<!doctype html>
+<!-- Pagină generată. Nu o edita de mână: vezi tools/site/ (npm run build:guides / npm run sync:tools / npm run build:legal). -->
+<html lang="ro" class="play-soon has-promo" data-utm-medium="command" data-utm-campaign="crypto-key-generate-rsa">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>crypto key generate rsa: SSH pe un router Cisco | Routerel</title>
+  <meta name="description" content="Cum pornești SSH pe un router Cisco: hostname, domeniu, crypto key generate rsa, utilizator local și linii vty. Verifici cu show ip ssh, repari erorile.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://routerel.app/comenzi/crypto-key-generate-rsa/">
+  <link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/crypto-key-generate-rsa/">
+  <link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/crypto-key-generate-rsa/">
+  <link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/crypto-key-generate-rsa/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Routerel">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="crypto key generate rsa: SSH pe un router Cisco | Routerel">
+  <meta property="og:description" content="Cum pornești SSH pe un router Cisco: hostname, domeniu, crypto key generate rsa, utilizator local și linii vty. Verifici cu show ip ssh, repari erorile.">
+  <meta property="og:url" content="https://routerel.app/comenzi/crypto-key-generate-rsa/">
+  <meta property="og:image" content="https://routerel.app/assets/og-ro.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Routerel: mascota puiul de router și numele aplicației">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="crypto key generate rsa: SSH pe un router Cisco | Routerel">
+  <meta name="twitter:description" content="Cum pornești SSH pe un router Cisco: hostname, domeniu, crypto key generate rsa, utilizator local și linii vty. Verifici cu show ip ssh, repari erorile.">
+  <meta name="twitter:image" content="https://routerel.app/assets/og-ro.png">
+  <script src="../../assets/practice-test.js" defer></script>
+  <meta property="article:published_time" content="2026-12-15">
+  <meta property="article:modified_time" content="2026-12-15">
+  <meta name="routerel:updated" content="2026-12-15">
+  <link rel="preload" href="../../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/roboto-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css">
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("routerel-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}var u=navigator.userAgent||"";window.__promoLeft=function(){var r=new Date(Date.now()+72e5),n=Math.round((Date.UTC(2026,11,25)-Date.UTC(r.getUTCFullYear(),r.getUTCMonth(),r.getUTCDate()))/864e5),b="\u00A0";if(document.documentElement.lang==="ro")return n<=0?"Ultima zi":n===1?"Mai e 1"+b+"zi":"Mai sunt "+n+(n%100===0||n%100>=20?" de":"")+b+"zile";return n<=0?"Last day":n+b+"day"+(n===1?"":"s")+" left"};if(Date.now()>=Date.UTC(2026,11,25,21,59,59)||/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))d.classList.add("promo-off");setTimeout(function(){if(!window.__rtl)d.classList.remove("js")},4000)})(document.documentElement)</script>
+  <script src="../../assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://routerel.app/comenzi/crypto-key-generate-rsa/#article","headline":"crypto key generate rsa: SSH pe un router Cisco","description":"Cum pornești SSH pe un router Cisco: hostname, domeniu, crypto key generate rsa, utilizator local și linii vty. Verifici cu show ip ssh, repari erorile.","inLanguage":"ro","datePublished":"2026-12-15","dateModified":"2026-12-15","keywords":"crypto key generate rsa, configurare SSH Cisco, activare SSH router Cisco, show ip ssh, ip ssh version 2, transport input ssh","author":{"@type":"Organization","name":"Routerel","url":"https://routerel.app/"},"publisher":{"@type":"Organization","name":"Routerel","logo":{"@type":"ImageObject","url":"https://routerel.app/assets/icon-512.png"}},"image":"https://routerel.app/assets/og-ro.png","mainEntityOfPage":"https://routerel.app/comenzi/crypto-key-generate-rsa/","isPartOf":{"@id":"https://routerel.app/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Acasă","item":"https://routerel.app/"},{"@type":"ListItem","position":2,"name":"Comenzi","item":"https://routerel.app/comenzi/"},{"@type":"ListItem","position":3,"name":"crypto key generate rsa: SSH pe un router Cisco","item":"https://routerel.app/comenzi/crypto-key-generate-rsa/"}]},{"@type":"FAQPage","@id":"https://routerel.app/comenzi/crypto-key-generate-rsa/#faq","inLanguage":"ro","mainEntity":[{"@type":"Question","name":"Ce îmi trebuie înainte de crypto key generate rsa?","acceptedAnswer":{"@type":"Answer","text":"Un hostname diferit de cel implicit (Router) și un nume de domeniu setat cu ip domain-name. Cheia primește numele din cele două, de exemplu R1.example.com. Fără ele, comanda se oprește cu un mesaj care cere un hostname sau un nume de domeniu."}},{"@type":"Question","name":"Ce modulus folosesc?","acceptedAnswer":{"@type":"Answer","text":"Cel puțin 768 de biți pentru SSH versiunea 2, dar azi alegerea obișnuită e 2048. O cheie mai lungă se generează mai greu și se sparge mai greu."}},{"@type":"Question","name":"Cum fac routerul să accepte doar SSH, nu și Telnet?","acceptedAnswer":{"@type":"Answer","text":"Pe liniile vty scrie transport input ssh. Împreună cu login local și un username, refuză Telnet și păstrează SSH."}},{"@type":"Question","name":"Cum permit doar SSH versiunea 2?","acceptedAnswer":{"@type":"Answer","text":"Scrie ip ssh version 2 în configurarea globală. Până atunci, show ip ssh spune versiunea 1.99, adică sunt acceptate ambele versiuni."}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rtl-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#2f6bff"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs></svg>
+<a class="skip-link" href="#main">Sari la conținut</a>
+<button type="button" class="promo-bar" data-promo-open aria-haspopup="dialog"><span class="promo-bar-main"><strong>−50%</strong><span class="promo-bar-mid"> prima lună cu </span> <strong>CHRISTMAS50</strong></span><span class="promo-bar-days" data-promo-days></span><span class="promo-bar-cta"><span class="promo-bar-cta-t">Vezi oferta</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span></button>
+<script>(function(s){var e=s.previousElementSibling&&s.previousElementSibling.querySelector("[data-promo-days]");if(e&&window.__promoLeft)e.textContent="· "+window.__promoLeft()})(document.currentScript)</script>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../../" aria-label="Routerel, acasă"><img src="../../assets/icon-96.webp" alt="" width="36" height="36"><span>Routerel</span></a>
+    <nav class="main-nav" aria-label="Principal"><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../ghiduri/">Ghiduri</a></li><li><a href="../../articole/">Articole</a></li><li><a href="../../tools/">Tools</a></li><li><a href="../../#faq">FAQ</a></li></ul></nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Limba"><span aria-current="true" lang="ro">RO</span><a href="../../en/commands/crypto-key-generate-rsa/" hreflang="en" lang="en" title="English">EN</a></div>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Schimbă tema"><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+      <a class="btn btn--sm header-cta" data-play data-soon-href="../../#preturi" href="../../#preturi"><span data-when="live">Încearcă gratuit</span><span data-when="soon">Vezi prețurile</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-nav" aria-label="Meniu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Principal" hidden>
+    <div class="container"><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../ghiduri/">Ghiduri</a></li><li><a href="../../articole/">Articole</a></li><li><a href="../../tools/">Tools</a></li><li><a href="../../#faq">FAQ</a></li></ul></div>
+  </nav>
+</header>
+<main id="main">
+  <div class="container section section--tight">
+    <article class="prose">
+      <nav class="crumbs" aria-label="Firimituri"><ol><li><a href="../../">Acasă</a></li><li><a href="../../comenzi/">Comenzi</a></li><li><span aria-current="page">crypto key generate rsa: SSH pe un router Cisco</span></li></ol></nav>
+      <p class="eyebrow">Comandă Cisco IOS</p>
+      <h1><span class="cmd-h">crypto key generate rsa:</span> SSH pe un&nbsp;router</h1>
+      <div class="article-meta">
+        <span class="avatar"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><circle cx="23" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="24" cy="31.5" r="3" fill="#1a1d24"/><circle cx="41" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="42" cy="31.5" r="3" fill="#1a1d24"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg></span>
+        <span>Echipa Routerel</span><span aria-hidden="true">·</span>
+        <span>Actualizat: <time datetime="2026-12-15">15 decembrie 2026</time></span><span aria-hidden="true">·</span>
+        <span>5 min de citit</span>
+      </div>
+      <div class="ref-card ref-card--cmd"><p class="ref-label">Sintaxa</p><pre class="ref-code"><code><span class="nw">crypto</span> <span class="nw">key</span> <span class="nw">generate</span> <span class="nw">rsa</span> <span class="nw">[general-keys]</span> <span class="nw">modulus</span> <span class="nw">biți</span></code></pre><dl class="ref-meta"><div><dt>Mod</dt><dd>Configurare globală (<code class="nw">R1(config)#</code>), pe un router sau un switch</dd></div><div><dt>Ce face</dt><dd>Creează perechea de chei RSA de care are nevoie SSH, ca echipamentul să accepte conectări criptate pe liniile vty</dd></div><div><dt>În Routerel</dt><dd>Configurarea de bază a echipamentelor (CCNA 1 · ITN)</dd></div><div><dt>În simulator</dt><dd>Da, în laboratorul „SSH la router nu merge”</dd></div></dl></div>
+      <p class="lead"><code class="nw">crypto key generate rsa</code> e pasul care face SSH posibil. Telnet trimite parola în text clar; SSH criptează sesiunea, iar pentru asta echipamentul are nevoie de o pereche de <strong>chei RSA</strong>. Fără chei, serverul SSH pur și simplu e oprit.</p>
+      <nav class="toc toc--fold" aria-labelledby="toc-title"><h2 id="toc-title">Cuprins</h2><button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc-list"><span class="toc-toggle-t">Cuprins</span> <span class="toc-toggle-n">6 secțiuni</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ol id="toc-list"><li><a href="#pasii-in-ordine">Pașii, în ordine</a></li><li><a href="#exemplu-complet">Exemplu complet</a></li><li><a href="#ce-merge-prost">Ce merge prost</a></li><li><a href="#dupa-ce-merge-ssh-inchide-ce-nu-folosesti">După ce merge SSH: închide ce nu folosești</a></li><li><a href="#incearca-doua-intrebari-gratuite">Încearcă: două întrebări gratuite</a></li><li><a href="#intrebari-frecvente">Întrebări frecvente</a></li></ol></nav>
+<h2 id="pasii-in-ordine">Pașii, în&nbsp;ordine</h2>
+<p>SSH pe un echipament Cisco are nevoie de șase lucruri, în această ordine:</p>
+<ol>
+<li><strong>Un hostname</strong> diferit de cel implicit: <code class="nw">hostname R1</code>.</li>
+<li><strong>Un nume de domeniu</strong>: <code>ip <span class="nw">domain-name</span> example.com</code>. Numele cheii se construiește din aceste două (R1.example.com).</li>
+<li><strong>Cheile RSA</strong>: <code>crypto key generate rsa <span class="nw">general-keys</span> modulus 2048</code>. E comanda paginii.</li>
+<li><strong>Un utilizator</strong>: <code>username admin secret Adm1nPass</code>.</li>
+<li><strong>Liniile vty</strong> folosesc utilizatorii locali: <code class="nw">login local</code>.</li>
+<li><strong>Liniile vty</strong> acceptă doar SSH: <code class="nw">transport input ssh</code>.</li>
+</ol>
+<h2 id="exemplu-complet">Exemplu complet</h2>
+<p>PC1 e în același LAN cu R1 (192.168.1.1) și se conectează la el cu SSH.</p>
+<figure class="topology"><div class="topology-frame"><svg class="topology-svg" xmlns="http://www.w3.org/2000/svg" viewBox="62.6 -54 94.8 328" width="95" height="328" style="--topo-w:95" role="img" aria-labelledby="topo-1-t topo-1-d"><title id="topo-1-t">PC1 se conectează la R1 prin SSH</title><desc id="topo-1-d">Echipamente: PC1, 192.168.1.10; R1, 192.168.1.1. Legături: PC1 spre R1 G0/0.</desc><line class="tl" x1="110" y1="0" x2="110" y2="220" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><g class="tk"><rect x="91.8" y="145" width="36.4" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="158" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/0</text></g><g class="tnode"><g transform="translate(110,0)"><rect x="-15" y="-12" width="30" height="19" rx="4" class="ti-bg" fill="#f2f4f7"/><rect x="-15" y="-12" width="30" height="19" rx="4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4"/><path d="M-6 11h12M0 7v4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4" stroke-linecap="round"/></g><text class="tn" x="110" y="-37" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">PC1</text><text class="ta" x="110" y="-23" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">192.168.1.10</text></g><g class="tnode"><g transform="translate(110,220)"><ellipse cx="0" cy="6" rx="18" ry="6" class="ti-dk" fill="#1f4fd1"/><rect x="-18" y="-4" width="36" height="10" class="ti-dk" fill="#1f4fd1"/><ellipse cx="0" cy="-4" rx="18" ry="6" class="ti-br" fill="#2f6bff"/><path d="M-8 -4h16M0 -8v8" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="110" y="249" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">R1</text><text class="ta" x="110" y="263" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">192.168.1.1</text></g></svg></div><figcaption>PC1 se conectează la R1 prin SSH</figcaption></figure>
+<p>Pe R1:</p>
+<pre><code>R1(config)# hostname R1
+R1(config)# ip domain-name example.com
+R1(config)# crypto key generate rsa general-keys modulus 2048
+The name for the keys will be: R1.example.com
+
+% The key modulus size is 2048 bits
+% Generating 2048 bit RSA keys, keys will be non-exportable...
+[OK] (elapsed time was 3 seconds)
+
+R1(config)# username admin secret Adm1nPass
+R1(config)# line vty 0 4
+R1(config-line)# login local
+R1(config-line)# transport input ssh
+</code></pre>
+<p>După ce cheile sunt generate, routerul scrie în jurnal <code>%<span class="nw">SSH-5-ENABLED</span>: SSH 1.99 has been enabled</code>. Ca să accepte doar versiunea 2, adaugă <code class="nw">ip ssh version 2</code> în configurarea globală. Apoi verifici serverul (fragment):</p>
+<pre><code>R1# show ip ssh
+SSH Enabled - version 2.0
+Authentication timeout: 120 secs; Authentication retries: 3
+</code></pre>
+<ul>
+<li><strong>SSH Enabled</strong> e ce vrei să vezi. Înainte de chei, primul rând spune <code class="nw">SSH Disabled</code>.</li>
+<li><strong>version 2.0</strong> înseamnă că e acceptat doar SSH 2. Cu <code class="nw">version 1.99</code>, routerul acceptă ambele versiuni.</li>
+</ul>
+<p>De pe PC1 te conectezi cu <code class="nw">ssh -l admin 192.168.1.1</code>, iar routerul cere parola utilizatorului.</p>
+<aside class="cta-inline" aria-label="Routerel în Google Play"><img src="../../assets/icon-96.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><p><strong>Exersează comenzile pe telefon.</strong> 75+ întrebări cu explicații și 45 de laboratoare de depanare în simulatorul de&nbsp;rețea.</p><a class="cta-inline-link" data-play data-soon-href="../../" href="../../"><span data-when="live">Descarcă din Google&nbsp;Play</span><span data-when="soon">Routerel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="cta-inline-ios">Deocamdată doar pe Android.</p></aside>
+<h2 id="ce-merge-prost">Ce merge&nbsp;prost</h2>
+<p>Comanda refuză să ruleze când lipsesc condițiile:</p>
+<pre><code>R1(config)# crypto key generate rsa
+% Please define a hostname other than Router.
+</code></pre>
+<pre><code>R1(config)# crypto key generate rsa
+% Please define a domain-name first.
+</code></pre>
+<p>Primul mesaj apare cât echipamentul se numește încă <code class="nw">Router</code>, al doilea când lipsește <code class="nw">ip <span class="nw">domain-name</span></code>. Repară ce îți cere și scrie comanda din nou.</p>
+<p>Celelalte cazuri frecvente:</p>
+<ul>
+<li><strong>SSH e refuzat deși cheile există.</strong> Liniile vty au încă <code class="nw">transport input telnet</code>, sau lipsește <code class="nw">login local</code>, sau nu există utilizator. <code>show <span class="nw">running-config</span> | section line vty</code> le arată pe toate trei.</li>
+<li><strong>Routerul nu acceptă SSH versiunea 2.</strong> Cheia e mai scurtă de 768 de biți. <span class="nw">Generează-o</span> din nou cu un modulus mai mare.</li>
+<li><strong>Vrei să o iei de la capăt.</strong> <code class="nw">crypto key zeroize rsa</code> șterge cheile, iar SSH se oprește odată cu ele.</li>
+</ul>
+<h2 id="dupa-ce-merge-ssh-inchide-ce-nu-folosesti">După ce merge SSH: închide ce nu&nbsp;folosești</h2>
+<p>După ce Telnet e refuzat, routerul mai are și alte uși. Dacă o scanare găsește serverul web pe portul TCP 80 la un router administrat doar prin SSH, e un motiv să îl oprești cu <code class="nw">no ip http server</code>. Despre asta e a doua întrebare gratuită de mai jos.</p>
+<h2 id="incearca-doua-intrebari-gratuite">Încearcă: două întrebări&nbsp;gratuite</h2>
+<p>Două întrebări din partea gratuită a aplicației Routerel. Atinge un răspuns ca să vezi de ce fiecare variantă e corectă sau greșită.</p>
+<div class="pt-inline"><noscript><p class="tool-noscript">Întrebările au nevoie de JavaScript. <span class="nw">Pornește-l</span> în browser și reîncarcă pagina.</p></noscript><p class="pt-progress" data-pt-progress aria-live="polite">0 din 2 rezolvate · 0 corecte</p><div class="pt-list" data-pt>
+      <article class="pt-q" id="pq1" data-q="0">
+        <p class="pt-num"><span>Întrebarea 1 din 2</span> <span class="pt-part">CCNA&nbsp;1&nbsp;·&nbsp;ITN</span></p>
+        <p class="pt-stem">Privește <span class="nw">exhibit-ul</span>. Politica de securitate spune că R3 trebuie să accepte doar conexiuni SSH versiunea 2. Ce comandă îndeplinește cerința?</p>
+        <div class="table-scroll pt-exhibit"><p class="table-hint" aria-hidden="true">glisează<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p><div class="table-wrap pt-code" role="region" tabindex="0" aria-label="Exhibit"><pre><code>R3# show ip ssh
+SSH Enabled - version 1.99
+Authentication timeout: 120 secs; Authentication retries: 3</code></pre></div></div>
+        <div class="pt-opts" role="group" aria-label="Întrebarea 1 din 2"><button type="button" class="pt-opt" data-opt="a" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">R3(config)# ip ssh version 2</span></button><button type="button" class="pt-opt" data-opt="b" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">R3(<span class="nw">config-line</span>)# transport input ssh</span></button><button type="button" class="pt-opt" data-opt="c" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">R3(config)# crypto key generate rsa modulus 2048</span></button><button type="button" class="pt-opt" data-opt="d" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">R3(config)# ip ssh <span class="nw">authentication-retries</span> 2</span></button></div>
+        <div class="pt-feedback" aria-live="polite" hidden></div>
+      </article>
+      <article class="pt-q" id="pq2" data-q="1">
+        <p class="pt-num"><span>Întrebarea 2 din 2</span> <span class="pt-part">CCNA&nbsp;1&nbsp;·&nbsp;ITN</span></p>
+        <p class="pt-stem">Un port scan arată că un router de sucursală răspunde pe portul TCP 80. Administratorii gestionează routerul doar prin SSH, deci acest serviciu nu e necesar. Ce comandă de configurare globală îl dezactivează?</p>
+        <div class="pt-opts" role="group" aria-label="Întrebarea 2 din 2"><button type="button" class="pt-opt" data-opt="a" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">no ip http server</span></button><button type="button" class="pt-opt" data-opt="b" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">no cdp run</span></button><button type="button" class="pt-opt" data-opt="c" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">no ip <span class="nw">domain-lookup</span></span></button><button type="button" class="pt-opt" data-opt="d" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">transport input none</span></button></div>
+        <div class="pt-feedback" aria-live="polite" hidden></div>
+      </article>
+      </div></div><p>Vezi cum se leagă comenzile de bază în <a href="../../ghiduri/comenzi-cisco-ios/">ghidul comenzilor Cisco IOS</a>.</p>
+<div class="cta-box cta-box--article cta-play has-qr"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><path d="M19 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M37 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle cx="15" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle cx="49" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg><div class="cta-main"><h3>Exersează <code class="nw">crypto key generate rsa</code> în&nbsp;simulator</h3><p>45 de laboratoare de depanare în simulatorul de rețea Routerel, printre care unul în care un administrator nu poate intra pe R1 prin SSH, deși Telnet încă merge, plus 75+ întrebări despre configurarea de bază și administrarea echipamentelor, fiecare explicată imediat după ce&nbsp;răspunzi.</p><div class="cta-get"><div class="cta-android"><a class="play" data-play data-soon-href="../../" href="../../"><svg viewBox="0 0 26 28" aria-hidden="true" focusable="false"><path d="M3 2.6v22.8c0 1.2 1.3 1.9 2.3 1.3l19.4-11.4c1-.6 1-2 0-2.6L5.3 1.3C4.3.7 3 1.4 3 2.6z" fill="url(#rtl-play)"/><path d="M3 2.6v22.8c0 .5.2.9.5 1.1L15 14 3.5 1.5c-.3.2-.5.6-.5 1.1z" fill="#fff" opacity=".18"/></svg><span><small data-when="live">Descarcă din</small><small data-when="soon">În curând pe</small><strong>Google Play</strong></span></a><p class="cta-trial" data-when="live">7 zile gratuite pentru abonații&nbsp;noi</p></div><p class="cta-ios">Deocamdată doar pe Android. Ghidurile și <span class="nw">tool-urile</span> gratuite de pe site merg și pe iPhone.</p></div></div><figure class="cta-qr"><img src="../../assets/qr/command-crypto-key-generate-rsa.svg" width="132" height="132" alt="Cod QR spre Routerel în Google Play" loading="lazy" decoding="async"><figcaption>Scanează cu<br>telefonul Android</figcaption></figure></div><h2 id="intrebari-frecvente">Întrebări frecvente</h2>
+<div class="faq faq--article"><details><summary><span class="q">Ce îmi trebuie înainte de <code class="nw">crypto key generate rsa</code>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Un hostname diferit de cel implicit (<code class="nw">Router</code>) și un nume de domeniu setat cu <code class="nw">ip <span class="nw">domain-name</span></code>. Cheia primește numele din cele două, de exemplu <code class="nw">R1.example.com</code>. Fără ele, comanda se oprește cu un mesaj care cere un hostname sau un nume de domeniu.</p></div></details><details><summary><span class="q">Ce modulus folosesc?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Cel puțin 768 de biți pentru SSH versiunea 2, dar azi alegerea obișnuită e 2048. O cheie mai lungă se generează mai greu și se sparge mai greu.</p></div></details><details><summary><span class="q">Cum fac routerul să accepte doar SSH, nu și Telnet?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Pe liniile vty scrie <code class="nw">transport input ssh</code>. Împreună cu <code class="nw">login local</code> și un <code class="nw">username</code>, refuză Telnet și păstrează SSH.</p></div></details><details><summary><span class="q">Cum permit doar SSH versiunea 2?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Scrie <code class="nw">ip ssh version 2</code> în configurarea globală. Până atunci, <code class="nw">show ip ssh</code> spune versiunea 1.99, adică sunt acceptate ambele versiuni.</p></div></details></div>
+      
+      <section class="related" aria-labelledby="rel-title">
+        <h2 id="rel-title">Citește și</h2>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../ghiduri/comenzi-cisco-ios/"><span class="tagline">Ghid · 13 min</span><h3>Comenzile Cisco IOS de bază (fișă pentru&nbsp;CCNA)</h3><p>Fișa comenzilor Cisco IOS de bază pentru CCNA: modurile CLI, configurarea inițială, parole și SSH, interfețe, salvarea configurației, show și depanare.</p></a><a class="card post-card lift" href="../../comenzi/show-running-config/"><span class="tagline">Comandă · 5 min</span><h3>show <span class="nw">running-config</span>: filtre, <span class="nw">startup-config</span> și&nbsp;salvare</h3><p>Ce arată show <span class="nw">running-config</span>, cum diferă de <span class="nw">startup-config</span>, cum îl filtrezi cu section, include și begin și cum salvezi configurația.</p></a></div>
+      </section>
+    </article>
+  </div>
+</main>
+<script type="application/json" id="pt-data">{"lang":"ro","n":2,"t":{"count":"0 din 2 rezolvate · 0 corecte","right":"Corect","wrong":"Nu chiar","explanation":"De reținut","result":"Ai răspuns corect la 0 din 2 (0%)."},"q":[{"id":"itn-m16-q027","type":"single","choose":1,"correct":["a"],"why":{"a":"Corect: limitează serverul SSH doar la versiunea 2, iar show ip ssh va arăta apoi versiunea 2.0.","b":"Blochează Telnet pe liniile VTY, dar SSH versiunea 1 ar fi în continuare acceptat.","c":"O cheie RSA mai mare e o practică bună, dar nu dezactivează SSH versiunea 1.","d":"Schimbă doar câte încercări de autentificare sunt permise pe conexiune, nu versiunea SSH."},"explanation":"Versiunea 1.99 în show ip ssh înseamnă că serverul acceptă atât SSH versiunea 1, cât și versiunea 2. Comanda globală ip ssh version 2 dezactivează versiunea 1, mai veche și mai slabă. Mărimea cheii și transport input nu schimbă versiunea de SSH permisă."},{"id":"itn-m16-q016","type":"single","choose":1,"correct":["a"],"why":{"a":"Corect: comanda oprește serverul HTTP integrat, care ascultă pe TCP 80.","b":"CDP e un protocol de descoperire de Layer 2; nu folosește portul TCP 80.","c":"Comanda oprește routerul să încerce rezolvări DNS pentru comenzile greșite; nu deschide și nu închide niciun port.","d":"E o comandă de linie care blochează Telnet și SSH pe liniile VTY, nu serverul HTTP."},"explanation":"Fiecare serviciu care rulează pe router e o posibilă cale de intrare, deci serviciile nefolosite trebuie oprite. Serverul web de management, care ascultă pe TCP 80, se dezactivează cu no ip http server. Setările VTY controlează Telnet și SSH, care sunt separate de HTTP."}]}</script>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="../../"><img src="../../assets/icon-96.webp" alt="" width="36" height="36" loading="lazy"><span>Routerel</span></a>
+        <p>Exersezi CCNA pe telefon: întrebări cu explicații, repetiția greșelilor și simulări de examen. În română și engleză.</p>
+      </div>
+      <div><h2>Aplicația</h2><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../#cum-functioneaza">Cum funcționează</a></li><li><a href="../../#faq">Întrebări frecvente</a></li></ul></div>
+      <div><h2>Resurse</h2><ul><li><a href="../../ghiduri/">Ghiduri CCNA</a></li><li><a href="../../articole/">Articole CCNA</a></li><li><a href="../../comenzi/">Comenzi Cisco IOS</a></li><li><a href="../../test-ccna/">Test CCNA gratuit</a></li><li><a href="../../tools/">Tools gratuite</a></li><li><a href="../../en/" hreflang="en" lang="en" data-set-lang="en">English</a></li></ul></div>
+      <div><h2>Legal și contact</h2><ul><li><a href="../../privacy">Confidențialitate</a></li><li><a href="../../terms">Termeni de utilizare</a></li><li><a href="../../delete-account">Ștergerea contului</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      <p>Routerel este o aplicație independentă și nu este afiliată, sponsorizată sau aprobată de Cisco Systems, Inc. Cisco, CCNA și Cisco Networking Academy sunt mărci ale Cisco Systems, Inc.</p>
+      <p>© 2026 Routerel</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

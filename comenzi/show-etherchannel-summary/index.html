@@ -1,0 +1,234 @@
+<!doctype html>
+<!-- Pagină generată. Nu o edita de mână: vezi tools/site/ (npm run build:guides / npm run sync:tools / npm run build:legal). -->
+<html lang="ro" class="play-soon has-promo" data-utm-medium="command" data-utm-campaign="show-etherchannel-summary">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>show etherchannel summary: ce înseamnă SU, P, D și s</title>
+  <meta name="description" content="Cum citești show etherchannel summary: flagurile SU, SD, P, I și s, coloana Protocol (LACP, PAgP sau nimic) și ce verifici când un bundle nu se formează.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://routerel.app/comenzi/show-etherchannel-summary/">
+  <link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-etherchannel-summary/">
+  <link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-etherchannel-summary/">
+  <link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-etherchannel-summary/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Routerel">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="show etherchannel summary: ce înseamnă SU, P, D și s">
+  <meta property="og:description" content="Cum citești show etherchannel summary: flagurile SU, SD, P, I și s, coloana Protocol (LACP, PAgP sau nimic) și ce verifici când un bundle nu se formează.">
+  <meta property="og:url" content="https://routerel.app/comenzi/show-etherchannel-summary/">
+  <meta property="og:image" content="https://routerel.app/assets/og-ro.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Routerel: mascota puiul de router și numele aplicației">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="show etherchannel summary: ce înseamnă SU, P, D și s">
+  <meta name="twitter:description" content="Cum citești show etherchannel summary: flagurile SU, SD, P, I și s, coloana Protocol (LACP, PAgP sau nimic) și ce verifici când un bundle nu se formează.">
+  <meta name="twitter:image" content="https://routerel.app/assets/og-ro.png">
+  <script src="../../assets/practice-test.js" defer></script>
+  <meta property="article:published_time" content="2026-12-11">
+  <meta property="article:modified_time" content="2026-12-11">
+  <meta name="routerel:updated" content="2026-12-11">
+  <link rel="preload" href="../../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/roboto-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css">
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("routerel-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}var u=navigator.userAgent||"";window.__promoLeft=function(){var r=new Date(Date.now()+72e5),n=Math.round((Date.UTC(2026,11,25)-Date.UTC(r.getUTCFullYear(),r.getUTCMonth(),r.getUTCDate()))/864e5),b="\u00A0";if(document.documentElement.lang==="ro")return n<=0?"Ultima zi":n===1?"Mai e 1"+b+"zi":"Mai sunt "+n+(n%100===0||n%100>=20?" de":"")+b+"zile";return n<=0?"Last day":n+b+"day"+(n===1?"":"s")+" left"};if(Date.now()>=Date.UTC(2026,11,25,21,59,59)||/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))d.classList.add("promo-off");setTimeout(function(){if(!window.__rtl)d.classList.remove("js")},4000)})(document.documentElement)</script>
+  <script src="../../assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://routerel.app/comenzi/show-etherchannel-summary/#article","headline":"show etherchannel summary: ce înseamnă SU, P, D și s","description":"Cum citești show etherchannel summary: flagurile SU, SD, P, I și s, coloana Protocol (LACP, PAgP sau nimic) și ce verifici când un bundle nu se formează.","inLanguage":"ro","datePublished":"2026-12-11","dateModified":"2026-12-11","keywords":"show etherchannel summary, EtherChannel SU P, Po1(SD), EtherChannel nu se formează, LACP passive passive, comenzi show Cisco IOS","author":{"@type":"Organization","name":"Routerel","url":"https://routerel.app/"},"publisher":{"@type":"Organization","name":"Routerel","logo":{"@type":"ImageObject","url":"https://routerel.app/assets/icon-512.png"}},"image":"https://routerel.app/assets/og-ro.png","mainEntityOfPage":"https://routerel.app/comenzi/show-etherchannel-summary/","isPartOf":{"@id":"https://routerel.app/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Acasă","item":"https://routerel.app/"},{"@type":"ListItem","position":2,"name":"Comenzi","item":"https://routerel.app/comenzi/"},{"@type":"ListItem","position":3,"name":"show etherchannel summary: ce înseamnă SU, P, D și s","item":"https://routerel.app/comenzi/show-etherchannel-summary/"}]},{"@type":"FAQPage","@id":"https://routerel.app/comenzi/show-etherchannel-summary/#faq","inLanguage":"ro","mainEntity":[{"@type":"Question","name":"Ce înseamnă Po1(SU)?","acceptedAnswer":{"@type":"Answer","text":"Po1 e interfața port-channel. S înseamnă că e un canal de nivel 2, iar U că e în uz. Împreună, SU e starea sănătoasă a unui bundle."}},{"@type":"Question","name":"Ce înseamnă Po1(SD)?","acceptedAnswer":{"@type":"Answer","text":"S e din nou nivelul 2, dar D înseamnă că port-channel-ul e căzut: niciun port membru nu e în bundle. Uită-te la flagurile porturilor membre ca să vezi de ce."}},{"@type":"Question","name":"Care e diferența dintre flagurile P și I pe un port membru?","acceptedAnswer":{"@type":"Answer","text":"P înseamnă că portul e în port-channel și duce trafic. I înseamnă că e stand-alone: lucrează ca un port obișnuit, fiindcă nu s-a alăturat bundle-ului, de obicei pentru că celălalt capăt n-a negociat."}},{"@type":"Question","name":"De ce nu se formează niciodată un bundle cu două capete passive?","acceptedAnswer":{"@type":"Answer","text":"Passive (LACP) și auto (PAgP) doar răspund când cealaltă parte începe negocierea. Dacă amândouă capetele doar așteaptă, nimeni nu trimite primul mesaj, iar porturile rămân stand-alone."}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rtl-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#2f6bff"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs></svg>
+<a class="skip-link" href="#main">Sari la conținut</a>
+<button type="button" class="promo-bar" data-promo-open aria-haspopup="dialog"><span class="promo-bar-main"><strong>−50%</strong><span class="promo-bar-mid"> prima lună cu </span> <strong>CHRISTMAS50</strong></span><span class="promo-bar-days" data-promo-days></span><span class="promo-bar-cta"><span class="promo-bar-cta-t">Vezi oferta</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span></button>
+<script>(function(s){var e=s.previousElementSibling&&s.previousElementSibling.querySelector("[data-promo-days]");if(e&&window.__promoLeft)e.textContent="· "+window.__promoLeft()})(document.currentScript)</script>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../../" aria-label="Routerel, acasă"><img src="../../assets/icon-96.webp" alt="" width="36" height="36"><span>Routerel</span></a>
+    <nav class="main-nav" aria-label="Principal"><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../ghiduri/">Ghiduri</a></li><li><a href="../../articole/">Articole</a></li><li><a href="../../tools/">Tools</a></li><li><a href="../../#faq">FAQ</a></li></ul></nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Limba"><span aria-current="true" lang="ro">RO</span><a href="../../en/commands/show-etherchannel-summary/" hreflang="en" lang="en" title="English">EN</a></div>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Schimbă tema"><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+      <a class="btn btn--sm header-cta" data-play data-soon-href="../../#preturi" href="../../#preturi"><span data-when="live">Încearcă gratuit</span><span data-when="soon">Vezi prețurile</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-nav" aria-label="Meniu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Principal" hidden>
+    <div class="container"><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../ghiduri/">Ghiduri</a></li><li><a href="../../articole/">Articole</a></li><li><a href="../../tools/">Tools</a></li><li><a href="../../#faq">FAQ</a></li></ul></div>
+  </nav>
+</header>
+<main id="main">
+  <div class="container section section--tight">
+    <article class="prose">
+      <nav class="crumbs" aria-label="Firimituri"><ol><li><a href="../../">Acasă</a></li><li><a href="../../comenzi/">Comenzi</a></li><li><span aria-current="page">show etherchannel summary: ce înseamnă SU, P, D și s</span></li></ol></nav>
+      <p class="eyebrow">Comandă Cisco IOS</p>
+      <h1><span class="cmd-h">show etherchannel summary:</span> ce înseamnă SU, P, D și&nbsp;s</h1>
+      <div class="article-meta">
+        <span class="avatar"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><circle cx="23" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="24" cy="31.5" r="3" fill="#1a1d24"/><circle cx="41" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="42" cy="31.5" r="3" fill="#1a1d24"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg></span>
+        <span>Echipa Routerel</span><span aria-hidden="true">·</span>
+        <span>Actualizat: <time datetime="2026-12-11">11 decembrie 2026</time></span><span aria-hidden="true">·</span>
+        <span>5 min de citit</span>
+      </div>
+      <div class="ref-card ref-card--cmd"><p class="ref-label">Sintaxa</p><pre class="ref-code"><code><span class="nw">show</span> <span class="nw">etherchannel</span> <span class="nw">summary</span></code></pre><dl class="ref-meta"><div><dt>Mod</dt><dd>User EXEC sau privileged EXEC (<code class="nw">SW1&gt;</code> sau <code class="nw">SW1#</code>), pe un switch</dd></div><div><dt>Ce face</dt><dd>Listează fiecare <span class="nw">port-channel</span> cu starea lui, protocolul și porturile membre, fiecare cu flagul lui</dd></div><div><dt>În Routerel</dt><dd>EtherChannel (CCNA 2 · IEN)</dd></div><div><dt>În simulator</dt><dd>Da, în laboratorul „Două cabluri, dar lucrează doar unul”</dd></div></dl></div>
+      <p class="lead">Un EtherChannel leagă mai multe legături fizice dintre două <span class="nw">switch-uri</span> <span class="nw">într-una</span> logică, ca să ai mai multă bandă, iar Spanning Tree să nu blocheze cablurile în plus. <code class="nw">show etherchannel summary</code> e comanda care îți spune dacă a mers: un rând pe <span class="nw">port-channel</span>, cu flagul canalului și al fiecărui port membru.</p>
+      <nav class="toc toc--fold" aria-labelledby="toc-title"><h2 id="toc-title">Cuprins</h2><button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc-list"><span class="toc-toggle-t">Cuprins</span> <span class="toc-toggle-n">7 secțiuni</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ol id="toc-list"><li><a href="#ce-arata-output-ul">Ce arată <span class="nw">output-ul</span></a></li><li><a href="#exemplu-complet">Exemplu complet</a></li><li><a href="#cand-nu-se-formeaza">Când nu se formează</a></li><li><a href="#flagurile-si-ce-faci">Flagurile și ce faci</a></li><li><a href="#ce-verifici">Ce verifici</a></li><li><a href="#incearca-doua-intrebari-gratuite">Încearcă: două întrebări gratuite</a></li><li><a href="#intrebari-frecvente">Întrebări frecvente</a></li></ol></nav>
+<h2 id="ce-arata-output-ul">Ce arată&nbsp;<span class="nw">output-ul</span></h2>
+<ul>
+<li><strong>Group</strong> e numărul din <code class="nw"><span class="nw">channel-group</span></code> (aici 1).</li>
+<li><strong><span class="nw">Port-channel</span></strong> e interfața logică (<code class="nw">Po1</code>), urmată în paranteză de flagurile ei: primul spune nivelul 2 (<code class="nw">S</code>) sau 3 (<code class="nw">R</code>), al doilea spune în uz (<code class="nw">U</code>) sau căzut (<code class="nw">D</code>).</li>
+<li><strong>Protocol</strong> e <code class="nw">LACP</code>, <code class="nw">PAgP</code> sau <code class="nw">-</code> când grupul a fost configurat cu <code class="nw">mode on</code>, fără negociere.</li>
+<li><strong>Ports</strong> listează porturile membre, fiecare cu flagul lui: <code class="nw">P</code> în bundle, <code class="nw">I</code> <span class="nw">stand-alone</span>, <code class="nw">s</code> suspendat, <code class="nw">D</code> căzut, <code class="nw">w</code> așteaptă să fie agregat.</li>
+</ul>
+<p>Legenda flagurilor e tipărită sus, deci nu trebuie să le ții minte.</p>
+<h2 id="exemplu-complet">Exemplu complet</h2>
+<p>SW1 și SW2 sunt legate prin două cabluri Fast Ethernet, Fa0/1 și Fa0/2, grupate cu LACP ca <span class="nw">Port-channel</span> 1.</p>
+<figure class="topology"><div class="topology-frame"><svg class="topology-svg" xmlns="http://www.w3.org/2000/svg" viewBox="29.7 -38 160.6 376" width="161" height="376" style="--topo-w:161" role="img" aria-labelledby="topo-1-t topo-1-d"><title id="topo-1-t">Două cabluri între SW1 și SW2, grupate ca Port-channel 1</title><desc id="topo-1-d">Echipamente: SW1; SW2. Legături: SW1 Fa0/1-2 spre SW2 Fa0/1-2 (Port-channel 1 (LACP)).</desc><line class="tl" x1="110" y1="0" x2="110" y2="300" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><g class="tk tk--net"><rect x="35.7" y="141" width="148.6" height="18" rx="6" fill="#f2f4f7" stroke="#cdd2da" stroke-width="1"/><text x="110" y="154" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">Port-channel 1 (LACP)</text></g><g class="tk"><rect x="81.9" y="81" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="94" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/1-2</text></g><g class="tk"><rect x="81.9" y="201" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="214" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/1-2</text></g><g class="tnode"><g transform="translate(110,0)"><rect x="-21" y="-10" width="42" height="20" rx="5" class="ti-br" fill="#2f6bff"/><path d="M-12 -3h22l-4 -3M12 3h-22l4 3" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="110" y="-21" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">SW1</text></g><g class="tnode"><g transform="translate(110,300)"><rect x="-21" y="-10" width="42" height="20" rx="5" class="ti-br" fill="#2f6bff"/><path d="M-12 -3h22l-4 -3M12 3h-22l4 3" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="110" y="327" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">SW2</text></g></svg></div><figcaption>Două cabluri între SW1 și SW2, grupate ca <span class="nw"><span class="nw">Port-channel</span></span> 1</figcaption></figure>
+<p>Pe SW1, și la fel pe SW2:</p>
+<pre><code>SW1(config)# interface range fa0/1 - 2
+SW1(config-if-range)# channel-group 1 mode active
+SW1(config-if-range)# exit
+SW1(config)# interface port-channel 1
+SW1(config-if)# switchport mode trunk
+</code></pre>
+<p>Când <span class="nw">bundle-ul</span> funcționează, pe SW1:</p>
+<pre><code>SW1# show etherchannel summary
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SU)           LACP   Fa0/1(P) Fa0/2(P)
+</code></pre>
+<p>(Versiunile mai noi de IOS scriu în legendă <code>P - bundled in <span class="nw">port-channel</span></code>; flagul e același.)</p>
+<ul>
+<li><strong><code class="nw">Po1(SU)</code></strong>: un canal de nivel 2, în uz. Asta e starea pe care o vrei.</li>
+<li><strong><code class="nw">LACP</code></strong>: <span class="nw">bundle-ul</span> a fost negociat cu LACP.</li>
+<li><strong><code class="nw">Fa0/1(P)</code> și <code class="nw">Fa0/2(P)</code></strong>: ambele porturi sunt în bundle și duc trafic.</li>
+</ul>
+<aside class="cta-inline" aria-label="Routerel în Google Play"><img src="../../assets/icon-96.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><p><strong>Exersează EtherChannel pe telefon.</strong> 45+ întrebări cu explicații și 2 laboratoare de depanare în simulatorul de&nbsp;rețea.</p><a class="cta-inline-link" data-play data-soon-href="../../" href="../../"><span data-when="live">Descarcă din Google&nbsp;Play</span><span data-when="soon">Routerel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="cta-inline-ios">Deocamdată doar pe Android.</p></aside>
+<h2 id="cand-nu-se-formeaza">Când nu se&nbsp;formează</h2>
+<p>Acum ambele capete folosesc <code><span class="nw">channel-group</span> 1 mode passive</code>. Passive doar răspunde; nimeni nu pornește negocierea:</p>
+<pre><code>SW1# show etherchannel summary
+...
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SD)           LACP   Fa0/1(I) Fa0/2(I)
+</code></pre>
+<ul>
+<li><strong><code class="nw">Po1(SD)</code></strong>: canalul e căzut, niciun port nu e în bundle.</li>
+<li><strong><code class="nw">Fa0/1(I)</code> și <code class="nw">Fa0/2(I)</code></strong>: porturile sunt <span class="nw">stand-alone</span>, fiecare lucrează singur ca un port obișnuit. Cu STP, unul dintre cele două cabluri ajunge blocat, simptomul pe care îl observă toți primul.</li>
+</ul>
+<h2 id="flagurile-si-ce-faci">Flagurile și ce&nbsp;faci</h2>
+<div class="table-scroll"><p class="table-hint" aria-hidden="true">glisează<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p><div class="table-wrap" role="region" tabindex="0" aria-label="Tabel (se derulează pe orizontală)"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Ce înseamnă și ce verifici</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code class="nw">P</code></td>
+<td>Portul e în bundle. Nu ai ce face</td>
+</tr>
+<tr>
+<td><code class="nw">I</code></td>
+<td class="tw"><span class="nw">Stand-alone</span>: celălalt capăt <span class="nw">n-a</span> negociat. Compară modurile de la cele două capete</td>
+</tr>
+<tr>
+<td><code class="nw">s</code></td>
+<td class="tw">Suspendat: setările portului nu se potrivesc cu grupul. Compară viteza, <span class="nw">duplex-ul</span>, <span class="nw">VLAN-urile</span> și setările de trunk pe toate porturile</td>
+</tr>
+<tr>
+<td><code class="nw">D</code></td>
+<td class="tw">Căzut: portul sau cablul e căzut. Verifică <code class="nw"><span class="nw">show</span> <span class="nw">ip</span> <span class="nw">interface</span> <span class="nw">brief</span></code> sau <code class="nw"><span class="nw">show</span> <span class="nw">interfaces</span> <span class="nw">status</span></code></td>
+</tr>
+<tr>
+<td><code class="nw">w</code></td>
+<td class="tw">Așteaptă să fie agregat: negocierea nu <span class="nw">s-a</span> terminat</td>
+</tr>
+</tbody></table></div></div>
+<h2 id="ce-verifici">Ce verifici</h2>
+<ul>
+<li><strong>Modurile nu se potrivesc.</strong> LACP vrea <code class="nw">active</code> cu <code class="nw">active</code> sau <code class="nw">active</code> cu <code class="nw">passive</code>. PAgP vrea <code class="nw">desirable</code> cu <code class="nw">desirable</code> sau <code class="nw">desirable</code> cu <code class="nw">auto</code>. Două capete passive sau două capete auto nu formează niciodată un bundle. Nici LACP la un capăt și PAgP la celălalt: coloana Protocol arată diferența.</li>
+<li><strong>Porturile nu se potrivesc.</strong> Toate porturile unui grup au nevoie de aceeași viteză, același duplex, același mod switchport și aceleași setări de VLAN; altfel portul e suspendat (<code class="nw">s</code>).</li>
+<li><strong>Setări pe interfața greșită.</strong> Configurează interfața logică <code class="nw">interface <span class="nw">port-channel</span> 1</code> pentru trunk și <span class="nw">VLAN-uri</span> și păstrează <code class="nw"><span class="nw">channel-group</span></code> pe porturile fizice.</li>
+<li><strong>Detalii despre un canal.</strong> <code>show etherchannel <span class="nw">port-channel</span></code> și <code>show interfaces etherchannel</code> dau mai mult, iar <code class="nw">show <span class="nw">spanning-tree</span></code> arată Po1 ca un singur port.</li>
+</ul>
+<h2 id="incearca-doua-intrebari-gratuite">Încearcă: două întrebări&nbsp;gratuite</h2>
+<p>Două întrebări din partea gratuită a aplicației Routerel. Atinge un răspuns ca să vezi de ce fiecare variantă e corectă sau greșită.</p>
+<div class="pt-inline"><noscript><p class="tool-noscript">Întrebările au nevoie de JavaScript. <span class="nw">Pornește-l</span> în browser și reîncarcă pagina.</p></noscript><p class="pt-progress" data-pt-progress aria-live="polite">0 din 2 rezolvate · 0 corecte</p><div class="pt-list" data-pt>
+      <article class="pt-q" id="pq1" data-q="0">
+        <p class="pt-num"><span>Întrebarea 1 din 2</span> <span class="pt-part">CCNA&nbsp;2&nbsp;·&nbsp;IEN</span></p>
+        <p class="pt-stem">Privește <span class="nw">exhibit-ul</span>. Ce afirmație descrie cum a fost configurat Po2 pe ASW3?</p>
+        <div class="table-scroll pt-exhibit"><p class="table-hint" aria-hidden="true">glisează<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p><div class="table-wrap pt-code" role="region" tabindex="0" aria-label="Exhibit"><pre><code>ASW3# show etherchannel summary
+Flags:  D - down        P - bundled in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use
+
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+-----------------------------------------------
+2      Po2(SU)          -        Gi0/23(P)   Gi0/24(P)</code></pre></div></div>
+        <div class="pt-opts" role="group" aria-label="Întrebarea 1 din 2"><button type="button" class="pt-opt" data-opt="a" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Membrii folosesc <span class="nw">channel-group</span> 2 mode on, deci nu rulează niciun protocol de negociere</span></button><button type="button" class="pt-opt" data-opt="b" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Membrii folosesc modul LACP passive, care nu apare în coloana Protocol</span></button><button type="button" class="pt-opt" data-opt="c" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Po2 este un channel rutat, configurat cu no switchport</span></button><button type="button" class="pt-opt" data-opt="d" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Membrii folosesc modul PAgP auto și așteaptă vecinul</span></button></div>
+        <div class="pt-feedback" aria-live="polite" hidden></div>
+      </article>
+      <article class="pt-q" id="pq2" data-q="1">
+        <p class="pt-num"><span>Întrebarea 2 din 2</span> <span class="pt-part">CCNA&nbsp;2&nbsp;·&nbsp;IEN</span></p>
+        <p class="pt-stem">Un proiectant de rețea leagă două <span class="nw">switch-uri</span> de distribuție prin patru legături Gigabit Ethernet, ca să obțină mai multă bandă, dar nu configurează nimic altceva. Cu setările implicite, câte dintre aceste legături vor transmite trafic de utilizator?</p>
+        <div class="pt-opts" role="group" aria-label="Întrebarea 2 din 2"><button type="button" class="pt-opt" data-opt="a" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Una, pentru că STP blochează celelalte trei legături redundante</span></button><button type="button" class="pt-opt" data-opt="b" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Toate patru, pentru că <span class="nw">switch-urile</span> împart automat încărcarea</span></button><button type="button" class="pt-opt" data-opt="c" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Două, pentru că STP blochează doar jumătate dintre legăturile paralele</span></button><button type="button" class="pt-opt" data-opt="d" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Niciuna, pentru că <span class="nw">switch-urile</span> pun în <span class="nw">err-disabled</span> toate legăturile paralele</span></button></div>
+        <div class="pt-feedback" aria-live="polite" hidden></div>
+      </article>
+      </div></div><div class="cta-box cta-box--article cta-play has-qr"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><path d="M19 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M37 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle cx="15" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle cx="49" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg><div class="cta-main"><h3>Exersează <code class="nw">show etherchannel summary</code> în&nbsp;simulator</h3><p>2 laboratoare de depanare în simulatorul de rețea Routerel, printre care unul în care două cabluri dintre două <span class="nw">switch-uri</span> lucrează ca unul abia după ce repari modul LACP, plus 45+ întrebări despre EtherChannel, fiecare explicată imediat după ce&nbsp;răspunzi.</p><div class="cta-get"><div class="cta-android"><a class="play" data-play data-soon-href="../../" href="../../"><svg viewBox="0 0 26 28" aria-hidden="true" focusable="false"><path d="M3 2.6v22.8c0 1.2 1.3 1.9 2.3 1.3l19.4-11.4c1-.6 1-2 0-2.6L5.3 1.3C4.3.7 3 1.4 3 2.6z" fill="url(#rtl-play)"/><path d="M3 2.6v22.8c0 .5.2.9.5 1.1L15 14 3.5 1.5c-.3.2-.5.6-.5 1.1z" fill="#fff" opacity=".18"/></svg><span><small data-when="live">Descarcă din</small><small data-when="soon">În curând pe</small><strong>Google Play</strong></span></a><p class="cta-trial" data-when="live">7 zile gratuite pentru abonații&nbsp;noi</p></div><p class="cta-ios">Deocamdată doar pe Android. Ghidurile și <span class="nw">tool-urile</span> gratuite de pe site merg și pe iPhone.</p></div></div><figure class="cta-qr"><img src="../../assets/qr/command-show-etherchannel-summary.svg" width="132" height="132" alt="Cod QR spre Routerel în Google Play" loading="lazy" decoding="async"><figcaption>Scanează cu<br>telefonul Android</figcaption></figure></div><h2 id="intrebari-frecvente">Întrebări frecvente</h2>
+<div class="faq faq--article"><details><summary><span class="q">Ce înseamnă <code class="nw">Po1(SU)</code>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Po1 e interfața <span class="nw">port-channel</span>. S înseamnă că e un canal de nivel 2, iar U că e în uz. Împreună, SU e starea sănătoasă a unui bundle.</p></div></details><details><summary><span class="q">Ce înseamnă <code class="nw">Po1(SD)</code>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>S e din nou nivelul 2, dar D înseamnă că <span class="nw">port-channel-ul</span> e căzut: niciun port membru nu e în bundle. <span class="nw">Uită-te</span> la flagurile porturilor membre ca să vezi de ce.</p></div></details><details><summary><span class="q">Care e diferența dintre flagurile P și I pe un port membru?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>P înseamnă că portul e în <span class="nw">port-channel</span> și duce trafic. I înseamnă că e <span class="nw">stand-alone</span>: lucrează ca un port obișnuit, fiindcă nu <span class="nw">s-a</span> alăturat <span class="nw">bundle-ului</span>, de obicei pentru că celălalt capăt <span class="nw">n-a</span> negociat.</p></div></details><details><summary><span class="q">De ce nu se formează niciodată un bundle cu două capete passive?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Passive (LACP) și auto (PAgP) doar răspund când cealaltă parte începe negocierea. Dacă amândouă capetele doar așteaptă, nimeni nu trimite primul mesaj, iar porturile rămân <span class="nw">stand-alone</span>.</p></div></details></div>
+      
+      <section class="related" aria-labelledby="rel-title">
+        <h2 id="rel-title">Citește și</h2>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../ghiduri/vlan-si-trunk/"><span class="tagline">Ghid · 14 min</span><h3><span class="nw">VLAN-uri</span> și <span class="nw">trunk-uri</span>: 802.1Q, native VLAN,&nbsp;<span class="nw">inter-VLAN</span></h3><p><span class="nw">VLAN-uri</span> și <span class="nw">trunk-uri</span> explicate: porturi access și trunk, <span class="nw">tag-ul</span> 802.1Q, native VLAN, DTP, rutarea între <span class="nw">VLAN-uri</span>, comenzi Cisco IOS și depanare.</p></a><a class="card post-card lift" href="../../comenzi/switchport-trunk-native-vlan/"><span class="tagline">Comandă · 5 min</span><h3>switchport trunk native vlan: ce face și când îl&nbsp;schimbi</h3><p>Ce face switchport trunk native vlan, când schimbi <span class="nw">VLAN-ul</span> nativ, un exemplu complet pe Cisco IOS, cum verifici și cum arată un native VLAN mismatch.</p></a></div>
+      </section>
+    </article>
+  </div>
+</main>
+<script type="application/json" id="pt-data">{"lang":"ro","n":2,"t":{"count":"0 din 2 rezolvate · 0 corecte","right":"Corect","wrong":"Nu chiar","explanation":"De reținut","result":"Ai răspuns corect la 0 din 2 (0%)."},"q":[{"id":"ien-m07-q033","type":"single","choose":1,"correct":["a"],"why":{"a":"Corect: o liniuță în coloana Protocol înseamnă un channel static.","b":"Orice mod LACP, active sau passive, afișează LACP în coloana Protocol.","c":"S înseamnă Layer 2; un channel rutat afișează R.","d":"Un channel PAgP ar afișa PAgP în coloana Protocol."},"explanation":"Coloana Protocol din show etherchannel summary afișează LACP sau PAgP când se folosește un protocol de negociere și o liniuță când membrii folosesc mode on. Un channel static poate funcționa perfect (SU, cu membrii P), dar \u003cspan class=\"nw\">switch-urile\u003c/span> nu schimbă niciun mesaj de negociere, deci nu pot detecta un port vecin cablat sau configurat greșit."},{"id":"ien-m07-q001","type":"single","choose":1,"correct":["a"],"why":{"a":"Corect: STP păstrează o singură cale de forwarding între cele două \u003cspan class=\"nw\">switch-uri\u003c/span> și le blochează pe celelalte ca să prevină o buclă.","b":"Împărțirea încărcării pe legături paralele are loc doar după ce sunt grupate \u003cspan class=\"nw\">într-un\u003c/span> EtherChannel, iar aici nu e configurat.","c":"STP nu are o regulă a „jumătății”; între două \u003cspan class=\"nw\">switch-uri\u003c/span> lasă exact o singură cale în forwarding.","d":"Legăturile paralele nu sunt puse implicit în \u003cspan class=\"nw\">err-disabled\u003c/span>; STP doar trece porturile în plus în starea blocking."},"explanation":"Spanning Tree Protocol este activ implicit și vede legăturile paralele ca pe o buclă de Layer 2, așa că le blochează pe toate în afară de una. EtherChannel grupează legăturile \u003cspan class=\"nw\">într-un\u003c/span> singur port channel logic, deci STP vede o singură legătură și toți membrii pot transporta trafic."}]}</script>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="../../"><img src="../../assets/icon-96.webp" alt="" width="36" height="36" loading="lazy"><span>Routerel</span></a>
+        <p>Exersezi CCNA pe telefon: întrebări cu explicații, repetiția greșelilor și simulări de examen. În română și engleză.</p>
+      </div>
+      <div><h2>Aplicația</h2><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../#cum-functioneaza">Cum funcționează</a></li><li><a href="../../#faq">Întrebări frecvente</a></li></ul></div>
+      <div><h2>Resurse</h2><ul><li><a href="../../ghiduri/">Ghiduri CCNA</a></li><li><a href="../../articole/">Articole CCNA</a></li><li><a href="../../comenzi/">Comenzi Cisco IOS</a></li><li><a href="../../test-ccna/">Test CCNA gratuit</a></li><li><a href="../../tools/">Tools gratuite</a></li><li><a href="../../en/" hreflang="en" lang="en" data-set-lang="en">English</a></li></ul></div>
+      <div><h2>Legal și contact</h2><ul><li><a href="../../privacy">Confidențialitate</a></li><li><a href="../../terms">Termeni de utilizare</a></li><li><a href="../../delete-account">Ștergerea contului</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      <p>Routerel este o aplicație independentă și nu este afiliată, sponsorizată sau aprobată de Cisco Systems, Inc. Cisco, CCNA și Cisco Networking Academy sunt mărci ale Cisco Systems, Inc.</p>
+      <p>© 2026 Routerel</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<!-- Pagină generată. Nu o edita de mână: vezi tools/site/ (npm run build:guides / npm run sync:tools / npm run build:legal). -->
+<html lang="en" class="play-soon has-promo" data-utm-medium="command" data-utm-campaign="switchport-access-vlan-en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>switchport access vlan: Put a Port in a VLAN | Routerel</title>
+  <meta name="description" content="What switchport access vlan does, why you also need switchport mode access, a full Cisco IOS example, how to check the port and the VLAN typo trap.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://routerel.app/en/commands/switchport-access-vlan/">
+  <link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/switchport-access-vlan/">
+  <link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/switchport-access-vlan/">
+  <link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/switchport-access-vlan/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../../assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Routerel">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:title" content="switchport access vlan: Put a Port in a VLAN | Routerel">
+  <meta property="og:description" content="What switchport access vlan does, why you also need switchport mode access, a full Cisco IOS example, how to check the port and the VLAN typo trap.">
+  <meta property="og:url" content="https://routerel.app/en/commands/switchport-access-vlan/">
+  <meta property="og:image" content="https://routerel.app/assets/og-en.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Routerel: the router chick mascot and the app name">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="switchport access vlan: Put a Port in a VLAN | Routerel">
+  <meta name="twitter:description" content="What switchport access vlan does, why you also need switchport mode access, a full Cisco IOS example, how to check the port and the VLAN typo trap.">
+  <meta name="twitter:image" content="https://routerel.app/assets/og-en.png">
+  <script src="../../../assets/practice-test.js" defer></script>
+  <meta property="article:published_time" content="2026-12-15">
+  <meta property="article:modified_time" content="2026-12-15">
+  <meta name="routerel:updated" content="2026-12-15">
+  <link rel="preload" href="../../../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/roboto-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../style.css">
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("routerel-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}var u=navigator.userAgent||"";window.__promoLeft=function(){var r=new Date(Date.now()+72e5),n=Math.round((Date.UTC(2026,11,25)-Date.UTC(r.getUTCFullYear(),r.getUTCMonth(),r.getUTCDate()))/864e5),b="\u00A0";if(document.documentElement.lang==="ro")return n<=0?"Ultima zi":n===1?"Mai e 1"+b+"zi":"Mai sunt "+n+(n%100===0||n%100>=20?" de":"")+b+"zile";return n<=0?"Last day":n+b+"day"+(n===1?"":"s")+" left"};if(Date.now()>=Date.UTC(2026,11,25,21,59,59)||/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))d.classList.add("promo-off");setTimeout(function(){if(!window.__rtl)d.classList.remove("js")},4000)})(document.documentElement)</script>
+  <script src="../../../assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://routerel.app/en/commands/switchport-access-vlan/#article","headline":"switchport access vlan: Put a Port in a VLAN","description":"What switchport access vlan does, why you also need switchport mode access, a full Cisco IOS example, how to check the port and the VLAN typo trap.","inLanguage":"en","datePublished":"2026-12-15","dateModified":"2026-12-15","keywords":"switchport access vlan, assign port to VLAN Cisco, switchport mode access, interface range switchport access vlan, port in wrong VLAN, Cisco IOS VLAN configuration","author":{"@type":"Organization","name":"Routerel","url":"https://routerel.app/"},"publisher":{"@type":"Organization","name":"Routerel","logo":{"@type":"ImageObject","url":"https://routerel.app/assets/icon-512.png"}},"image":"https://routerel.app/assets/og-en.png","mainEntityOfPage":"https://routerel.app/en/commands/switchport-access-vlan/","isPartOf":{"@id":"https://routerel.app/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://routerel.app/en/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://routerel.app/en/commands/"},{"@type":"ListItem","position":3,"name":"switchport access vlan: Put a Port in a VLAN","item":"https://routerel.app/en/commands/switchport-access-vlan/"}]},{"@type":"FAQPage","@id":"https://routerel.app/en/commands/switchport-access-vlan/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Do I need switchport mode access as well?","acceptedAnswer":{"@type":"Answer","text":"It is the safe way. On many Cisco switches a port starts in dynamic mode and can negotiate a trunk with whatever is connected. switchport mode access makes it an access port for good, and then switchport access vlan decides which VLAN it belongs to."}},{"@type":"Question","name":"What VLAN is a port in if I never use the command?","acceptedAnswer":{"@type":"Answer","text":"VLAN 1, the default VLAN, which is why show vlan brief lists every unconfigured port under VLAN 1."}},{"@type":"Question","name":"What happens if the VLAN doesn't exist?","acceptedAnswer":{"@type":"Answer","text":"On many switches the command creates it with the name VLANxxxx (VLAN0040 for VLAN 40) and prints a message. A typo in the number creates a new empty VLAN and puts the port alone in it."}},{"@type":"Question","name":"How do I put a port back in VLAN 1?","acceptedAnswer":{"@type":"Answer","text":"Enter no switchport access vlan on the port. It returns to the default, VLAN 1."}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rtl-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#2f6bff"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<button type="button" class="promo-bar" data-promo-open aria-haspopup="dialog"><span class="promo-bar-main"><strong>−50%</strong><span class="promo-bar-mid"> first month with </span> <strong>CHRISTMAS50</strong></span><span class="promo-bar-days" data-promo-days></span><span class="promo-bar-cta"><span class="promo-bar-cta-t">See offer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span></button>
+<script>(function(s){var e=s.previousElementSibling&&s.previousElementSibling.querySelector("[data-promo-days]");if(e&&window.__promoLeft)e.textContent="· "+window.__promoLeft()})(document.currentScript)</script>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../../../en/" aria-label="Routerel home"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36"><span>Routerel</span></a>
+    <nav class="main-nav" aria-label="Main"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language"><a href="../../../comenzi/switchport-access-vlan/" hreflang="ro" lang="ro" title="Română">RO</a><span aria-current="true" lang="en">EN</span></div>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+      <a class="btn btn--sm header-cta" data-play data-soon-href="../../../en/#pricing" href="../../../en/#pricing"><span data-when="live">Try free</span><span data-when="soon">See pricing</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Main" hidden>
+    <div class="container"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+  </nav>
+</header>
+<main id="main">
+  <div class="container section section--tight">
+    <article class="prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../../../en/commands/">Commands</a></li><li><span aria-current="page">switchport access vlan: Put a Port in a VLAN</span></li></ol></nav>
+      <p class="eyebrow">Cisco IOS command</p>
+      <h1><span class="cmd-h">switchport access vlan:</span> put a port in a&nbsp;VLAN</h1>
+      <div class="article-meta">
+        <span class="avatar"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><circle cx="23" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="24" cy="31.5" r="3" fill="#1a1d24"/><circle cx="41" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="42" cy="31.5" r="3" fill="#1a1d24"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg></span>
+        <span>The Routerel team</span><span aria-hidden="true">·</span>
+        <span>Updated: <time datetime="2026-12-15">December 15, 2026</time></span><span aria-hidden="true">·</span>
+        <span>5 min read</span>
+      </div>
+      <div class="ref-card ref-card--cmd"><p class="ref-label">Syntax</p><pre class="ref-code"><code><span class="nw">switchport</span> <span class="nw">access</span> <span class="nw">vlan</span> <span class="nw">vlan-id</span></code></pre><dl class="ref-meta"><div><dt>Mode</dt><dd>Interface configuration (<code class="nw">SW1(<span class="nw">config-if</span>)#</code>), on a switch port or an <code class="nw">interface range</code></dd></div><div><dt>Does</dt><dd>Puts an access port in one VLAN: the devices connected to the port become members of that VLAN</dd></div><div><dt>In Routerel</dt><dd>VLANs and trunks (CCNA 2 · IEN)</dd></div><div><dt>In the simulator</dt><dd>Yes, in the lab “PC4 lost its network”</dd></div></dl></div>
+      <p class="lead"><code class="nw">switchport access vlan</code> is how a PC, a printer or an access point ends up in the right VLAN. The VLAN belongs to the <strong>port</strong>: whatever you plug into Fa0/1 is in the VLAN of Fa0/1, and the device doesn&#39;t know or choose it.</p>
+      <nav class="toc toc--fold" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc-list"><span class="toc-toggle-t">Contents</span> <span class="toc-toggle-n">6 sections</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ol id="toc-list"><li><a href="#what-the-command-does">What the command does</a></li><li><a href="#full-example">Full example</a></li><li><a href="#two-traps">Two traps</a></li><li><a href="#what-to-check">What to check</a></li><li><a href="#try-it-a-free-question">Try it: a free question</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ol></nav>
+<h2 id="what-the-command-does">What the command&nbsp;does</h2>
+<ol>
+<li>It sets the VLAN of an <strong>access port</strong>, a port that carries the traffic of one VLAN, without tags.</li>
+<li>It only works on an access port. On a trunk the command is accepted, but it has no effect until the port stops being a trunk.</li>
+<li>A port with no <code class="nw">switchport access vlan</code> is in VLAN 1, the default VLAN.</li>
+<li>The command belongs to one port at a time; for several ports use <code class="nw">interface range</code>.</li>
+</ol>
+<p>The usual <span class="nw">three-line</span> recipe for a user port:</p>
+<pre><code>SW1(config)# interface fa0/1
+SW1(config-if)# switchport mode access
+SW1(config-if)# switchport access vlan 10
+</code></pre>
+<p><code class="nw">switchport mode access</code> goes first on purpose. A port in the default dynamic mode can negotiate a trunk with the device on the other end, and an access port can&#39;t.</p>
+<h2 id="full-example">Full example</h2>
+<p>SW1 has the VLANs 10 (Staff) and 20 (Guests). PC1 and PC2 go in VLAN 10, a guest laptop in VLAN 20.</p>
+<figure class="topology"><div class="topology-frame"><svg class="topology-svg" xmlns="http://www.w3.org/2000/svg" viewBox="-22 -40 264 380" width="264" height="380" style="--topo-w:264" role="img" aria-labelledby="topo-1-t topo-1-d"><title id="topo-1-t">Three user ports of SW1, in two VLANs</title><desc id="topo-1-d">Devices: PC1; PC2; SW1; Guest. Links: SW1 Fa0/1 to PC1 (VLAN 10); SW1 Fa0/2 to PC2 (VLAN 10); SW1 Fa0/3 to Guest (VLAN 20).</desc><line class="tl" x1="110" y1="150" x2="0" y2="0" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><line class="tl" x1="110" y1="150" x2="220" y2="0" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><line class="tl" x1="110" y1="150" x2="110" y2="300" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><g class="tk tk--net"><rect x="26.9" y="66" width="56.2" height="18" rx="6" fill="#f2f4f7" stroke="#cdd2da" stroke-width="1"/><text x="55" y="79" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">VLAN 10</text></g><g class="tk tk--net"><rect x="136.9" y="66" width="56.2" height="18" rx="6" fill="#f2f4f7" stroke="#cdd2da" stroke-width="1"/><text x="165" y="79" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">VLAN 10</text></g><g class="tk tk--net"><rect x="81.9" y="216" width="56.2" height="18" rx="6" fill="#f2f4f7" stroke="#cdd2da" stroke-width="1"/><text x="110" y="229" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">VLAN 20</text></g><g class="tk"><rect x="55.5" y="96" width="43" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="77" y="109" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/1</text></g><g class="tk"><rect x="121.5" y="96" width="43" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="143" y="109" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/2</text></g><g class="tk"><rect x="88.5" y="186" width="43" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="199" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/3</text></g><g class="tnode"><g transform="translate(0,0)"><rect x="-15" y="-12" width="30" height="19" rx="4" class="ti-bg" fill="#f2f4f7"/><rect x="-15" y="-12" width="30" height="19" rx="4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4"/><path d="M-6 11h12M0 7v4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4" stroke-linecap="round"/></g><text class="tn" x="0" y="-23" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">PC1</text></g><g class="tnode"><g transform="translate(220,0)"><rect x="-15" y="-12" width="30" height="19" rx="4" class="ti-bg" fill="#f2f4f7"/><rect x="-15" y="-12" width="30" height="19" rx="4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4"/><path d="M-6 11h12M0 7v4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4" stroke-linecap="round"/></g><text class="tn" x="220" y="-23" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">PC2</text></g><g class="tnode"><g transform="translate(110,150)"><rect x="-21" y="-10" width="42" height="20" rx="5" class="ti-br" fill="#2f6bff"/><path d="M-12 -3h22l-4 -3M12 3h-22l4 3" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="139" y="153" text-anchor="start" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">SW1</text></g><g class="tnode"><g transform="translate(110,300)"><rect x="-15" y="-12" width="30" height="19" rx="4" class="ti-bg" fill="#f2f4f7"/><rect x="-15" y="-12" width="30" height="19" rx="4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4"/><path d="M-6 11h12M0 7v4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4" stroke-linecap="round"/></g><text class="tn" x="110" y="329" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">Guest</text></g></svg></div><figcaption>Three user ports of SW1, in two VLANs</figcaption></figure>
+<p>On SW1:</p>
+<pre><code>SW1(config)# vlan 10
+SW1(config-vlan)# name Staff
+SW1(config-vlan)# vlan 20
+SW1(config-vlan)# name Guests
+SW1(config-vlan)# exit
+SW1(config)# interface range fa0/1 - 2
+SW1(config-if-range)# switchport mode access
+SW1(config-if-range)# switchport access vlan 10
+SW1(config-if-range)# interface fa0/3
+SW1(config-if)# switchport mode access
+SW1(config-if)# switchport access vlan 20
+</code></pre>
+<p>To check one port, <code>show interfaces fa0/1 switchport</code> (excerpt):</p>
+<pre><code>SW1# show interfaces fa0/1 switchport
+Name: Fa0/1
+Switchport: Enabled
+Administrative Mode: static access
+Operational Mode: static access
+Access Mode VLAN: 10 (Staff)
+</code></pre>
+<ul>
+<li><strong>Administrative Mode: static access</strong> is what <code class="nw">switchport mode access</code> set. A port that shows <code class="nw">dynamic auto</code> was never configured as an access port.</li>
+<li><strong>Access Mode VLAN: 10 (Staff)</strong> is the VLAN of the port, with its name. For the whole switch at once, use <code class="nw">show vlan brief</code> (see <a href="../show-vlan-brief/">show vlan brief</a>).</li>
+</ul>
+<aside class="cta-inline" aria-label="Routerel on Google Play"><img src="../../../assets/icon-96.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><p><strong>Practice VLANs on your phone.</strong> 90+ questions with explanations and 10 troubleshooting labs in the network&nbsp;simulator.</p><a class="cta-inline-link" data-play data-soon-href="../../../en/" href="../../../en/"><span data-when="live">Get it on Google&nbsp;Play</span><span data-when="soon">Routerel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="cta-inline-ios">Android only for now.</p></aside>
+<h2 id="two-traps">Two traps</h2>
+<p><strong>The VLAN doesn&#39;t exist yet.</strong> The switch accepts the command and creates the VLAN for you:</p>
+<pre><code>SW1(config)# interface fa0/4
+SW1(config-if)# switchport access vlan 40
+% Access VLAN does not exist. Creating vlan 40
+</code></pre>
+<p>If you meant VLAN 4 or 400, Fa0/4 is now alone in a new VLAN called <code class="nw">VLAN0040</code>, and the PC on it can&#39;t reach anyone. The message is easy to miss in a long paste.</p>
+<p><strong>The VLAN is deleted later.</strong> <code class="nw">no vlan 10</code> removes the VLAN, but the ports keep <code class="nw">switchport access vlan 10</code>. They are inactive until VLAN 10 exists again, and <code>show interfaces fa0/1 switchport</code> shows <code>Access Mode VLAN: 10 (Inactive)</code>.</p>
+<h2 id="what-to-check">What to&nbsp;check</h2>
+<ul>
+<li><strong>A PC has no network on a new port.</strong> Read <code class="nw">Access Mode VLAN</code> for its port: is it the VLAN you expected, and is it <code class="nw">Inactive</code>?</li>
+<li><strong>A phone and a PC share one port.</strong> The PC goes in the access VLAN, the phone in a separate voice VLAN (<code class="nw">switchport voice vlan</code>); both commands stay on the same port.</li>
+<li><strong>Many ports at once.</strong> <code>interface range fa0/1 - 24</code> applies the same lines to every port in the range.</li>
+</ul>
+<h2 id="try-it-a-free-question">Try it: a free&nbsp;question</h2>
+<p>A question from the free part of the Routerel app. Tap an answer to see why each option is right or wrong.</p>
+<div class="pt-inline"><noscript><p class="tool-noscript">The questions need JavaScript. Turn it on in your browser and reload the page.</p></noscript><p class="pt-progress" data-pt-progress aria-live="polite">0 of 1 answered · 0 correct</p><div class="pt-list" data-pt>
+      <article class="pt-q" id="pq1" data-q="0">
+        <p class="pt-num"><span>Question 1 of 1</span> <span class="pt-part">CCNA&nbsp;2&nbsp;·&nbsp;IEN</span></p>
+        <p class="pt-stem">A small office uses legacy <span class="nw">inter-VLAN</span> routing for VLANs 10, 20 and 30. The router has three Ethernet interfaces, each cabled to a different port on the same switch. How should those three switch ports be configured?</p>
+        <div class="pt-opts" role="group" aria-label="Question 1 of 1"><button type="button" class="pt-opt" data-opt="a" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">As access ports, each one assigned to a different one of the three VLANs</span></button><button type="button" class="pt-opt" data-opt="b" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">As 802.1Q trunk ports that carry all three VLANs on every link</span></button><button type="button" class="pt-opt" data-opt="c" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">As routed ports, using the no switchport command on each one</span></button><button type="button" class="pt-opt" data-opt="d" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">As access ports, all three assigned to the native VLAN of the switch</span></button></div>
+        <div class="pt-feedback" aria-live="polite" hidden></div>
+      </article>
+      </div></div><p>Read the whole topic in the <a href="../../guides/vlans-and-trunks/">VLANs and trunks guide</a>.</p>
+<div class="cta-box cta-box--article cta-play has-qr"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><path d="M19 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M37 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle cx="15" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle cx="49" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg><div class="cta-main"><h3>Practice <code class="nw">switchport access vlan</code> in the&nbsp;simulator</h3><p>10 troubleshooting labs in the Routerel network simulator, including one where the ports of a VLAN lose their network after the VLAN was deleted, plus 90+ questions on VLANs, trunks and <span class="nw">inter-VLAN</span> routing, each explained right after you&nbsp;answer.</p><div class="cta-get"><div class="cta-android"><a class="play" data-play data-soon-href="../../../en/" href="../../../en/"><svg viewBox="0 0 26 28" aria-hidden="true" focusable="false"><path d="M3 2.6v22.8c0 1.2 1.3 1.9 2.3 1.3l19.4-11.4c1-.6 1-2 0-2.6L5.3 1.3C4.3.7 3 1.4 3 2.6z" fill="url(#rtl-play)"/><path d="M3 2.6v22.8c0 .5.2.9.5 1.1L15 14 3.5 1.5c-.3.2-.5.6-.5 1.1z" fill="#fff" opacity=".18"/></svg><span><small data-when="live">Get it on</small><small data-when="soon">Coming soon to</small><strong>Google Play</strong></span></a><p class="cta-trial" data-when="live"><span class="nw">7-day</span> free trial for new&nbsp;subscribers</p></div><p class="cta-ios">Android only for now. The guides and free tools on this site work on your iPhone too.</p></div></div><figure class="cta-qr"><img src="../../../assets/qr/command-switchport-access-vlan-en.svg" width="132" height="132" alt="QR code for Routerel on Google Play" loading="lazy" decoding="async"><figcaption>Scan with your<br>Android phone</figcaption></figure></div><h2 id="frequently-asked-questions">Frequently asked&nbsp;questions</h2>
+<div class="faq faq--article"><details><summary><span class="q">Do I need <code class="nw">switchport mode access</code> as well?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>It is the safe way. On many Cisco switches a port starts in dynamic mode and can negotiate a trunk with whatever is connected. <code class="nw">switchport mode access</code> makes it an access port for good, and then <code class="nw">switchport access vlan</code> decides which VLAN it belongs to.</p></div></details><details><summary><span class="q">What VLAN is a port in if I never use the command?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>VLAN 1, the default VLAN, which is why <code class="nw">show vlan brief</code> lists every unconfigured port under VLAN 1.</p></div></details><details><summary><span class="q">What happens if the VLAN doesn&#39;t exist?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>On many switches the command creates it with the name <code class="nw">VLANxxxx</code> (<code class="nw">VLAN0040</code> for VLAN 40) and prints a message. A typo in the number creates a new empty VLAN and puts the port alone in it.</p></div></details><details><summary><span class="q">How do I put a port back in VLAN 1?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Enter <code class="nw">no switchport access vlan</code> on the port. It returns to the default, VLAN 1.</p></div></details></div>
+      
+      <section class="related" aria-labelledby="rel-title">
+        <h2 id="rel-title">Read next</h2>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../../en/guides/vlans-and-trunks/"><span class="tagline">Guide · 14 min</span><h3>VLANs and Trunks: 802.1Q, Native VLAN,&nbsp;<span class="nw">Inter-VLAN</span></h3><p>VLANs and trunks explained: access vs trunk ports, the 802.1Q tag, native VLAN, DTP, <span class="nw">inter-VLAN</span> routing, Cisco IOS configuration and troubleshooting.</p></a><a class="card post-card lift" href="../../../en/commands/show-vlan-brief/"><span class="tagline">Command · 5 min</span><h3>show vlan brief: What Each Column&nbsp;Means</h3><p>How to read show vlan brief: VLAN IDs, names and ports, why a trunk isn&#39;t listed, what happens to a deleted VLAN&#39;s ports, and the VLAN that shows up alone.</p></a></div>
+      </section>
+    </article>
+  </div>
+</main>
+<script type="application/json" id="pt-data">{"lang":"en","n":1,"t":{"count":"0 of 1 answered · 0 correct","right":"Correct","wrong":"Not quite","explanation":"Remember","result":"You got 0 of 1 right (0%)."},"q":[{"id":"ien-m04-q001","type":"single","choose":1,"correct":["a"],"why":{"a":"Correct: each router interface belongs to exactly one VLAN, so its switch port is a plain access port in that VLAN.","b":"Trunks are used with \u003cspan class=\"nw\">router-on-a-stick\u003c/span>; in the legacy design each router interface carries one untagged VLAN.","c":"Routed ports exist on Layer 3 switches and would make the switch route; here the router does the routing.","d":"If all three ports were in one VLAN, the router interfaces would sit in the same broadcast domain and could not serve three subnets."},"explanation":"Legacy \u003cspan class=\"nw\">inter-VLAN\u003c/span> routing gives each VLAN its own physical router interface and its own access port on the switch, so no tagging is involved. It works, but it does not scale: every new VLAN costs one router interface and one switch port."}]}</script>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="../../../en/"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36" loading="lazy"><span>Routerel</span></a>
+        <p>CCNA practice on your phone: questions with explanations, spaced repetition and exam simulations. In English and Romanian.</p>
+      </div>
+      <div><h2>The app</h2><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/#how-it-works">How it works</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="../../../en/guides/">CCNA guides</a></li><li><a href="../../../en/articles/">CCNA articles</a></li><li><a href="../../../en/commands/">Cisco IOS commands</a></li><li><a href="../../../en/ccna-practice-test/">Free practice test</a></li><li><a href="../../../en/tools/">Free tools</a></li><li><a href="../../../" hreflang="ro" lang="ro" data-set-lang="ro">Română</a></li></ul></div>
+      <div><h2>Legal & contact</h2><ul><li><a href="../../../en/privacy">Privacy policy</a></li><li><a href="../../../en/terms">Terms of use</a></li><li><a href="../../../en/delete-account">Delete your account</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      <p>Routerel is an independent app, not affiliated with, sponsored or endorsed by Cisco Systems, Inc. Cisco, CCNA and Cisco Networking Academy are trademarks of Cisco Systems, Inc.</p>
+      <p>© 2026 Routerel</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

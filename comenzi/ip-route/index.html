@@ -1,0 +1,216 @@
+<!doctype html>
+<!-- Pagină generată. Nu o edita de mână: vezi tools/site/ (npm run build:guides / npm run sync:tools / npm run build:legal). -->
+<html lang="ro" class="play-soon has-promo" data-utm-medium="command" data-utm-campaign="ip-route">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ip route: rute statice, implicite și floating pe Cisco</title>
+  <meta name="description" content="Cum merge ip route: next hop sau interfață de ieșire, ruta implicită, ruta statică floating cu distanță mai mare și de ce o rută nu apare în tabelă.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://routerel.app/comenzi/ip-route/">
+  <link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/ip-route/">
+  <link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/ip-route/">
+  <link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/ip-route/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Routerel">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="ip route: rute statice, implicite și floating pe Cisco">
+  <meta property="og:description" content="Cum merge ip route: next hop sau interfață de ieșire, ruta implicită, ruta statică floating cu distanță mai mare și de ce o rută nu apare în tabelă.">
+  <meta property="og:url" content="https://routerel.app/comenzi/ip-route/">
+  <meta property="og:image" content="https://routerel.app/assets/og-ro.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Routerel: mascota puiul de router și numele aplicației">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ip route: rute statice, implicite și floating pe Cisco">
+  <meta name="twitter:description" content="Cum merge ip route: next hop sau interfață de ieșire, ruta implicită, ruta statică floating cu distanță mai mare și de ce o rută nu apare în tabelă.">
+  <meta name="twitter:image" content="https://routerel.app/assets/og-ro.png">
+  <script src="../../assets/practice-test.js" defer></script>
+  <meta property="article:published_time" content="2026-12-11">
+  <meta property="article:modified_time" content="2026-12-11">
+  <meta name="routerel:updated" content="2026-12-11">
+  <link rel="preload" href="../../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/roboto-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css">
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("routerel-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}var u=navigator.userAgent||"";window.__promoLeft=function(){var r=new Date(Date.now()+72e5),n=Math.round((Date.UTC(2026,11,25)-Date.UTC(r.getUTCFullYear(),r.getUTCMonth(),r.getUTCDate()))/864e5),b="\u00A0";if(document.documentElement.lang==="ro")return n<=0?"Ultima zi":n===1?"Mai e 1"+b+"zi":"Mai sunt "+n+(n%100===0||n%100>=20?" de":"")+b+"zile";return n<=0?"Last day":n+b+"day"+(n===1?"":"s")+" left"};if(Date.now()>=Date.UTC(2026,11,25,21,59,59)||/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))d.classList.add("promo-off");setTimeout(function(){if(!window.__rtl)d.classList.remove("js")},4000)})(document.documentElement)</script>
+  <script src="../../assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://routerel.app/comenzi/ip-route/#article","headline":"ip route: rute statice, implicite și floating pe Cisco","description":"Cum merge ip route: next hop sau interfață de ieșire, ruta implicită, ruta statică floating cu distanță mai mare și de ce o rută nu apare în tabelă.","inLanguage":"ro","datePublished":"2026-12-11","dateModified":"2026-12-11","keywords":"ip route, rută statică Cisco, ip route 0.0.0.0 0.0.0.0, rută implicită Cisco, floating static route, administrative distance","author":{"@type":"Organization","name":"Routerel","url":"https://routerel.app/"},"publisher":{"@type":"Organization","name":"Routerel","logo":{"@type":"ImageObject","url":"https://routerel.app/assets/icon-512.png"}},"image":"https://routerel.app/assets/og-ro.png","mainEntityOfPage":"https://routerel.app/comenzi/ip-route/","isPartOf":{"@id":"https://routerel.app/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Acasă","item":"https://routerel.app/"},{"@type":"ListItem","position":2,"name":"Comenzi","item":"https://routerel.app/comenzi/"},{"@type":"ListItem","position":3,"name":"ip route: rute statice, implicite și floating pe Cisco","item":"https://routerel.app/comenzi/ip-route/"}]},{"@type":"FAQPage","@id":"https://routerel.app/comenzi/ip-route/#faq","inLanguage":"ro","mainEntity":[{"@type":"Question","name":"Ce înseamnă ip route 0.0.0.0 0.0.0.0?","acceptedAnswer":{"@type":"Answer","text":"E ruta implicită: se potrivește cu orice destinație, fiindcă lungimea prefixului e 0. Routerul o folosește doar pentru pachetele care n-au o rută mai specifică."}},{"@type":"Question","name":"Folosesc next hop sau interfață de ieșire?","acceptedAnswer":{"@type":"Answer","text":"Pe Ethernet, next hop (sau ambele, interfața urmată de next hop). O rută cu doar interfață de ieșire face routerul să trimită ARP pentru fiecare destinație pe care o rutează, nu doar pentru next hop. Pe o legătură serială punct la punct, interfața singură e în regulă."}},{"@type":"Question","name":"Ce este o rută statică floating?","acceptedAnswer":{"@type":"Answer","text":"O rută statică de rezervă, cu administrative distance mai mare decât ruta principală (de exemplu 5 față de 1 sau 130 față de 110 la OSPF). Rămâne în afara tabelei de rutare până dispare ruta principală, apoi preia traficul."}},{"@type":"Question","name":"De ce ruta mea statică e în configurație, dar nu apare în show ip route?","acceptedAnswer":{"@type":"Answer","text":"Routerul o instalează doar dacă next hop-ul e accesibil prin tabela de rutare (de obicei, printr-o rețea conectată) sau interfața de ieșire e up. Dacă interfața e căzută sau pentru next hop nu există nicio rută, ruta rămâne doar în configurație."}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rtl-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#2f6bff"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs></svg>
+<a class="skip-link" href="#main">Sari la conținut</a>
+<button type="button" class="promo-bar" data-promo-open aria-haspopup="dialog"><span class="promo-bar-main"><strong>−50%</strong><span class="promo-bar-mid"> prima lună cu </span> <strong>CHRISTMAS50</strong></span><span class="promo-bar-days" data-promo-days></span><span class="promo-bar-cta"><span class="promo-bar-cta-t">Vezi oferta</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span></button>
+<script>(function(s){var e=s.previousElementSibling&&s.previousElementSibling.querySelector("[data-promo-days]");if(e&&window.__promoLeft)e.textContent="· "+window.__promoLeft()})(document.currentScript)</script>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../../" aria-label="Routerel, acasă"><img src="../../assets/icon-96.webp" alt="" width="36" height="36"><span>Routerel</span></a>
+    <nav class="main-nav" aria-label="Principal"><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../ghiduri/">Ghiduri</a></li><li><a href="../../articole/">Articole</a></li><li><a href="../../tools/">Tools</a></li><li><a href="../../#faq">FAQ</a></li></ul></nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Limba"><span aria-current="true" lang="ro">RO</span><a href="../../en/commands/ip-route/" hreflang="en" lang="en" title="English">EN</a></div>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Schimbă tema"><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+      <a class="btn btn--sm header-cta" data-play data-soon-href="../../#preturi" href="../../#preturi"><span data-when="live">Încearcă gratuit</span><span data-when="soon">Vezi prețurile</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-nav" aria-label="Meniu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Principal" hidden>
+    <div class="container"><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../ghiduri/">Ghiduri</a></li><li><a href="../../articole/">Articole</a></li><li><a href="../../tools/">Tools</a></li><li><a href="../../#faq">FAQ</a></li></ul></div>
+  </nav>
+</header>
+<main id="main">
+  <div class="container section section--tight">
+    <article class="prose">
+      <nav class="crumbs" aria-label="Firimituri"><ol><li><a href="../../">Acasă</a></li><li><a href="../../comenzi/">Comenzi</a></li><li><span aria-current="page">ip route: rute statice, implicite și floating pe Cisco</span></li></ol></nav>
+      <p class="eyebrow">Comandă Cisco IOS</p>
+      <h1><span class="cmd-h">ip route:</span> rute statice, implicite și floating pe&nbsp;Cisco</h1>
+      <div class="article-meta">
+        <span class="avatar"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><circle cx="23" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="24" cy="31.5" r="3" fill="#1a1d24"/><circle cx="41" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="42" cy="31.5" r="3" fill="#1a1d24"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg></span>
+        <span>Echipa Routerel</span><span aria-hidden="true">·</span>
+        <span>Actualizat: <time datetime="2026-12-11">11 decembrie 2026</time></span><span aria-hidden="true">·</span>
+        <span>6 min de citit</span>
+      </div>
+      <div class="ref-card ref-card--cmd"><p class="ref-label">Sintaxa</p><pre class="ref-code"><code><span class="nw">ip</span> <span class="nw">route</span> <span class="nw">network</span> <span class="nw">mask</span> <span class="nw">{next-hop</span> <span class="nw">|</span> <span class="nw">exit-interface}</span> <span class="nw">[distance]</span></code></pre><dl class="ref-meta"><div><dt>Mod</dt><dd>Configurare globală (<code class="nw">R1(config)#</code>)</dd></div><div><dt>Ce face</dt><dd>Adaugă o rută statică în tabela de rutare: ca să ajungi la rețeaua aceasta, trimite pachetele la acest next hop sau pe această interfață</dd></div><div><dt>În Routerel</dt><dd>Rutare statică (CCNA 3 · CEN)</dd></div><div><dt>În simulator</dt><dd>Da, în laboratorul „Traficul merge pe legătura de rezervă”</dd></div></dl></div>
+      <p class="lead"><code class="nw">ip route</code> îi spune routerului, de mână, încotro să trimită pachetele pentru o rețea: „ca să ajungi la 192.168.20.0/24, dă pachetele lui 10.0.12.2”. E cea mai simplă formă de rutare: fără protocol, fără vecini, fără surprize, dar și fără nimic care să se adapteze când o legătură cade, dacă <span class="nw">nu-ți</span> faci singur o rezervă.</p>
+      <nav class="toc toc--fold" aria-labelledby="toc-title"><h2 id="toc-title">Cuprins</h2><button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc-list"><span class="toc-toggle-t">Cuprins</span> <span class="toc-toggle-n">7 secțiuni</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ol id="toc-list"><li><a href="#comanda">Comanda</a></li><li><a href="#tipurile-de-ruta-statica">Tipurile de rută statică</a></li><li><a href="#exemplu-complet-cu-ruta-de-rezerva">Exemplu complet, cu rută de rezervă</a></li><li><a href="#next-hop-sau-interfata-de-iesire">Next hop sau interfață de ieșire</a></li><li><a href="#greseli-care-opresc-o-ruta">Greșeli care opresc o rută</a></li><li><a href="#incearca-doua-intrebari-gratuite">Încearcă: două întrebări gratuite</a></li><li><a href="#intrebari-frecvente">Întrebări frecvente</a></li></ol></nav>
+<h2 id="comanda">Comanda</h2>
+<pre><code>R1(config)# ip route 192.168.20.0 255.255.255.0 10.0.12.2
+</code></pre>
+<ul>
+<li><strong><code>192.168.20.0 255.255.255.0</code></strong> e rețeaua de destinație și masca ei (o mască obișnuită, nu wildcard).</li>
+<li><strong><code class="nw">10.0.12.2</code></strong> e next <span class="nw">hop-ul</span>: adresa vecinului care primește pachetele. Trebuie să fie accesibil prin tabela de rutare a lui R1 (de obicei, e <span class="nw">într-o</span> rețea la care R1 e conectat direct).</li>
+<li><strong>O interfață de ieșire</strong> poate înlocui next <span class="nw">hop-ul</span> (<code>ip route 192.168.20.0 255.255.255.0 g0/0</code>) sau îl poate precede (<code class="nw">... g0/0 10.0.12.2</code>).</li>
+<li><strong>Un număr la final</strong> e administrative distance a rutei. Fără el, o rută statică are 1.</li>
+</ul>
+<h2 id="tipurile-de-ruta-statica">Tipurile de rută&nbsp;statică</h2>
+<ul>
+<li><strong>Rută de rețea:</strong> <code>ip route 192.168.20.0 255.255.255.0 10.0.12.2</code>.</li>
+<li><strong>Rută implicită:</strong> <code>ip route 0.0.0.0 0.0.0.0 10.0.13.2</code>. Masca 0.0.0.0 se potrivește cu orice adresă; ruta se folosește doar când nu există nimic mai specific.</li>
+<li><strong>Rută de host:</strong> <code>ip route 192.168.20.5 255.255.255.255 10.0.12.2</code>, pentru o singură adresă.</li>
+<li><strong>Rută statică floating:</strong> o rută statică cu distanță mai mare, pentru rezervă.</li>
+</ul>
+<aside class="cta-inline" aria-label="Routerel în Google Play"><img src="../../assets/icon-96.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><p><strong>Exersează rutarea pe telefon.</strong> 90+ întrebări cu explicații și 6 laboratoare de depanare în simulatorul de&nbsp;rețea.</p><a class="cta-inline-link" data-play data-soon-href="../../" href="../../"><span data-when="live">Descarcă din Google&nbsp;Play</span><span data-when="soon">Routerel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="cta-inline-ios">Deocamdată doar pe Android.</p></aside>
+<h2 id="exemplu-complet-cu-ruta-de-rezerva">Exemplu complet, cu rută de&nbsp;rezervă</h2>
+<p>R1 ajunge la rețeaua 192.168.20.0/24 prin R2 (drumul principal) sau prin R3 (backup).</p>
+<figure class="topology"><div class="topology-frame"><svg class="topology-svg" xmlns="http://www.w3.org/2000/svg" viewBox="23.4 -38 221.6 392" width="222" height="392" style="--topo-w:222" role="img" aria-labelledby="topo-1-t topo-1-d"><title id="topo-1-t">R1 ajunge la 192.168.20.0/24 prin R2, cu R3 ca backup</title><desc id="topo-1-d">Echipamente: R1; R2, principal; R3, backup; LAN, 192.168.20.0/24. Legături: R1 G0/0 .1 spre R2 G0/0 .2 (10.0.12.0/30); R1 G0/1 .1 spre R3 G0/0 .2 (10.0.13.0/30); R2 spre LAN; R3 spre LAN.</desc><line class="tl" x1="110" y1="0" x2="48.4" y2="165" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><line class="tl" x1="110" y1="0" x2="171.6" y2="165" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><line class="tl" x1="48.4" y1="165" x2="110" y2="300" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><line class="tl" x1="171.6" y1="165" x2="110" y2="300" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><g class="tk tk--net"><rect x="34.6" y="73.5" width="89.2" height="18" rx="6" fill="#f2f4f7" stroke="#cdd2da" stroke-width="1"/><text x="79.2" y="86.5" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">10.0.12.0/30</text></g><g class="tk tk--net"><rect x="105.4" y="98.3" width="89.2" height="18" rx="6" fill="#f2f4f7" stroke="#cdd2da" stroke-width="1"/><text x="150" y="111.2" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">10.0.13.0/30</text></g><g class="tk"><rect x="63.4" y="40.5" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="91.5" y="53.5" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/0 .1</text></g><g class="tk"><rect x="38.8" y="106.5" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="66.9" y="119.5" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/0 .2</text></g><g class="tk"><rect x="124.7" y="31.4" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="152.8" y="44.4" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/1 .1</text></g><g class="tk"><rect x="131.2" y="123" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="159.3" y="136" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/0 .2</text></g><g class="tnode"><g transform="translate(110,0)"><ellipse cx="0" cy="6" rx="18" ry="6" class="ti-dk" fill="#1f4fd1"/><rect x="-18" y="-4" width="36" height="10" class="ti-dk" fill="#1f4fd1"/><ellipse cx="0" cy="-4" rx="18" ry="6" class="ti-br" fill="#2f6bff"/><path d="M-8 -4h16M0 -8v8" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="110" y="-21" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">R1</text></g><g class="tnode"><g transform="translate(48.4,165)"><ellipse cx="0" cy="6" rx="18" ry="6" class="ti-dk" fill="#1f4fd1"/><rect x="-18" y="-4" width="36" height="10" class="ti-dk" fill="#1f4fd1"/><ellipse cx="0" cy="-4" rx="18" ry="6" class="ti-br" fill="#2f6bff"/><path d="M-8 -4h16M0 -8v8" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="74.4" y="161" text-anchor="start" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">R2</text><text class="ta" x="74.4" y="175" text-anchor="start" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">principal</text></g><g class="tnode"><g transform="translate(171.6,165)"><ellipse cx="0" cy="6" rx="18" ry="6" class="ti-dk" fill="#1f4fd1"/><rect x="-18" y="-4" width="36" height="10" class="ti-dk" fill="#1f4fd1"/><ellipse cx="0" cy="-4" rx="18" ry="6" class="ti-br" fill="#2f6bff"/><path d="M-8 -4h16M0 -8v8" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="197.6" y="161" text-anchor="start" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">R3</text><text class="ta" x="197.6" y="175" text-anchor="start" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">backup</text></g><g class="tnode"><g transform="translate(110,300)"><rect x="-19" y="-14" width="24" height="16" rx="3.5" class="ti-bg" fill="#f2f4f7"/><rect x="-19" y="-14" width="24" height="16" rx="3.5" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.2"/><path d="M-12 6h10M-7 2v4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.2" stroke-linecap="round"/><rect x="-5" y="-8" width="24" height="16" rx="3.5" class="ti-bg" fill="#f2f4f7"/><rect x="-5" y="-8" width="24" height="16" rx="3.5" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.2"/><path d="M2 12h10M7 8v4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.2" stroke-linecap="round"/></g><text class="tn" x="110" y="329" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">LAN</text><text class="ta" x="110" y="343" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">192.168.20.0/24</text></g></svg></div><figcaption>R1 ajunge la 192.168.20.0/24 prin R2, cu R3 ca backup</figcaption></figure>
+<p>Pe R1:</p>
+<pre><code>R1(config)# ip route 192.168.20.0 255.255.255.0 10.0.12.2
+R1(config)# ip route 192.168.20.0 255.255.255.0 10.0.13.2 5
+</code></pre>
+<p>Prima rută are distanța implicită, 1. A doua are 5, deci cât timp prima există, routerul o ignoră pe a doua. În tabela de rutare (fragment: la fiecare <code class="nw">show ip route static</code> din pagină lipsesc legenda Codes și rândul <code class="nw">Gateway of last resort</code>):</p>
+<pre><code>R1# show ip route static
+S    192.168.20.0/24 [1/0] via 10.0.12.2
+</code></pre>
+<p>Ambele rânduri sunt în configurație, dar în tabelă e doar ruta principală:</p>
+<pre><code>R1# show running-config | include ip route
+ip route 192.168.20.0 255.255.255.0 10.0.12.2
+ip route 192.168.20.0 255.255.255.0 10.0.13.2 5
+</code></pre>
+<p>Acum G0/0 cade (aici, cu <code class="nw">shutdown</code>). Ruta principală iese din tabelă, iar cea floating preia, cu distanța 5 (fragment):</p>
+<pre><code>R1# show ip route static
+S    192.168.20.0/24 [5/0] via 10.0.13.2
+</code></pre>
+<p>Când G0/0 revine, ruta cu distanța 1 se întoarce, iar ruta floating își reia așteptarea. Distanța unei rute floating trebuie să fie mai mare decât a sursei rutei principale: 5 ajunge față de o altă rută statică, dar față de OSPF (110) ai nevoie de mai mult, de exemplu 130.</p>
+<h2 id="next-hop-sau-interfata-de-iesire">Next hop sau interfață de&nbsp;ieșire</h2>
+<p>Cu next hop și interfață împreună, tabela le arată pe amândouă (fragment):</p>
+<pre><code>R1(config)# ip route 192.168.20.0 255.255.255.0 g0/0 10.0.12.2
+R1# show ip route static
+S    192.168.20.0/24 [1/0] via 10.0.12.2, GigabitEthernet0/0
+</code></pre>
+<p>O rută cu doar interfață de ieșire pe o legătură Ethernet merge, dar routerul caută atunci cu ARP fiecare destinație, nu doar next <span class="nw">hop-ul</span>. IOS te avertizează când o faci la o rută implicită (în fragment, lipsește și rândul <code class="nw">Gateway of last resort</code>):</p>
+<pre><code>R1(config)# ip route 0.0.0.0 0.0.0.0 g0/0
+%Default route without gateway, if not a point-to-point interface, may impact performance
+R1# show ip route static
+S*   0.0.0.0/0 is directly connected, GigabitEthernet0/0
+</code></pre>
+<p>Pe Ethernet folosește next <span class="nw">hop-ul</span> sau ambele.</p>
+<h2 id="greseli-care-opresc-o-ruta">Greșeli care opresc o&nbsp;rută</h2>
+<ul>
+<li><strong>O adresă care nu se potrivește cu masca.</strong> Adresa rețelei trebuie să aibă doar zerouri în partea de host, iar masca e o mască obișnuită, nu wildcard. Aici 192.168.20.5 e o adresă de host, nu rețeaua:</li>
+</ul>
+<pre><code>R1(config)# ip route 192.168.20.5 255.255.255.0 10.0.12.2
+%Inconsistent address and mask
+</code></pre>
+<ul>
+<li><strong>O parte lipsă.</strong> <code>ip route 192.168.20.0 255.255.255.0</code> singur primește răspunsul <code class="nw">% Incomplete command.</code></li>
+<li><strong>Un next hop la care routerul nu ajunge.</strong> Routerul acceptă comanda, dar ruta nu ajunge în tabelă cât timp pentru next hop nu există nicio rută (în exemplu, next <span class="nw">hop-ul</span> e 10.0.99.2, iar pe R1 nimic nu e în 10.0.99.0/24). Tabela statică e goală, în afară de antet:</li>
+</ul>
+<pre><code>R1# show ip route static
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+
+Gateway of last resort is not set
+
+R1# show running-config | include ip route
+ip route 192.168.20.0 255.255.255.0 10.0.99.2
+</code></pre>
+<ul>
+<li><strong>Lipsește ruta înapoi.</strong> Ruta merge doar <span class="nw">într-un</span> sens. Celălalt router are nevoie și el de o rută spre rețeaua lui R1, altfel răspunsurile se pierd.</li>
+<li><strong>Ruta e în configurație, dar nu în tabelă.</strong> Dacă o vezi în <code class="nw">show <span class="nw">running-config</span></code>, dar nu în <code class="nw">show ip route</code>, next <span class="nw">hop-ul</span> nu e accesibil sau interfața e căzută.</li>
+</ul>
+<h2 id="incearca-doua-intrebari-gratuite">Încearcă: două întrebări&nbsp;gratuite</h2>
+<p>Două întrebări din partea gratuită a aplicației Routerel. Atinge un răspuns ca să vezi de ce fiecare variantă e corectă sau greșită.</p>
+<div class="pt-inline"><noscript><p class="tool-noscript">Întrebările au nevoie de JavaScript. <span class="nw">Pornește-l</span> în browser și reîncarcă pagina.</p></noscript><p class="pt-progress" data-pt-progress aria-live="polite">0 din 2 rezolvate · 0 corecte</p><div class="pt-list" data-pt>
+      <article class="pt-q" id="pq1" data-q="0">
+        <p class="pt-num"><span>Întrebarea 1 din 2</span> <span class="pt-part">CCNA&nbsp;3&nbsp;·&nbsp;CEN</span></p>
+        <p class="pt-stem">R1 este un router stub cu un singur vecin upstream, la 10.12.0.1. Ce comandă configurează o rută statică default IPv4 spre acest vecin?</p>
+        <div class="pt-opts" role="group" aria-label="Întrebarea 1 din 2"><button type="button" class="pt-opt" data-opt="a" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">R1(config)# ip route 0.0.0.0 0.0.0.0 10.12.0.1</span></button><button type="button" class="pt-opt" data-opt="b" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">R1(config)# ip <span class="nw">default-gateway</span> 10.12.0.1</span></button><button type="button" class="pt-opt" data-opt="c" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">R1(config)# ip route 0.0.0.0 255.255.255.255 10.12.0.1</span></button><button type="button" class="pt-opt" data-opt="d" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">R1(config)# ip route 255.255.255.255 0.0.0.0 10.12.0.1</span></button><button type="button" class="pt-opt" data-opt="e" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">R1(<span class="nw">config-if</span>)# ip route 0.0.0.0 0.0.0.0 10.12.0.1</span></button></div>
+        <div class="pt-feedback" aria-live="polite" hidden></div>
+      </article>
+      <article class="pt-q" id="pq2" data-q="1">
+        <p class="pt-num"><span>Întrebarea 2 din 2</span> <span class="pt-part">CCNA&nbsp;3&nbsp;·&nbsp;CEN</span></p>
+        <p class="pt-stem">Privește <span class="nw">exhibit-ul</span>. G0/0/1 de pe R1 e conectată la G0/0/1 de pe R2, iar pe G0/0/0 a lui R2 se află <span class="nw">LAN-ul</span> 2001:db8:c4:10::/64. Ce comandă pe R1 configurează o rută statică funcțională spre acel LAN, folosind un next hop global unicast?</p>
+        <div class="table-scroll pt-exhibit"><p class="table-hint" aria-hidden="true">glisează<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p><div class="table-wrap pt-code" role="region" tabindex="0" aria-label="Exhibit"><pre><code>R2# show ipv6 interface brief
+GigabitEthernet0/0/0   [up/up]
+    FE80::2
+    2001:DB8:C4:10::1
+GigabitEthernet0/0/1   [up/up]
+    FE80::2
+    2001:DB8:C4:12::2</code></pre></div></div>
+        <div class="pt-opts" role="group" aria-label="Întrebarea 2 din 2"><button type="button" class="pt-opt" data-opt="a" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">R1(config)# ipv6 route 2001:db8:c4:10::/64 2001:db8:c4:12::2</span></button><button type="button" class="pt-opt" data-opt="b" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">R1(config)# ipv6 route 2001:db8:c4:10::/64 2001:db8:c4:10::1</span></button><button type="button" class="pt-opt" data-opt="c" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">R1(config)# ipv6 route 2001:db8:c4:10::/64 fe80::2</span></button><button type="button" class="pt-opt" data-opt="d" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">R1(config)# ipv6 route 2001:db8:c4:12::/64 2001:db8:c4:10::1</span></button><button type="button" class="pt-opt" data-opt="e" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">R1(config)# ip route 2001:db8:c4:10::/64 2001:db8:c4:12::2</span></button></div>
+        <div class="pt-feedback" aria-live="polite" hidden></div>
+      </article>
+      </div></div><div class="cta-box cta-box--article cta-play has-qr"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><path d="M19 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M37 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle cx="15" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle cx="49" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg><div class="cta-main"><h3>Exersează <code class="nw">ip route</code> în&nbsp;simulator</h3><p>6 laboratoare de depanare în simulatorul de rețea Routerel, printre care unul în care R1 trimite traficul pe legătura de rezervă în loc de cea principală, plus 90+ întrebări despre rutare și rute statice, fiecare explicată imediat după ce&nbsp;răspunzi.</p><div class="cta-get"><div class="cta-android"><a class="play" data-play data-soon-href="../../" href="../../"><svg viewBox="0 0 26 28" aria-hidden="true" focusable="false"><path d="M3 2.6v22.8c0 1.2 1.3 1.9 2.3 1.3l19.4-11.4c1-.6 1-2 0-2.6L5.3 1.3C4.3.7 3 1.4 3 2.6z" fill="url(#rtl-play)"/><path d="M3 2.6v22.8c0 .5.2.9.5 1.1L15 14 3.5 1.5c-.3.2-.5.6-.5 1.1z" fill="#fff" opacity=".18"/></svg><span><small data-when="live">Descarcă din</small><small data-when="soon">În curând pe</small><strong>Google Play</strong></span></a><p class="cta-trial" data-when="live">7 zile gratuite pentru abonații&nbsp;noi</p></div><p class="cta-ios">Deocamdată doar pe Android. Ghidurile și <span class="nw">tool-urile</span> gratuite de pe site merg și pe iPhone.</p></div></div><figure class="cta-qr"><img src="../../assets/qr/command-ip-route.svg" width="132" height="132" alt="Cod QR spre Routerel în Google Play" loading="lazy" decoding="async"><figcaption>Scanează cu<br>telefonul Android</figcaption></figure></div><h2 id="intrebari-frecvente">Întrebări frecvente</h2>
+<div class="faq faq--article"><details><summary><span class="q">Ce înseamnă <code class="nw">ip route 0.0.0.0 0.0.0.0</code>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>E ruta implicită: se potrivește cu orice destinație, fiindcă lungimea prefixului e 0. Routerul o folosește doar pentru pachetele care <span class="nw">n-au</span> o rută mai specifică.</p></div></details><details><summary><span class="q">Folosesc next hop sau interfață de ieșire?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Pe Ethernet, next hop (sau ambele, interfața urmată de next hop). O rută cu doar interfață de ieșire face routerul să trimită ARP pentru fiecare destinație pe care o rutează, nu doar pentru next hop. Pe o legătură serială punct la punct, interfața singură e în regulă.</p></div></details><details><summary><span class="q">Ce este o rută statică floating?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>O rută statică de rezervă, cu administrative distance mai mare decât ruta principală (de exemplu 5 față de 1 sau 130 față de 110 la OSPF). Rămâne în afara tabelei de rutare până dispare ruta principală, apoi preia traficul.</p></div></details><details><summary><span class="q">De ce ruta mea statică e în configurație, dar nu apare în <code class="nw">show ip route</code>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Routerul o instalează doar dacă next <span class="nw">hop-ul</span> e accesibil prin tabela de rutare (de obicei, <span class="nw">printr-o</span> rețea conectată) sau interfața de ieșire e up. Dacă interfața e căzută sau pentru next hop nu există nicio rută, ruta rămâne doar în configurație.</p></div></details></div>
+      
+      <section class="related" aria-labelledby="rel-title">
+        <h2 id="rel-title">Citește și</h2>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../comenzi/show-ip-route/"><span class="tagline">Comandă · 6 min</span><h3>show ip route: codurile, AD și metrica, pe&nbsp;înțeles</h3><p>Cum citești show ip route: codurile C, L, S și O, cifrele din [110/2], gateway of last resort și ce verifici când lipsește o rută.</p></a><a class="card post-card lift" href="../../ghiduri/ospf/"><span class="tagline">Ghid · 16 min</span><h3>OSPF explicat: configurare și depanare OSPFv2&nbsp;(2026)</h3><p>OSPF <span class="nw">single-area</span> pe înțeles: router ID, vecini și stări, DR/BDR, cost, configurare cu network și ip ospf, comenzi show, depanare și exerciții rezolvate.</p></a></div>
+      </section>
+    </article>
+  </div>
+</main>
+<script type="application/json" id="pt-data">{"lang":"ro","n":2,"t":{"count":"0 din 2 rezolvate · 0 corecte","right":"Corect","wrong":"Nu chiar","explanation":"De reținut","result":"Ai răspuns corect la 0 din 2 (0%)."},"q":[{"id":"cen-m02-q001","type":"single","choose":1,"correct":["a"],"why":{"a":"Corect: rețeaua 0.0.0.0 cu masca 0.0.0.0 se potrivește cu toate destinațiile.","b":"Comanda e pentru echipamente care nu rutează, de exemplu un switch de Layer 2; un router o ignoră cât timp IP routing e activ.","c":"O mască /32 ar descrie o singură adresă, nu toate destinațiile; ruta default are nevoie de masca 0.0.0.0.","d":"Rețeaua și masca sunt inversate; ruta default este 0.0.0.0 0.0.0.0.","e":"Rutele statice se configurează în global configuration mode, nu în interface mode."},"explanation":"O rută statică default IPv4 folosește 0.0.0.0 ca rețea și 0.0.0.0 ca mască, deci se potrivește cu orice destinație. Este folosită doar când nicio rută mai specifică nu se potrivește. Pe un router se configurează cu ip route în global configuration mode, nu cu ip \u003cspan class=\"nw\">default-gateway\u003c/span>."},{"id":"cen-m02-q034","type":"single","choose":1,"correct":["a"],"why":{"a":"Corect: 2001:db8:c4:12::2 e adresa globală a lui R2 de pe legătura comună cu R1.","b":"Aceea e adresa lui R2 din \u003cspan class=\"nw\">LAN-ul\u003c/span> îndepărtat; R1 nu are rută spre ea, deci ruta nu ar fi instalată.","c":"Un next hop \u003cspan class=\"nw\">link-local\u003c/span> trebuie însoțit de interfața de ieșire, iar întrebarea cere un next hop global.","d":"Destinația e prefixul legăturii, deja conectat pe R1, iar next \u003cspan class=\"nw\">hop-ul\u003c/span> e adresa lui R2 din \u003cspan class=\"nw\">LAN-ul\u003c/span> îndepărtat, pe care R1 nu o poate atinge.","e":"ip route acceptă doar adrese IPv4; rutele statice IPv6 folosesc ipv6 route."},"explanation":"O rută statică IPv6 \u003cspan class=\"nw\">next-hop\u003c/span> folosește ipv6 route prefix/lungime, urmat de adresa vecinului. Un next hop global unicast trebuie să fie adresa vecinului de pe legătura comună, nu de pe o rețea de la distanță. Dacă folosești adresa \u003cspan class=\"nw\">link-local\u003c/span> a vecinului, trebuie să specifici și interfața de ieșire."}]}</script>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="../../"><img src="../../assets/icon-96.webp" alt="" width="36" height="36" loading="lazy"><span>Routerel</span></a>
+        <p>Exersezi CCNA pe telefon: întrebări cu explicații, repetiția greșelilor și simulări de examen. În română și engleză.</p>
+      </div>
+      <div><h2>Aplicația</h2><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../#cum-functioneaza">Cum funcționează</a></li><li><a href="../../#faq">Întrebări frecvente</a></li></ul></div>
+      <div><h2>Resurse</h2><ul><li><a href="../../ghiduri/">Ghiduri CCNA</a></li><li><a href="../../articole/">Articole CCNA</a></li><li><a href="../../comenzi/">Comenzi Cisco IOS</a></li><li><a href="../../test-ccna/">Test CCNA gratuit</a></li><li><a href="../../tools/">Tools gratuite</a></li><li><a href="../../en/" hreflang="en" lang="en" data-set-lang="en">English</a></li></ul></div>
+      <div><h2>Legal și contact</h2><ul><li><a href="../../privacy">Confidențialitate</a></li><li><a href="../../terms">Termeni de utilizare</a></li><li><a href="../../delete-account">Ștergerea contului</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      <p>Routerel este o aplicație independentă și nu este afiliată, sponsorizată sau aprobată de Cisco Systems, Inc. Cisco, CCNA și Cisco Networking Academy sunt mărci ale Cisco Systems, Inc.</p>
+      <p>© 2026 Routerel</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!doctype html>
+<!-- Pagină generată. Nu o edita de mână: vezi tools/site/ (npm run build:guides / npm run sync:tools / npm run build:legal). -->
+<html lang="en" class="play-soon has-promo" data-utm-medium="command" data-utm-campaign="show-ip-interface-brief-en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>show ip interface brief: How to Read up/up and down/down</title>
+  <meta name="description" content="What every column of show ip interface brief means, what up/up, down/down and administratively down tell you, and what to check for each.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://routerel.app/en/commands/show-ip-interface-brief/">
+  <link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-ip-interface-brief/">
+  <link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-ip-interface-brief/">
+  <link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-ip-interface-brief/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../../assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Routerel">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:title" content="show ip interface brief: How to Read up/up and down/down">
+  <meta property="og:description" content="What every column of show ip interface brief means, what up/up, down/down and administratively down tell you, and what to check for each.">
+  <meta property="og:url" content="https://routerel.app/en/commands/show-ip-interface-brief/">
+  <meta property="og:image" content="https://routerel.app/assets/og-en.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Routerel: the router chick mascot and the app name">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="show ip interface brief: How to Read up/up and down/down">
+  <meta name="twitter:description" content="What every column of show ip interface brief means, what up/up, down/down and administratively down tell you, and what to check for each.">
+  <meta name="twitter:image" content="https://routerel.app/assets/og-en.png">
+  <script src="../../../assets/practice-test.js" defer></script>
+  <meta property="article:published_time" content="2026-12-11">
+  <meta property="article:modified_time" content="2026-12-11">
+  <meta name="routerel:updated" content="2026-12-11">
+  <link rel="preload" href="../../../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/roboto-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../style.css">
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("routerel-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}var u=navigator.userAgent||"";window.__promoLeft=function(){var r=new Date(Date.now()+72e5),n=Math.round((Date.UTC(2026,11,25)-Date.UTC(r.getUTCFullYear(),r.getUTCMonth(),r.getUTCDate()))/864e5),b="\u00A0";if(document.documentElement.lang==="ro")return n<=0?"Ultima zi":n===1?"Mai e 1"+b+"zi":"Mai sunt "+n+(n%100===0||n%100>=20?" de":"")+b+"zile";return n<=0?"Last day":n+b+"day"+(n===1?"":"s")+" left"};if(Date.now()>=Date.UTC(2026,11,25,21,59,59)||/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))d.classList.add("promo-off");setTimeout(function(){if(!window.__rtl)d.classList.remove("js")},4000)})(document.documentElement)</script>
+  <script src="../../../assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://routerel.app/en/commands/show-ip-interface-brief/#article","headline":"show ip interface brief: How to Read up/up and down/down","description":"What every column of show ip interface brief means, what up/up, down/down and administratively down tell you, and what to check for each.","inLanguage":"en","datePublished":"2026-12-11","dateModified":"2026-12-11","keywords":"show ip interface brief, show ip int br, administratively down, Cisco interface status up up, line protocol down, Cisco IOS show commands","author":{"@type":"Organization","name":"Routerel","url":"https://routerel.app/"},"publisher":{"@type":"Organization","name":"Routerel","logo":{"@type":"ImageObject","url":"https://routerel.app/assets/icon-512.png"}},"image":"https://routerel.app/assets/og-en.png","mainEntityOfPage":"https://routerel.app/en/commands/show-ip-interface-brief/","isPartOf":{"@id":"https://routerel.app/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://routerel.app/en/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://routerel.app/en/commands/"},{"@type":"ListItem","position":3,"name":"show ip interface brief: How to Read up/up and down/down","item":"https://routerel.app/en/commands/show-ip-interface-brief/"}]},{"@type":"FAQPage","@id":"https://routerel.app/en/commands/show-ip-interface-brief/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What does administratively down mean?","acceptedAnswer":{"@type":"Answer","text":"Someone typed shutdown on the interface. It stays down until you enter no shutdown in interface configuration mode. The cable and the other end don't matter yet."}},{"@type":"Question","name":"What is the difference between Status and Protocol?","acceptedAnswer":{"@type":"Answer","text":"Status is the physical layer (and the shutdown state); Protocol is the line protocol, layer 2. Protocol can be down while Status is up, but never the other way around."}},{"@type":"Question","name":"The interface is up/up but ping fails. Why?","acceptedAnswer":{"@type":"Answer","text":"The command only checks layers 1 and 2 and shows the address. It does not prove that another host answers. Check the mask, the VLAN, the route and any ACL."}},{"@type":"Question","name":"Does show ip interface brief show IPv6 addresses?","acceptedAnswer":{"@type":"Answer","text":"No, only IPv4. For IPv6, use show ipv6 interface brief."}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rtl-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#2f6bff"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<button type="button" class="promo-bar" data-promo-open aria-haspopup="dialog"><span class="promo-bar-main"><strong>−50%</strong><span class="promo-bar-mid"> first month with </span> <strong>CHRISTMAS50</strong></span><span class="promo-bar-days" data-promo-days></span><span class="promo-bar-cta"><span class="promo-bar-cta-t">See offer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span></button>
+<script>(function(s){var e=s.previousElementSibling&&s.previousElementSibling.querySelector("[data-promo-days]");if(e&&window.__promoLeft)e.textContent="· "+window.__promoLeft()})(document.currentScript)</script>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../../../en/" aria-label="Routerel home"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36"><span>Routerel</span></a>
+    <nav class="main-nav" aria-label="Main"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language"><a href="../../../comenzi/show-ip-interface-brief/" hreflang="ro" lang="ro" title="Română">RO</a><span aria-current="true" lang="en">EN</span></div>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+      <a class="btn btn--sm header-cta" data-play data-soon-href="../../../en/#pricing" href="../../../en/#pricing"><span data-when="live">Try free</span><span data-when="soon">See pricing</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Main" hidden>
+    <div class="container"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+  </nav>
+</header>
+<main id="main">
+  <div class="container section section--tight">
+    <article class="prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../../../en/commands/">Commands</a></li><li><span aria-current="page">show ip interface brief: How to Read up/up and down/down</span></li></ol></nav>
+      <p class="eyebrow">Cisco IOS command</p>
+      <h1><span class="cmd-h">show ip interface brief:</span> read up/up and&nbsp;down/down</h1>
+      <div class="article-meta">
+        <span class="avatar"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><circle cx="23" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="24" cy="31.5" r="3" fill="#1a1d24"/><circle cx="41" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="42" cy="31.5" r="3" fill="#1a1d24"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg></span>
+        <span>The Routerel team</span><span aria-hidden="true">·</span>
+        <span>Updated: <time datetime="2026-12-11">December 11, 2026</time></span><span aria-hidden="true">·</span>
+        <span>5 min read</span>
+      </div>
+      <div class="ref-card ref-card--cmd"><p class="ref-label">Syntax</p><pre class="ref-code"><code><span class="nw">show</span> <span class="nw">ip</span> <span class="nw">interface</span> <span class="nw">brief</span></code></pre><dl class="ref-meta"><div><dt>Mode</dt><dd>User or privileged EXEC (<code class="nw">R1&gt;</code> or <code class="nw">R1#</code>)</dd></div><div><dt>Does</dt><dd>Lists every interface with its IPv4 address and two statuses: the physical one and the line protocol</dd></div><div><dt>In Routerel</dt><dd>Basic device configuration (CCNA 1 · ITN)</dd></div><div><dt>In the simulator</dt><dd>Yes, in the lab “SW2 can&#39;t be managed remotely”</dd></div></dl></div>
+      <p class="lead"><code class="nw">show ip interface brief</code> is the quickest way to see all the interfaces of a router or switch with their IPv4 address and their state. It is usually the first command after cabling or configuring something: one line per interface, and the two status columns tell you whether the problem is the cable, a <code class="nw">shutdown</code>, or something higher up.</p>
+      <nav class="toc toc--fold" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc-list"><span class="toc-toggle-t">Contents</span> <span class="toc-toggle-n">7 sections</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ol id="toc-list"><li><a href="#what-each-column-shows">What each column shows</a></li><li><a href="#full-example">Full example</a></li><li><a href="#the-combinations-and-what-to-check">The combinations and what to check</a></li><li><a href="#on-a-switch">On a switch</a></li><li><a href="#what-to-check">What to check</a></li><li><a href="#try-it-two-free-questions">Try it: two free questions</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ol></nav>
+<h2 id="what-each-column-shows">What each column&nbsp;shows</h2>
+<ul>
+<li><strong>Interface</strong> is the name of the interface (<code class="nw">GigabitEthernet0/0</code>, <code class="nw">Loopback0</code>, <code class="nw">Vlan1</code>).</li>
+<li><strong><span class="nw">IP-Address</span></strong> is its IPv4 address, or <code class="nw">unassigned</code> if it has none.</li>
+<li><strong>OK?</strong> says whether the address is valid; with a normal address it is <code class="nw">YES</code>.</li>
+<li><strong>Method</strong> says how the address got there: <code class="nw">manual</code> (typed with <code class="nw">ip address</code>), <code class="nw">DHCP</code>, <code class="nw">NVRAM</code> (loaded from the startup configuration) or <code class="nw">unset</code> (nothing configured).</li>
+<li><strong>Status</strong> is the physical layer, and also where <code class="nw">administratively down</code> shows up.</li>
+<li><strong>Protocol</strong> is the line protocol, layer 2.</li>
+</ul>
+<h2 id="full-example">Full example</h2>
+<p>R1 has four interfaces configured. G0/0 is cabled to SW1, G0/1 has no cable, G0/2 is shut down and Loopback0 is a virtual interface.</p>
+<figure class="topology"><div class="topology-frame"><svg class="topology-svg" xmlns="http://www.w3.org/2000/svg" viewBox="49.5 -40 121 398" width="121" height="398" style="--topo-w:121" role="img" aria-labelledby="topo-1-t topo-1-d"><title id="topo-1-t">R1 with one cabled interface, one without a cable, one shut down and a loopback</title><desc id="topo-1-d">Devices: PC1; SW1; R1, G0/1 no cable, G0/2 shutdown, Lo0 1.1.1.1. Links: SW1 Fa0/1 to PC1; R1 G0/0 .1 to SW1 Fa0/24 (192.168.10.0/24).</desc><line class="tl" x1="110" y1="150" x2="110" y2="0" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><line class="tl" x1="110" y1="276" x2="110" y2="150" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><g class="tk tk--net"><rect x="55.5" y="204" width="109" height="18" rx="6" fill="#f2f4f7" stroke="#cdd2da" stroke-width="1"/><text x="110" y="217" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">192.168.10.0/24</text></g><g class="tk"><rect x="88.5" y="96" width="43" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="109" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/1</text></g><g class="tk"><rect x="81.9" y="229.2" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="242.2" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/0 .1</text></g><g class="tk"><rect x="85.2" y="178.8" width="49.6" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="191.8" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/24</text></g><g class="tnode"><g transform="translate(110,0)"><rect x="-15" y="-12" width="30" height="19" rx="4" class="ti-bg" fill="#f2f4f7"/><rect x="-15" y="-12" width="30" height="19" rx="4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4"/><path d="M-6 11h12M0 7v4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4" stroke-linecap="round"/></g><text class="tn" x="110" y="-23" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">PC1</text></g><g class="tnode"><g transform="translate(110,150)"><rect x="-21" y="-10" width="42" height="20" rx="5" class="ti-br" fill="#2f6bff"/><path d="M-12 -3h22l-4 -3M12 3h-22l4 3" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="139" y="153" text-anchor="start" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">SW1</text></g><g class="tnode"><g transform="translate(110,276)"><ellipse cx="0" cy="6" rx="18" ry="6" class="ti-dk" fill="#1f4fd1"/><rect x="-18" y="-4" width="36" height="10" class="ti-dk" fill="#1f4fd1"/><ellipse cx="0" cy="-4" rx="18" ry="6" class="ti-br" fill="#2f6bff"/><path d="M-8 -4h16M0 -8v8" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="110" y="305" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">R1</text><text class="ta" x="110" y="319" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">G0/1 no cable</text><text class="ta" x="110" y="333" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">G0/2 shutdown</text><text class="ta" x="110" y="347" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">Lo0 1.1.1.1</text></g></svg></div><figcaption>R1 with one cabled interface, one without a cable, one shut down and a loopback</figcaption></figure>
+<p>On R1:</p>
+<pre><code>R1(config)# interface g0/0
+R1(config-if)# ip address 192.168.10.1 255.255.255.0
+R1(config-if)# no shutdown
+R1(config-if)# interface g0/1
+R1(config-if)# ip address 10.0.0.1 255.255.255.252
+R1(config-if)# no shutdown
+R1(config-if)# interface g0/2
+R1(config-if)# ip address 172.16.0.1 255.255.255.0
+R1(config-if)# shutdown
+R1(config-if)# interface loopback 0
+R1(config-if)# ip address 1.1.1.1 255.255.255.255
+</code></pre>
+<p>The result (excerpt; a real router also lists any other interface it has):</p>
+<pre><code>R1# show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0     192.168.10.1    YES manual up                    up
+GigabitEthernet0/1     10.0.0.1        YES manual down                  down
+GigabitEthernet0/2     172.16.0.1      YES manual administratively down down
+Loopback0              1.1.1.1         YES manual up                    up
+</code></pre>
+<ul>
+<li><strong>G0/0</strong> is <code class="nw">up</code>/<code class="nw">up</code>: the cable works and the switch answers.</li>
+<li><strong>G0/1</strong> is configured and enabled, but <code class="nw">down</code>/<code class="nw">down</code>: nothing is connected, so there is no link.</li>
+<li><strong>G0/2</strong> is <code class="nw">administratively down</code>: the address is there, but <code class="nw">shutdown</code> keeps the interface off.</li>
+<li><strong>Loopback0</strong> is virtual, so it is <code class="nw">up</code>/<code class="nw">up</code> as long as it isn&#39;t shut down.</li>
+</ul>
+<aside class="cta-inline" aria-label="Routerel on Google Play"><img src="../../../assets/icon-96.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><p><strong>Practice the commands on your phone.</strong> 75+ questions with explanations and 45 troubleshooting labs in the network&nbsp;simulator.</p><a class="cta-inline-link" data-play data-soon-href="../../../en/" href="../../../en/"><span data-when="live">Get it on Google&nbsp;Play</span><span data-when="soon">Routerel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="cta-inline-ios">Android only for now.</p></aside>
+<h2 id="the-combinations-and-what-to-check">The combinations and what to&nbsp;check</h2>
+<div class="table-scroll"><p class="table-hint" aria-hidden="true">swipe<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p><div class="table-wrap" role="region" tabindex="0" aria-label="Table (scrolls sideways)"><table>
+<thead>
+<tr>
+<th>Status / Protocol</th>
+<th>What it tells you</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code class="nw">up</code> / <code class="nw">up</code></td>
+<td class="tw">The interface works at layers 1 and 2. If traffic still fails, look at addressing and routing</td>
+</tr>
+<tr>
+<td><code class="nw">down</code> / <code class="nw">down</code></td>
+<td class="tw">No link. Is the cable in, is the other end powered and not shut down, is it the right port?</td>
+</tr>
+<tr>
+<td><code class="nw"><span class="nw">administratively</span> <span class="nw">down</span></code> / <code class="nw">down</code></td>
+<td>Someone typed <code class="nw">shutdown</code>. Enter <code class="nw"><span class="nw">no</span> <span class="nw">shutdown</span></code> on the interface</td>
+</tr>
+<tr>
+<td><code class="nw">up</code> / <code class="nw">down</code></td>
+<td class="tw">Layer 1 is fine, layer 2 isn&#39;t. Typical on serial links with different encapsulation at the two ends; rare on Ethernet</td>
+</tr>
+</tbody></table></div></div>
+<h2 id="on-a-switch">On a&nbsp;switch</h2>
+<p>A switch lists every port, so the output is long, and the ports have no IP address: the management address sits on the VLAN interface (SVI). To keep only the interfaces that have an address, filter the output:</p>
+<pre><code>SW1# show ip interface brief | exclude unassigned
+Interface              IP-Address      OK? Method Status                Protocol
+Vlan1                  192.168.10.2    YES manual up                    up
+</code></pre>
+<p>Filters are <span class="nw">case-sensitive</span>. On R1, <code class="nw">| include up</code> keeps only the lines that contain <code class="nw">up</code>:</p>
+<pre><code>R1# show ip interface brief | include up
+GigabitEthernet0/0     192.168.10.1    YES manual up                    up
+Loopback0              1.1.1.1         YES manual up                    up
+</code></pre>
+<p>An SVI is <code class="nw">up</code>/<code class="nw">up</code> only if its VLAN exists, the SVI isn&#39;t shut down, and at least one port in that VLAN (or a trunk that carries it) is up. Vlan1 above is up because the ports to PC1 and R1 are up.</p>
+<h2 id="what-to-check">What to&nbsp;check</h2>
+<ul>
+<li><strong>A line is <code class="nw">down</code>/<code class="nw">down</code> and the cable is in.</strong> Check the other end (<code class="nw">shutdown</code>, a different speed) and look at the port with <code class="nw">show interfaces</code>.</li>
+<li><strong>The address is <code class="nw">unassigned</code> although you typed one.</strong> You probably typed it on another interface; check the name in the prompt. <code class="nw">Method DHCP</code> means the address came from a DHCP server.</li>
+<li><strong>Everything is <code class="nw">up</code>/<code class="nw">up</code> and ping still fails.</strong> This command checks layers 1 and 2 only. Look at the subnet mask, the VLAN, the routing table and any ACL.</li>
+<li><strong>You need IPv6.</strong> <code class="nw">show ip interface brief</code> lists IPv4 only; the IPv6 version is <code class="nw">show ipv6 interface brief</code>.</li>
+</ul>
+<h2 id="try-it-two-free-questions">Try it: two free&nbsp;questions</h2>
+<p>These two come from the free part of the Routerel app. Tap an answer to see why each option is right or wrong.</p>
+<div class="pt-inline"><noscript><p class="tool-noscript">The questions need JavaScript. Turn it on in your browser and reload the page.</p></noscript><p class="pt-progress" data-pt-progress aria-live="polite">0 of 2 answered · 0 correct</p><div class="pt-list" data-pt>
+      <article class="pt-q" id="pq1" data-q="0" data-multi>
+        <p class="pt-num"><span>Question 1 of 2</span> <span class="pt-part">CCNA&nbsp;2&nbsp;·&nbsp;IEN</span></p>
+        <p class="pt-stem">Which two statements describe an IPv4 loopback interface configured on a Cisco router? (Choose two.)</p>
+        <div class="pt-opts" role="group" aria-label="Question 1 of 2"><button type="button" class="pt-opt" data-opt="a" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">It is a logical interface that is not tied to any physical port.</span></button><button type="button" class="pt-opt" data-opt="b" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">It stays up/up unless it is administratively shut down.</span></button><button type="button" class="pt-opt" data-opt="c" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">It must use an address from the 127.0.0.0/8 range.</span></button><button type="button" class="pt-opt" data-opt="d" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">It can share a subnet with one of the router&#39;s physical interfaces.</span></button><button type="button" class="pt-opt" data-opt="e" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">It must be connected to a switch port before it can come up.</span></button></div>
+        <div class="pt-multi"><p class="pt-hint">Select 2 answers, then check.</p><button type="button" class="btn btn--sm pt-check" disabled>Check</button></div>
+        <div class="pt-feedback" aria-live="polite" hidden></div>
+      </article>
+      <article class="pt-q" id="pq2" data-q="1" data-multi>
+        <p class="pt-num"><span>Question 2 of 2</span> <span class="pt-part">CCNA&nbsp;2&nbsp;·&nbsp;IEN</span></p>
+        <p class="pt-stem">On a Layer 3 switch, interface vlan 50 has been created. Which three conditions are required for this SVI to be up/up? (Choose three.)</p>
+        <div class="pt-opts" role="group" aria-label="Question 2 of 2"><button type="button" class="pt-opt" data-opt="a" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">VLAN 50 must exist in the VLAN database of the switch</span></button><button type="button" class="pt-opt" data-opt="b" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">At least one up port must be in VLAN 50 or be a forwarding trunk that allows it</span></button><button type="button" class="pt-opt" data-opt="c" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">The SVI must not be administratively shut down</span></button><button type="button" class="pt-opt" data-opt="d" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">The ip routing command must be enabled in global configuration mode</span></button><button type="button" class="pt-opt" data-opt="e" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">The SVI must already have an IP address and mask configured</span></button><button type="button" class="pt-opt" data-opt="f" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">One port in VLAN 50 must be configured with the no switchport command</span></button></div>
+        <div class="pt-multi"><p class="pt-hint">Select 3 answers, then check.</p><button type="button" class="btn btn--sm pt-check" disabled>Check</button></div>
+        <div class="pt-feedback" aria-live="polite" hidden></div>
+      </article>
+      </div></div><p>Read the whole topic in the <a href="../../guides/cisco-ios-basic-commands/">Cisco IOS basic commands guide</a>.</p>
+<div class="cta-box cta-box--article cta-play has-qr"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><path d="M19 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M37 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle cx="15" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle cx="49" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg><div class="cta-main"><h3>Practice <code class="nw">show ip interface brief</code> in the&nbsp;simulator</h3><p>45 troubleshooting labs in the Routerel network simulator, including one where a switch can&#39;t be managed remotely until you fix its management interface, plus 75+ questions on basic device configuration, each explained right after you&nbsp;answer.</p><div class="cta-get"><div class="cta-android"><a class="play" data-play data-soon-href="../../../en/" href="../../../en/"><svg viewBox="0 0 26 28" aria-hidden="true" focusable="false"><path d="M3 2.6v22.8c0 1.2 1.3 1.9 2.3 1.3l19.4-11.4c1-.6 1-2 0-2.6L5.3 1.3C4.3.7 3 1.4 3 2.6z" fill="url(#rtl-play)"/><path d="M3 2.6v22.8c0 .5.2.9.5 1.1L15 14 3.5 1.5c-.3.2-.5.6-.5 1.1z" fill="#fff" opacity=".18"/></svg><span><small data-when="live">Get it on</small><small data-when="soon">Coming soon to</small><strong>Google Play</strong></span></a><p class="cta-trial" data-when="live"><span class="nw">7-day</span> free trial for new&nbsp;subscribers</p></div><p class="cta-ios">Android only for now. The guides and free tools on this site work on your iPhone too.</p></div></div><figure class="cta-qr"><img src="../../../assets/qr/command-show-ip-interface-brief-en.svg" width="132" height="132" alt="QR code for Routerel on Google Play" loading="lazy" decoding="async"><figcaption>Scan with your<br>Android phone</figcaption></figure></div><h2 id="frequently-asked-questions">Frequently asked&nbsp;questions</h2>
+<div class="faq faq--article"><details><summary><span class="q">What does administratively down mean?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Someone typed <code class="nw">shutdown</code> on the interface. It stays down until you enter <code class="nw">no shutdown</code> in interface configuration mode. The cable and the other end don&#39;t matter yet.</p></div></details><details><summary><span class="q">What is the difference between Status and Protocol?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Status is the physical layer (and the <code class="nw">shutdown</code> state); Protocol is the line protocol, layer 2. Protocol can be down while Status is up, but never the other way around.</p></div></details><details><summary><span class="q">The interface is up/up but ping fails. Why?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>The command only checks layers 1 and 2 and shows the address. It does not prove that another host answers. Check the mask, the VLAN, the route and any ACL.</p></div></details><details><summary><span class="q">Does <code class="nw">show ip interface brief</code> show IPv6 addresses?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>No, only IPv4. For IPv6, use <code class="nw">show ipv6 interface brief</code>.</p></div></details></div>
+      
+      <section class="related" aria-labelledby="rel-title">
+        <h2 id="rel-title">Read next</h2>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../../en/guides/cisco-ios-basic-commands/"><span class="tagline">Guide · 13 min</span><h3>Basic Cisco IOS Commands: CCNA Cheat&nbsp;Sheet</h3><p>Basic Cisco IOS commands cheat sheet for CCNA: CLI modes, initial setup, passwords and SSH, interfaces, saving the config, show commands, troubleshooting.</p></a><a class="card post-card lift" href="../../../en/commands/show-ip-route/"><span class="tagline">Command · 6 min</span><h3>show ip route: Codes, AD and Metric&nbsp;Explained</h3><p>How to read show ip route: the codes C, L, S and O, the [110/2] numbers, the gateway of last resort and what to check when a route is missing.</p></a></div>
+      </section>
+    </article>
+  </div>
+</main>
+<script type="application/json" id="pt-data">{"lang":"en","n":2,"t":{"count":"0 of 2 answered · 0 correct","right":"Correct","wrong":"Not quite","explanation":"Remember","result":"You got 0 of 2 right (0%)."},"q":[{"id":"ien-m01-q010","type":"multi","choose":2,"correct":["a","b"],"why":{"a":"Correct: it exists only in software.","b":"Correct: no cable or link partner is needed for it to be up.","c":"127.0.0.0/8 is the host loopback range; a router loopback takes any unique address.","d":"Overlapping subnets on two interfaces are rejected; the address must be unique.","e":"A loopback cannot be cabled to anything; it is internal to the router."},"explanation":"A loopback is a software interface created with interface loopback &lt;number&gt;. It does not depend on any hardware, so it stays up/up while the router runs, which makes it useful for testing and management. Its address must be unique and must not overlap with other interfaces."},{"id":"ien-m04-q009","type":"multi","choose":3,"correct":["a","b","c"],"why":{"a":"Correct: an SVI for a VLAN the switch does not know stays down.","b":"Correct: the SVI needs an active Layer 2 path in its VLAN.","c":"Correct: a shut down SVI shows administratively down regardless of the ports.","d":"ip routing lets the switch route between SVIs; even a Layer 2 switch has a management SVI that is up without it.","e":"The interface state does not depend on addressing; an SVI without an IP address can still be up/up.","f":"no switchport removes a port from all VLANs, so it cannot provide the VLAN 50 path."},"explanation":"An SVI comes up only when its VLAN exists on the switch, at least one port carrying that VLAN is up (an access port or a forwarding trunk that allows it), and neither the VLAN nor the SVI is shut down. The IP address and the ip routing command affect routing, not the interface state."}]}</script>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="../../../en/"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36" loading="lazy"><span>Routerel</span></a>
+        <p>CCNA practice on your phone: questions with explanations, spaced repetition and exam simulations. In English and Romanian.</p>
+      </div>
+      <div><h2>The app</h2><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/#how-it-works">How it works</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="../../../en/guides/">CCNA guides</a></li><li><a href="../../../en/articles/">CCNA articles</a></li><li><a href="../../../en/commands/">Cisco IOS commands</a></li><li><a href="../../../en/ccna-practice-test/">Free practice test</a></li><li><a href="../../../en/tools/">Free tools</a></li><li><a href="../../../" hreflang="ro" lang="ro" data-set-lang="ro">Română</a></li></ul></div>
+      <div><h2>Legal & contact</h2><ul><li><a href="../../../en/privacy">Privacy policy</a></li><li><a href="../../../en/terms">Terms of use</a></li><li><a href="../../../en/delete-account">Delete your account</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      <p>Routerel is an independent app, not affiliated with, sponsored or endorsed by Cisco Systems, Inc. Cisco, CCNA and Cisco Networking Academy are trademarks of Cisco Systems, Inc.</p>
+      <p>© 2026 Routerel</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!doctype html>
+<!-- Pagină generată. Nu o edita de mână: vezi tools/site/ (npm run build:guides / npm run sync:tools / npm run build:legal). -->
+<html lang="en" class="play-soon has-promo" data-utm-medium="command" data-utm-campaign="show-vlan-brief-en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>show vlan brief: What Each Column Means | Routerel</title>
+  <meta name="description" content="How to read show vlan brief: VLAN IDs, names and ports, why a trunk isn&#39;t listed, what happens to a deleted VLAN&#39;s ports, and the VLAN that shows up alone.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://routerel.app/en/commands/show-vlan-brief/">
+  <link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-vlan-brief/">
+  <link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-vlan-brief/">
+  <link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-vlan-brief/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../../assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Routerel">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:title" content="show vlan brief: What Each Column Means | Routerel">
+  <meta property="og:description" content="How to read show vlan brief: VLAN IDs, names and ports, why a trunk isn&#39;t listed, what happens to a deleted VLAN&#39;s ports, and the VLAN that shows up alone.">
+  <meta property="og:url" content="https://routerel.app/en/commands/show-vlan-brief/">
+  <meta property="og:image" content="https://routerel.app/assets/og-en.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Routerel: the router chick mascot and the app name">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="show vlan brief: What Each Column Means | Routerel">
+  <meta name="twitter:description" content="How to read show vlan brief: VLAN IDs, names and ports, why a trunk isn&#39;t listed, what happens to a deleted VLAN&#39;s ports, and the VLAN that shows up alone.">
+  <meta name="twitter:image" content="https://routerel.app/assets/og-en.png">
+  <script src="../../../assets/practice-test.js" defer></script>
+  <meta property="article:published_time" content="2026-12-11">
+  <meta property="article:modified_time" content="2026-12-11">
+  <meta name="routerel:updated" content="2026-12-11">
+  <link rel="preload" href="../../../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/roboto-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../style.css">
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("routerel-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}var u=navigator.userAgent||"";window.__promoLeft=function(){var r=new Date(Date.now()+72e5),n=Math.round((Date.UTC(2026,11,25)-Date.UTC(r.getUTCFullYear(),r.getUTCMonth(),r.getUTCDate()))/864e5),b="\u00A0";if(document.documentElement.lang==="ro")return n<=0?"Ultima zi":n===1?"Mai e 1"+b+"zi":"Mai sunt "+n+(n%100===0||n%100>=20?" de":"")+b+"zile";return n<=0?"Last day":n+b+"day"+(n===1?"":"s")+" left"};if(Date.now()>=Date.UTC(2026,11,25,21,59,59)||/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))d.classList.add("promo-off");setTimeout(function(){if(!window.__rtl)d.classList.remove("js")},4000)})(document.documentElement)</script>
+  <script src="../../../assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://routerel.app/en/commands/show-vlan-brief/#article","headline":"show vlan brief: What Each Column Means","description":"How to read show vlan brief: VLAN IDs, names and ports, why a trunk isn't listed, what happens to a deleted VLAN's ports, and the VLAN that shows up alone.","inLanguage":"en","datePublished":"2026-12-11","dateModified":"2026-12-11","keywords":"show vlan brief, show vlan, Cisco VLAN verification, switchport access vlan, port not in VLAN, Cisco IOS show commands","author":{"@type":"Organization","name":"Routerel","url":"https://routerel.app/"},"publisher":{"@type":"Organization","name":"Routerel","logo":{"@type":"ImageObject","url":"https://routerel.app/assets/icon-512.png"}},"image":"https://routerel.app/assets/og-en.png","mainEntityOfPage":"https://routerel.app/en/commands/show-vlan-brief/","isPartOf":{"@id":"https://routerel.app/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://routerel.app/en/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://routerel.app/en/commands/"},{"@type":"ListItem","position":3,"name":"show vlan brief: What Each Column Means","item":"https://routerel.app/en/commands/show-vlan-brief/"}]},{"@type":"FAQPage","@id":"https://routerel.app/en/commands/show-vlan-brief/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Why is my trunk port not in show vlan brief?","acceptedAnswer":{"@type":"Answer","text":"The command lists only access ports, the ports that belong to one VLAN. A trunk carries many VLANs, so it appears in show interfaces trunk instead."}},{"@type":"Question","name":"Where are the ports of a VLAN I deleted?","acceptedAnswer":{"@type":"Answer","text":"They disappear from show vlan brief: no VLAN lists them. The ports keep their switchport access vlan setting, but with the VLAN missing they are inactive and traffic does not pass until you create the VLAN again or assign another one."}},{"@type":"Question","name":"What are VLANs 1002 to 1005?","acceptedAnswer":{"@type":"Answer","text":"Reserved legacy VLANs for FDDI and Token Ring. They always exist and cannot be deleted; VLAN 1 can't be deleted either."}},{"@type":"Question","name":"Why did a VLAN appear that I never created?","acceptedAnswer":{"@type":"Answer","text":"On many switches, switchport access vlan with a number that doesn't exist creates the VLAN with the name VLANxxxx (for VLAN 40, VLAN0040) and prints a message. A typo in the VLAN number creates a new, empty VLAN."}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rtl-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#2f6bff"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<button type="button" class="promo-bar" data-promo-open aria-haspopup="dialog"><span class="promo-bar-main"><strong>−50%</strong><span class="promo-bar-mid"> first month with </span> <strong>CHRISTMAS50</strong></span><span class="promo-bar-days" data-promo-days></span><span class="promo-bar-cta"><span class="promo-bar-cta-t">See offer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span></button>
+<script>(function(s){var e=s.previousElementSibling&&s.previousElementSibling.querySelector("[data-promo-days]");if(e&&window.__promoLeft)e.textContent="· "+window.__promoLeft()})(document.currentScript)</script>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../../../en/" aria-label="Routerel home"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36"><span>Routerel</span></a>
+    <nav class="main-nav" aria-label="Main"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language"><a href="../../../comenzi/show-vlan-brief/" hreflang="ro" lang="ro" title="Română">RO</a><span aria-current="true" lang="en">EN</span></div>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+      <a class="btn btn--sm header-cta" data-play data-soon-href="../../../en/#pricing" href="../../../en/#pricing"><span data-when="live">Try free</span><span data-when="soon">See pricing</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Main" hidden>
+    <div class="container"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+  </nav>
+</header>
+<main id="main">
+  <div class="container section section--tight">
+    <article class="prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../../../en/commands/">Commands</a></li><li><span aria-current="page">show vlan brief: What Each Column Means</span></li></ol></nav>
+      <p class="eyebrow">Cisco IOS command</p>
+      <h1><span class="cmd-h">show vlan brief:</span> what each column&nbsp;means</h1>
+      <div class="article-meta">
+        <span class="avatar"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><circle cx="23" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="24" cy="31.5" r="3" fill="#1a1d24"/><circle cx="41" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="42" cy="31.5" r="3" fill="#1a1d24"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg></span>
+        <span>The Routerel team</span><span aria-hidden="true">·</span>
+        <span>Updated: <time datetime="2026-12-11">December 11, 2026</time></span><span aria-hidden="true">·</span>
+        <span>5 min read</span>
+      </div>
+      <div class="ref-card ref-card--cmd"><p class="ref-label">Syntax</p><pre class="ref-code"><code><span class="nw">show</span> <span class="nw">vlan</span> <span class="nw">brief</span></code></pre><dl class="ref-meta"><div><dt>Mode</dt><dd>User or privileged EXEC (<code class="nw">SW1&gt;</code> or <code class="nw">SW1#</code>), on a switch</dd></div><div><dt>Does</dt><dd>Lists the VLANs on the switch with their name, status and the access ports that belong to each</dd></div><div><dt>In Routerel</dt><dd>VLANs and trunks (CCNA 2 · IEN)</dd></div><div><dt>In the simulator</dt><dd>Yes, in the lab “PC4 lost its network”</dd></div></dl></div>
+      <p class="lead"><code class="nw">show vlan brief</code> is the command to check that the VLANs exist and that each access port is in the VLAN you intended. When two PCs on the same switch can&#39;t reach each other, it takes a few seconds to see whether they really are in the same VLAN.</p>
+      <nav class="toc toc--fold" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc-list"><span class="toc-toggle-t">Contents</span> <span class="toc-toggle-n">6 sections</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ol id="toc-list"><li><a href="#what-each-column-shows">What each column shows</a></li><li><a href="#full-example">Full example</a></li><li><a href="#two-traps">Two traps</a></li><li><a href="#what-to-check">What to check</a></li><li><a href="#try-it-two-free-questions">Try it: two free questions</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ol></nav>
+<h2 id="what-each-column-shows">What each column&nbsp;shows</h2>
+<ul>
+<li><strong>VLAN</strong> is the VLAN ID.</li>
+<li><strong>Name</strong> is the name given with <code class="nw">name</code> under <code class="nw">vlan</code>. A VLAN without one gets <code class="nw">VLANxxxx</code> (for VLAN 40, <code class="nw">VLAN0040</code>).</li>
+<li><strong>Status</strong> is <code class="nw">active</code> for a working VLAN.</li>
+<li><strong>Ports</strong> lists the <strong>access</strong> ports that belong to the VLAN, on as many rows as it needs.</li>
+</ul>
+<h2 id="full-example">Full example</h2>
+<p>SW1 has three VLANs: 10 (Staff), 20 (Guests) and 30 (Servers). Fa0/1–3 are in VLAN 10, Fa0/4–5 in VLAN 20, Fa0/6 in VLAN 30, and Fa0/24 is a trunk to SW2.</p>
+<figure class="topology"><div class="topology-frame"><svg class="topology-svg" xmlns="http://www.w3.org/2000/svg" viewBox="10.6 -21 259.8 379" width="260" height="379" style="--topo-w:260" role="img" aria-labelledby="topo-1-t topo-1-d"><title id="topo-1-t">SW1: three VLANs on access ports and a trunk to SW2</title><desc id="topo-1-d">Devices: Staff, VLAN 10; Guests, VLAN 20; Servers, VLAN 30; SW1; SW2. Links: SW1 Fa0/1-3 to Staff; SW1 Fa0/4-5 to Guests; SW1 Fa0/6 to Servers; SW1 Fa0/24 to SW2 Fa0/24 (trunk).</desc><line class="tl" x1="211.2" y1="115.2" x2="44.8" y2="0" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><line class="tl" x1="211.2" y1="115.2" x2="44.8" y2="115.2" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><line class="tl" x1="211.2" y1="115.2" x2="44.8" y2="230.4" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><line class="tl" x1="211.2" y1="115.2" x2="211.2" y2="320" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><g class="tk tk--net"><rect x="189.7" y="208.6" width="43" height="18" rx="6" fill="#f2f4f7" stroke="#cdd2da" stroke-width="1"/><text x="211.2" y="221.6" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">trunk</text></g><g class="tk"><rect x="133.2" y="71.6" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="161.3" y="84.6" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/1-3</text></g><g class="tk"><rect x="119.9" y="106.2" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="148" y="119.2" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/4-5</text></g><g class="tk"><rect x="139.8" y="140.8" width="43" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="161.3" y="153.7" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/6</text></g><g class="tk"><rect x="186.4" y="167.6" width="49.6" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="211.2" y="180.6" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/24</text></g><g class="tk"><rect x="186.4" y="249.6" width="49.6" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="211.2" y="262.5" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/24</text></g><g class="tnode"><g transform="translate(44.8,0)"><rect x="-19" y="-14" width="24" height="16" rx="3.5" class="ti-bg" fill="#f2f4f7"/><rect x="-19" y="-14" width="24" height="16" rx="3.5" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.2"/><path d="M-12 6h10M-7 2v4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.2" stroke-linecap="round"/><rect x="-5" y="-8" width="24" height="16" rx="3.5" class="ti-bg" fill="#f2f4f7"/><rect x="-5" y="-8" width="24" height="16" rx="3.5" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.2"/><path d="M2 12h10M7 8v4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.2" stroke-linecap="round"/></g><text class="tn" x="44.8" y="29" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">Staff</text><text class="ta" x="44.8" y="43" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">VLAN 10</text></g><g class="tnode"><g transform="translate(44.8,115.2)"><rect x="-19" y="-14" width="24" height="16" rx="3.5" class="ti-bg" fill="#f2f4f7"/><rect x="-19" y="-14" width="24" height="16" rx="3.5" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.2"/><path d="M-12 6h10M-7 2v4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.2" stroke-linecap="round"/><rect x="-5" y="-8" width="24" height="16" rx="3.5" class="ti-bg" fill="#f2f4f7"/><rect x="-5" y="-8" width="24" height="16" rx="3.5" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.2"/><path d="M2 12h10M7 8v4" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.2" stroke-linecap="round"/></g><text class="tn" x="44.8" y="144.2" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">Guests</text><text class="ta" x="44.8" y="158.2" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">VLAN 20</text></g><g class="tnode"><g transform="translate(44.8,230.4)"><rect x="-12" y="-15" width="24" height="30" rx="5" class="ti-bg" fill="#f2f4f7"/><rect x="-12" y="-15" width="24" height="30" rx="5" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4"/><path d="M-6 -6h12M-6 0h12M-6 6h12" fill="none" class="ti-st" stroke="#2f6bff" stroke-width="2.4" stroke-linecap="round"/></g><text class="tn" x="44.8" y="262.4" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">Servers</text><text class="ta" x="44.8" y="276.4" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">VLAN 30</text></g><g class="tnode"><g transform="translate(211.2,115.2)"><rect x="-21" y="-10" width="42" height="20" rx="5" class="ti-br" fill="#2f6bff"/><path d="M-12 -3h22l-4 -3M12 3h-22l4 3" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="240.2" y="118.2" text-anchor="start" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">SW1</text></g><g class="tnode"><g transform="translate(211.2,320)"><rect x="-21" y="-10" width="42" height="20" rx="5" class="ti-br" fill="#2f6bff"/><path d="M-12 -3h22l-4 -3M12 3h-22l4 3" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="211.2" y="347" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">SW2</text></g></svg></div><figcaption>SW1: three VLANs on access ports and a trunk to SW2</figcaption></figure>
+<p>On SW1:</p>
+<pre><code>SW1(config)# vlan 10
+SW1(config-vlan)# name Staff
+SW1(config-vlan)# vlan 20
+SW1(config-vlan)# name Guests
+SW1(config-vlan)# vlan 30
+SW1(config-vlan)# name Servers
+SW1(config-vlan)# exit
+SW1(config)# interface range fa0/1 - 3
+SW1(config-if-range)# switchport mode access
+SW1(config-if-range)# switchport access vlan 10
+SW1(config-if-range)# interface range fa0/4 - 5
+SW1(config-if-range)# switchport mode access
+SW1(config-if-range)# switchport access vlan 20
+SW1(config-if-range)# interface fa0/6
+SW1(config-if)# switchport mode access
+SW1(config-if)# switchport access vlan 30
+SW1(config-if)# interface fa0/24
+SW1(config-if)# switchport mode trunk
+</code></pre>
+<p>The result (excerpt; below VLAN 30 come the reserved VLANs 1002 to 1005):</p>
+<pre><code>SW1# show vlan brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/7, Fa0/8, Fa0/9, Fa0/10
+                                                Fa0/11, Fa0/12, Fa0/13, Fa0/14
+                                                Fa0/15, Fa0/16, Fa0/17, Fa0/18
+                                                Fa0/19, Fa0/20, Fa0/21, Fa0/22
+                                                Fa0/23, Gi0/1, Gi0/2
+10   Staff                            active    Fa0/1, Fa0/2, Fa0/3
+20   Guests                           active    Fa0/4, Fa0/5
+30   Servers                          active    Fa0/6
+</code></pre>
+<ul>
+<li><strong>VLAN 1</strong> keeps every port nobody moved: that is the default for every port.</li>
+<li><strong>Fa0/24 is in none of the rows.</strong> The command lists only access ports; the trunk is in <code class="nw">show interfaces trunk</code>.</li>
+<li><strong>VLANs 1002–1005</strong> are reserved legacy VLANs (FDDI and Token Ring). They always exist and can&#39;t be deleted.</li>
+</ul>
+<aside class="cta-inline" aria-label="Routerel on Google Play"><img src="../../../assets/icon-96.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><p><strong>Practice VLANs on your phone.</strong> 90+ questions with explanations and 10 troubleshooting labs in the network&nbsp;simulator.</p><a class="cta-inline-link" data-play data-soon-href="../../../en/" href="../../../en/"><span data-when="live">Get it on Google&nbsp;Play</span><span data-when="soon">Routerel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="cta-inline-ios">Android only for now.</p></aside>
+<h2 id="two-traps">Two traps</h2>
+<p><strong>A typo creates a VLAN.</strong> Assign a port to a VLAN that doesn&#39;t exist yet and the switch creates it:</p>
+<pre><code>SW1(config)# interface fa0/7
+SW1(config-if)# switchport access vlan 40
+% Access VLAN does not exist. Creating vlan 40
+</code></pre>
+<p>Then <code class="nw">show vlan id 40</code> (excerpt: the Remote SPAN and Private VLAN sections that IOS adds at the end are left out):</p>
+<pre><code>SW1# show vlan id 40
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+40   VLAN0040                         active    Fa0/7
+
+VLAN Type  SAID       MTU   Parent RingNo BridgeNo Stp  BrdgMode Trans1 Trans2
+---- ----- ---------- ----- ------ ------ -------- ---- -------- ------ ------
+40   enet  100040     1500  -      -      -        -    -        0      0
+</code></pre>
+<p>If you meant VLAN 4 or 400, Fa0/7 is now alone in a new VLAN with the name <code class="nw">VLAN0040</code>.</p>
+<p><strong>Deleting a VLAN doesn&#39;t move its ports.</strong> After <code class="nw">no vlan 20</code>, the Guests row is gone from <code class="nw">show vlan brief</code>, and Fa0/4 and Fa0/5 are not listed in any row, not even in VLAN 1. The ports remember VLAN 20, but it doesn&#39;t exist, so they are inactive:</p>
+<pre><code>SW1# show interfaces fa0/4 switchport | include Access Mode
+Access Mode VLAN: 20 (Inactive)
+</code></pre>
+<p>The fix is to create VLAN 20 again (<code class="nw">vlan 20</code>) or to assign the ports to another VLAN.</p>
+<h2 id="what-to-check">What to&nbsp;check</h2>
+<ul>
+<li><strong>A PC can&#39;t reach a neighbor on the same switch.</strong> Look at the two ports in <code class="nw">show vlan brief</code>: they must be in the same VLAN row.</li>
+<li><strong>A port is missing from every row.</strong> It is a trunk, or its VLAN was deleted. Check <code>show interfaces fa0/4 switchport</code>.</li>
+<li><strong>The VLAN exists on SW1 but not on SW2.</strong> <code class="nw">show vlan brief</code> is per switch: a VLAN must be created on every switch that carries it, and the trunk must allow it.</li>
+</ul>
+<h2 id="try-it-two-free-questions">Try it: two free&nbsp;questions</h2>
+<p>Two questions from the free part of the Routerel app. Tap an answer to see why each option is right or wrong.</p>
+<div class="pt-inline"><noscript><p class="tool-noscript">The questions need JavaScript. Turn it on in your browser and reload the page.</p></noscript><p class="pt-progress" data-pt-progress aria-live="polite">0 of 2 answered · 0 correct</p><div class="pt-list" data-pt>
+      <article class="pt-q" id="pq1" data-q="0">
+        <p class="pt-num"><span>Question 1 of 2</span> <span class="pt-part">CCNA&nbsp;2&nbsp;·&nbsp;IEN</span></p>
+        <p class="pt-stem">Refer to the exhibit. The PC on SW3 Fa0/14 belongs to Sales VLAN 25 (10.2.25.0/24), whose gateway 10.2.25.1 is a <span class="nw">router-on-a-stick</span> subinterface. The IP address, mask and default gateway of the PC are correct, but it cannot ping 10.2.25.1. Other Sales PCs on SW3 work. What will fix the problem?</p>
+        <div class="table-scroll pt-exhibit"><p class="table-hint" aria-hidden="true">swipe<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p><div class="table-wrap pt-code" role="region" tabindex="0" aria-label="Exhibit"><pre><code>SW3# show interfaces fa0/14 switchport
+Name: Fa0/14
+Switchport: Enabled
+Administrative Mode: static access
+Operational Mode: static access
+Administrative Trunking Encapsulation: dot1q
+Operational Trunking Encapsulation: native
+Negotiation of Trunking: Off
+Access Mode VLAN: 1 (default)
+Trunking Native Mode VLAN: 1 (default)
+Voice VLAN: none</code></pre></div></div>
+        <div class="pt-opts" role="group" aria-label="Question 1 of 2"><button type="button" class="pt-opt" data-opt="a" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Enter switchport access vlan 25 on Fa0/14</span></button><button type="button" class="pt-opt" data-opt="b" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Enter switchport mode trunk on Fa0/14</span></button><button type="button" class="pt-opt" data-opt="c" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Change the default gateway of the PC to the address of the VLAN 1 subinterface</span></button><button type="button" class="pt-opt" data-opt="d" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Create VLAN 25 on SW3 with the vlan 25 command</span></button></div>
+        <div class="pt-feedback" aria-live="polite" hidden></div>
+      </article>
+      <article class="pt-q" id="pq2" data-q="1" data-multi>
+        <p class="pt-num"><span>Question 2 of 2</span> <span class="pt-part">CCNA&nbsp;2&nbsp;·&nbsp;IEN</span></p>
+        <p class="pt-stem">Port Fa0/3 is configured with switchport mode access, switchport access vlan 60 and switchport voice vlan 160. A Cisco IP phone is connected to the port, and a PC is plugged into the phone. Which two statements describe how this port works? (Choose two.)</p>
+        <div class="pt-opts" role="group" aria-label="Question 2 of 2"><button type="button" class="pt-opt" data-opt="a" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">The switch uses CDP to tell the phone that the voice VLAN is 160</span></button><button type="button" class="pt-opt" data-opt="b" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">The phone sends its voice frames with an 802.1Q tag for VLAN 160</span></button><button type="button" class="pt-opt" data-opt="c" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">VLAN 160 becomes the native VLAN of the port</span></button><button type="button" class="pt-opt" data-opt="d" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Voice frames are sent untagged, and the switch recognizes them by the MAC address of the phone</span></button><button type="button" class="pt-opt" data-opt="e" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">The PC must be configured with VLAN 60 in its network adapter settings</span></button><button type="button" class="pt-opt" data-opt="f" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">VLAN 60 and VLAN 160 form one broadcast domain because they share the same port</span></button></div>
+        <div class="pt-multi"><p class="pt-hint">Select 2 answers, then check.</p><button type="button" class="btn btn--sm pt-check" disabled>Check</button></div>
+        <div class="pt-feedback" aria-live="polite" hidden></div>
+      </article>
+      </div></div><p>Read the whole topic in the <a href="../../guides/vlans-and-trunks/">VLANs and trunks guide</a>.</p>
+<div class="cta-box cta-box--article cta-play has-qr"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><path d="M19 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M37 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle cx="15" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle cx="49" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg><div class="cta-main"><h3>Practice <code class="nw">show vlan brief</code> in the&nbsp;simulator</h3><p>10 troubleshooting labs in the Routerel network simulator, including one where a PC loses its network after someone worked on the switch, plus 90+ questions on VLANs, trunks and <span class="nw">inter-VLAN</span> routing, each explained right after you&nbsp;answer.</p><div class="cta-get"><div class="cta-android"><a class="play" data-play data-soon-href="../../../en/" href="../../../en/"><svg viewBox="0 0 26 28" aria-hidden="true" focusable="false"><path d="M3 2.6v22.8c0 1.2 1.3 1.9 2.3 1.3l19.4-11.4c1-.6 1-2 0-2.6L5.3 1.3C4.3.7 3 1.4 3 2.6z" fill="url(#rtl-play)"/><path d="M3 2.6v22.8c0 .5.2.9.5 1.1L15 14 3.5 1.5c-.3.2-.5.6-.5 1.1z" fill="#fff" opacity=".18"/></svg><span><small data-when="live">Get it on</small><small data-when="soon">Coming soon to</small><strong>Google Play</strong></span></a><p class="cta-trial" data-when="live"><span class="nw">7-day</span> free trial for new&nbsp;subscribers</p></div><p class="cta-ios">Android only for now. The guides and free tools on this site work on your iPhone too.</p></div></div><figure class="cta-qr"><img src="../../../assets/qr/command-show-vlan-brief-en.svg" width="132" height="132" alt="QR code for Routerel on Google Play" loading="lazy" decoding="async"><figcaption>Scan with your<br>Android phone</figcaption></figure></div><h2 id="frequently-asked-questions">Frequently asked&nbsp;questions</h2>
+<div class="faq faq--article"><details><summary><span class="q">Why is my trunk port not in <code class="nw">show vlan brief</code>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>The command lists only access ports, the ports that belong to one VLAN. A trunk carries many VLANs, so it appears in <code class="nw">show interfaces trunk</code> instead.</p></div></details><details><summary><span class="q">Where are the ports of a VLAN I deleted?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>They disappear from <code class="nw">show vlan brief</code>: no VLAN lists them. The ports keep their <code class="nw">switchport access vlan</code> setting, but with the VLAN missing they are inactive and traffic does not pass until you create the VLAN again or assign another one.</p></div></details><details><summary><span class="q">What are VLANs 1002 to 1005?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Reserved legacy VLANs for FDDI and Token Ring. They always exist and cannot be deleted; VLAN 1 can&#39;t be deleted either.</p></div></details><details><summary><span class="q">Why did a VLAN appear that I never created?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>On many switches, <code class="nw">switchport access vlan</code> with a number that doesn&#39;t exist creates the VLAN with the name <code class="nw">VLANxxxx</code> (for VLAN 40, <code class="nw">VLAN0040</code>) and prints a message. A typo in the VLAN number creates a new, empty VLAN.</p></div></details></div>
+      
+      <section class="related" aria-labelledby="rel-title">
+        <h2 id="rel-title">Read next</h2>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../../en/guides/vlans-and-trunks/"><span class="tagline">Guide · 14 min</span><h3>VLANs and Trunks: 802.1Q, Native VLAN,&nbsp;<span class="nw">Inter-VLAN</span></h3><p>VLANs and trunks explained: access vs trunk ports, the 802.1Q tag, native VLAN, DTP, <span class="nw">inter-VLAN</span> routing, Cisco IOS configuration and troubleshooting.</p></a><a class="card post-card lift" href="../../../en/commands/switchport-trunk-native-vlan/"><span class="tagline">Command · 5 min</span><h3>switchport trunk native vlan: When to Change&nbsp;It</h3><p>What switchport trunk native vlan does, when to change it, a full Cisco IOS example, how to verify it and what a native VLAN mismatch looks like.</p></a></div>
+      </section>
+    </article>
+  </div>
+</main>
+<script type="application/json" id="pt-data">{"lang":"en","n":2,"t":{"count":"0 of 2 answered · 0 correct","right":"Correct","wrong":"Not quite","explanation":"Remember","result":"You got 0 of 2 right (0%)."},"q":[{"id":"ien-m04-q029","type":"single","choose":1,"correct":["a"],"why":{"a":"Correct: the port is still in VLAN 1, so the PC&#39;s frames never reach VLAN 25.","b":"A normal PC sends untagged frames; its port should be an access port in the right VLAN.","c":"The gateway must be in the PC&#39;s own subnet, 10.2.25.0/24; the error is the port VLAN, not the PC.","d":"Other Sales PCs on SW3 work, so VLAN 25 already exists on the switch."},"explanation":"When a host has a correct IP configuration but cannot ping its default gateway, check the VLAN of its switch port. The line Access Mode VLAN in show interfaces switchport shows the VLAN the port really uses. Here it is VLAN 1 (default), so the port must be placed in VLAN 25."},{"id":"ien-m03-q026","type":"multi","choose":2,"correct":["a","b"],"why":{"a":"Correct: the switch announces the voice VLAN in its CDP messages, and the phone uses it.","b":"Correct: voice frames carry the voice VLAN ID and can also carry a CoS priority value.","c":"The native VLAN is a trunk concept; voice frames are tagged, so they are not native traffic.","d":"The switch separates voice from data by the 802.1Q tag, not by MAC address.","e":"The PC sends normal untagged frames and does not need to know its VLAN.","f":"The two VLANs stay separate broadcast domains, even on the same port."},"explanation":"A port with a data VLAN and a voice VLAN acts as an access port for the PC and carries tagged voice traffic for the phone. The switch tells the phone the voice VLAN through CDP, and the phone tags its voice frames, often with a CoS value for priority. The PC knows nothing about VLANs; its untagged frames go into the access VLAN."}]}</script>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="../../../en/"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36" loading="lazy"><span>Routerel</span></a>
+        <p>CCNA practice on your phone: questions with explanations, spaced repetition and exam simulations. In English and Romanian.</p>
+      </div>
+      <div><h2>The app</h2><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/#how-it-works">How it works</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="../../../en/guides/">CCNA guides</a></li><li><a href="../../../en/articles/">CCNA articles</a></li><li><a href="../../../en/commands/">Cisco IOS commands</a></li><li><a href="../../../en/ccna-practice-test/">Free practice test</a></li><li><a href="../../../en/tools/">Free tools</a></li><li><a href="../../../" hreflang="ro" lang="ro" data-set-lang="ro">Română</a></li></ul></div>
+      <div><h2>Legal & contact</h2><ul><li><a href="../../../en/privacy">Privacy policy</a></li><li><a href="../../../en/terms">Terms of use</a></li><li><a href="../../../en/delete-account">Delete your account</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      <p>Routerel is an independent app, not affiliated with, sponsored or endorsed by Cisco Systems, Inc. Cisco, CCNA and Cisco Networking Academy are trademarks of Cisco Systems, Inc.</p>
+      <p>© 2026 Routerel</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

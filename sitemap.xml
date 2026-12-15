@@ -64,6 +64,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/"/>
   </url>
   <url>
+    <loc>https://routerel.app/comenzi/crypto-key-generate-rsa/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/crypto-key-generate-rsa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/crypto-key-generate-rsa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/crypto-key-generate-rsa/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/comenzi/ip-access-group/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/ip-access-group/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/ip-access-group/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/ip-access-group/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/comenzi/ip-dhcp-pool/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/ip-dhcp-pool/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/ip-dhcp-pool/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/ip-dhcp-pool/"/>
+  </url>
+  <url>
     <loc>https://routerel.app/comenzi/ip-helper-address/</loc>
     <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/ip-helper-address/"/>
@@ -78,11 +99,102 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/ip-nat-inside-source/"/>
   </url>
   <url>
+    <loc>https://routerel.app/comenzi/ip-route/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/ip-route/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/ip-route/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/ip-route/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/comenzi/passive-interface/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/passive-interface/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/passive-interface/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/passive-interface/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/comenzi/show-cdp-neighbors/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-cdp-neighbors/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-cdp-neighbors/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-cdp-neighbors/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/comenzi/show-etherchannel-summary/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-etherchannel-summary/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-etherchannel-summary/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-etherchannel-summary/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/comenzi/show-interfaces-trunk/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-interfaces-trunk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-interfaces-trunk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-interfaces-trunk/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/comenzi/show-ip-interface-brief/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-ip-interface-brief/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-ip-interface-brief/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-ip-interface-brief/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/comenzi/show-ip-nat-translations/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-ip-nat-translations/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-ip-nat-translations/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-ip-nat-translations/"/>
+  </url>
+  <url>
     <loc>https://routerel.app/comenzi/show-ip-ospf-neighbor/</loc>
     <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-ip-ospf-neighbor/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-ip-ospf-neighbor/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-ip-ospf-neighbor/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/comenzi/show-ip-route/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-ip-route/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-ip-route/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-ip-route/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/comenzi/show-mac-address-table/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-mac-address-table/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-mac-address-table/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-mac-address-table/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/comenzi/show-running-config/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-running-config/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-running-config/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-running-config/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/comenzi/show-vlan-brief/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-vlan-brief/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-vlan-brief/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-vlan-brief/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/comenzi/spanning-tree-bpduguard-enable/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/spanning-tree-bpduguard-enable/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/spanning-tree-bpduguard-enable/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/spanning-tree-bpduguard-enable/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/comenzi/switchport-access-vlan/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/switchport-access-vlan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/switchport-access-vlan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/switchport-access-vlan/"/>
   </url>
   <url>
     <loc>https://routerel.app/comenzi/switchport-trunk-native-vlan/</loc>
@@ -169,6 +281,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/"/>
   </url>
   <url>
+    <loc>https://routerel.app/en/commands/crypto-key-generate-rsa/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/crypto-key-generate-rsa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/crypto-key-generate-rsa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/crypto-key-generate-rsa/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/en/commands/ip-access-group/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/ip-access-group/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/ip-access-group/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/ip-access-group/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/en/commands/ip-dhcp-pool/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/ip-dhcp-pool/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/ip-dhcp-pool/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/ip-dhcp-pool/"/>
+  </url>
+  <url>
     <loc>https://routerel.app/en/commands/ip-helper-address/</loc>
     <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/ip-helper-address/"/>
@@ -183,11 +316,102 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/ip-nat-inside-source/"/>
   </url>
   <url>
+    <loc>https://routerel.app/en/commands/ip-route/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/ip-route/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/ip-route/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/ip-route/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/en/commands/passive-interface/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/passive-interface/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/passive-interface/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/passive-interface/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/en/commands/show-cdp-neighbors/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-cdp-neighbors/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-cdp-neighbors/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-cdp-neighbors/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/en/commands/show-etherchannel-summary/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-etherchannel-summary/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-etherchannel-summary/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-etherchannel-summary/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/en/commands/show-interfaces-trunk/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-interfaces-trunk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-interfaces-trunk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-interfaces-trunk/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/en/commands/show-ip-interface-brief/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-ip-interface-brief/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-ip-interface-brief/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-ip-interface-brief/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/en/commands/show-ip-nat-translations/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-ip-nat-translations/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-ip-nat-translations/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-ip-nat-translations/"/>
+  </url>
+  <url>
     <loc>https://routerel.app/en/commands/show-ip-ospf-neighbor/</loc>
     <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-ip-ospf-neighbor/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-ip-ospf-neighbor/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-ip-ospf-neighbor/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/en/commands/show-ip-route/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-ip-route/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-ip-route/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-ip-route/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/en/commands/show-mac-address-table/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-mac-address-table/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-mac-address-table/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-mac-address-table/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/en/commands/show-running-config/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-running-config/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-running-config/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-running-config/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/en/commands/show-vlan-brief/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-vlan-brief/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-vlan-brief/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-vlan-brief/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/en/commands/spanning-tree-bpduguard-enable/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/spanning-tree-bpduguard-enable/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/spanning-tree-bpduguard-enable/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/spanning-tree-bpduguard-enable/"/>
+  </url>
+  <url>
+    <loc>https://routerel.app/en/commands/switchport-access-vlan/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/switchport-access-vlan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/switchport-access-vlan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/switchport-access-vlan/"/>
   </url>
   <url>
     <loc>https://routerel.app/en/commands/switchport-trunk-native-vlan/</loc>

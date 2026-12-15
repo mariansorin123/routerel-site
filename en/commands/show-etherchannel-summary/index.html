@@ -1,0 +1,234 @@
+<!doctype html>
+<!-- Pagină generată. Nu o edita de mână: vezi tools/site/ (npm run build:guides / npm run sync:tools / npm run build:legal). -->
+<html lang="en" class="play-soon has-promo" data-utm-medium="command" data-utm-campaign="show-etherchannel-summary-en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>show etherchannel summary: SU, P, D and s Flags Explained</title>
+  <meta name="description" content="How to read show etherchannel summary: the flags SU, SD, P, I and s, the Protocol column (LACP, PAgP or none), and what to check when a bundle won&#39;t form.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://routerel.app/en/commands/show-etherchannel-summary/">
+  <link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-etherchannel-summary/">
+  <link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-etherchannel-summary/">
+  <link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-etherchannel-summary/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../../assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Routerel">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:title" content="show etherchannel summary: SU, P, D and s Flags Explained">
+  <meta property="og:description" content="How to read show etherchannel summary: the flags SU, SD, P, I and s, the Protocol column (LACP, PAgP or none), and what to check when a bundle won&#39;t form.">
+  <meta property="og:url" content="https://routerel.app/en/commands/show-etherchannel-summary/">
+  <meta property="og:image" content="https://routerel.app/assets/og-en.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Routerel: the router chick mascot and the app name">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="show etherchannel summary: SU, P, D and s Flags Explained">
+  <meta name="twitter:description" content="How to read show etherchannel summary: the flags SU, SD, P, I and s, the Protocol column (LACP, PAgP or none), and what to check when a bundle won&#39;t form.">
+  <meta name="twitter:image" content="https://routerel.app/assets/og-en.png">
+  <script src="../../../assets/practice-test.js" defer></script>
+  <meta property="article:published_time" content="2026-12-11">
+  <meta property="article:modified_time" content="2026-12-11">
+  <meta name="routerel:updated" content="2026-12-11">
+  <link rel="preload" href="../../../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/roboto-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../style.css">
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("routerel-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}var u=navigator.userAgent||"";window.__promoLeft=function(){var r=new Date(Date.now()+72e5),n=Math.round((Date.UTC(2026,11,25)-Date.UTC(r.getUTCFullYear(),r.getUTCMonth(),r.getUTCDate()))/864e5),b="\u00A0";if(document.documentElement.lang==="ro")return n<=0?"Ultima zi":n===1?"Mai e 1"+b+"zi":"Mai sunt "+n+(n%100===0||n%100>=20?" de":"")+b+"zile";return n<=0?"Last day":n+b+"day"+(n===1?"":"s")+" left"};if(Date.now()>=Date.UTC(2026,11,25,21,59,59)||/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))d.classList.add("promo-off");setTimeout(function(){if(!window.__rtl)d.classList.remove("js")},4000)})(document.documentElement)</script>
+  <script src="../../../assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://routerel.app/en/commands/show-etherchannel-summary/#article","headline":"show etherchannel summary: SU, P, D and s Flags Explained","description":"How to read show etherchannel summary: the flags SU, SD, P, I and s, the Protocol column (LACP, PAgP or none), and what to check when a bundle won't form.","inLanguage":"en","datePublished":"2026-12-11","dateModified":"2026-12-11","keywords":"show etherchannel summary, EtherChannel SU P flags, Po1(SD), EtherChannel not bundling, LACP passive passive, Cisco IOS show commands","author":{"@type":"Organization","name":"Routerel","url":"https://routerel.app/"},"publisher":{"@type":"Organization","name":"Routerel","logo":{"@type":"ImageObject","url":"https://routerel.app/assets/icon-512.png"}},"image":"https://routerel.app/assets/og-en.png","mainEntityOfPage":"https://routerel.app/en/commands/show-etherchannel-summary/","isPartOf":{"@id":"https://routerel.app/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://routerel.app/en/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://routerel.app/en/commands/"},{"@type":"ListItem","position":3,"name":"show etherchannel summary: SU, P, D and s Flags Explained","item":"https://routerel.app/en/commands/show-etherchannel-summary/"}]},{"@type":"FAQPage","@id":"https://routerel.app/en/commands/show-etherchannel-summary/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What does Po1(SU) mean?","acceptedAnswer":{"@type":"Answer","text":"Po1 is the port-channel interface. S means it is a Layer 2 channel and U means it is in use. Together they are the healthy state of a bundle: SU."}},{"@type":"Question","name":"What does Po1(SD) mean?","acceptedAnswer":{"@type":"Answer","text":"S is again Layer 2, but D means the port-channel is down: no member port is bundled. Look at the flags of the member ports to see why."}},{"@type":"Question","name":"What is the difference between the P and I flags on a member port?","acceptedAnswer":{"@type":"Answer","text":"P means the port is in the port-channel and carries traffic. I means it is stand-alone: it works as an ordinary port because it didn't join the bundle, usually because the other end didn't negotiate."}},{"@type":"Question","name":"Why are two passive ends never bundled?","acceptedAnswer":{"@type":"Answer","text":"Passive (LACP) and auto (PAgP) only answer when the other side starts the negotiation. If both ends only wait, nobody sends the first message and the ports stay stand-alone."}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rtl-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#2f6bff"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<button type="button" class="promo-bar" data-promo-open aria-haspopup="dialog"><span class="promo-bar-main"><strong>−50%</strong><span class="promo-bar-mid"> first month with </span> <strong>CHRISTMAS50</strong></span><span class="promo-bar-days" data-promo-days></span><span class="promo-bar-cta"><span class="promo-bar-cta-t">See offer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span></button>
+<script>(function(s){var e=s.previousElementSibling&&s.previousElementSibling.querySelector("[data-promo-days]");if(e&&window.__promoLeft)e.textContent="· "+window.__promoLeft()})(document.currentScript)</script>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../../../en/" aria-label="Routerel home"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36"><span>Routerel</span></a>
+    <nav class="main-nav" aria-label="Main"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language"><a href="../../../comenzi/show-etherchannel-summary/" hreflang="ro" lang="ro" title="Română">RO</a><span aria-current="true" lang="en">EN</span></div>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+      <a class="btn btn--sm header-cta" data-play data-soon-href="../../../en/#pricing" href="../../../en/#pricing"><span data-when="live">Try free</span><span data-when="soon">See pricing</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Main" hidden>
+    <div class="container"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+  </nav>
+</header>
+<main id="main">
+  <div class="container section section--tight">
+    <article class="prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../../../en/commands/">Commands</a></li><li><span aria-current="page">show etherchannel summary: SU, P, D and s Flags Explained</span></li></ol></nav>
+      <p class="eyebrow">Cisco IOS command</p>
+      <h1><span class="cmd-h">show etherchannel summary:</span> SU, P, D and s flags&nbsp;explained</h1>
+      <div class="article-meta">
+        <span class="avatar"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><circle cx="23" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="24" cy="31.5" r="3" fill="#1a1d24"/><circle cx="41" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="42" cy="31.5" r="3" fill="#1a1d24"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg></span>
+        <span>The Routerel team</span><span aria-hidden="true">·</span>
+        <span>Updated: <time datetime="2026-12-11">December 11, 2026</time></span><span aria-hidden="true">·</span>
+        <span>5 min read</span>
+      </div>
+      <div class="ref-card ref-card--cmd"><p class="ref-label">Syntax</p><pre class="ref-code"><code><span class="nw">show</span> <span class="nw">etherchannel</span> <span class="nw">summary</span></code></pre><dl class="ref-meta"><div><dt>Mode</dt><dd>User or privileged EXEC (<code class="nw">SW1&gt;</code> or <code class="nw">SW1#</code>), on a switch</dd></div><div><dt>Does</dt><dd>Lists every <span class="nw">port-channel</span> with its state, its protocol and its member ports, each with its own flag</dd></div><div><dt>In Routerel</dt><dd>EtherChannel (CCNA 2 · IEN)</dd></div><div><dt>In the simulator</dt><dd>Yes, in the lab “Two cables, but only one works”</dd></div></dl></div>
+      <p class="lead">An EtherChannel binds several physical links between two switches into one logical link, so you get more bandwidth and Spanning Tree doesn&#39;t block the extra cables. <code class="nw">show etherchannel summary</code> is the command that tells you whether it worked: one line per <span class="nw">port-channel</span>, with the flag of the channel and of every member port.</p>
+      <nav class="toc toc--fold" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc-list"><span class="toc-toggle-t">Contents</span> <span class="toc-toggle-n">7 sections</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ol id="toc-list"><li><a href="#what-the-output-shows">What the output shows</a></li><li><a href="#full-example">Full example</a></li><li><a href="#when-it-doesn-t-form">When it doesn&#39;t form</a></li><li><a href="#the-flags-and-what-to-do">The flags and what to do</a></li><li><a href="#what-to-check">What to check</a></li><li><a href="#try-it-two-free-questions">Try it: two free questions</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ol></nav>
+<h2 id="what-the-output-shows">What the output&nbsp;shows</h2>
+<ul>
+<li><strong>Group</strong> is the number from <code class="nw"><span class="nw">channel-group</span></code> (here 1).</li>
+<li><strong><span class="nw">Port-channel</span></strong> is the logical interface (<code class="nw">Po1</code>), followed in brackets by its flags: the first says Layer 2 (<code class="nw">S</code>) or Layer 3 (<code class="nw">R</code>), the second says in use (<code class="nw">U</code>) or down (<code class="nw">D</code>).</li>
+<li><strong>Protocol</strong> is <code class="nw">LACP</code>, <code class="nw">PAgP</code> or <code class="nw">-</code> when the group was configured with <code class="nw">mode on</code>, with no negotiation.</li>
+<li><strong>Ports</strong> lists the member ports, each with its own flag: <code class="nw">P</code> bundled, <code class="nw">I</code> <span class="nw">stand-alone</span>, <code class="nw">s</code> suspended, <code class="nw">D</code> down, <code class="nw">w</code> waiting to be aggregated.</li>
+</ul>
+<p>The legend of flags is printed at the top, so you don&#39;t have to remember it.</p>
+<h2 id="full-example">Full example</h2>
+<p>SW1 and SW2 are joined by two Fast Ethernet cables, Fa0/1 and Fa0/2, bundled with LACP as <span class="nw">Port-channel</span> 1.</p>
+<figure class="topology"><div class="topology-frame"><svg class="topology-svg" xmlns="http://www.w3.org/2000/svg" viewBox="29.7 -38 160.6 376" width="161" height="376" style="--topo-w:161" role="img" aria-labelledby="topo-1-t topo-1-d"><title id="topo-1-t">Two cables between SW1 and SW2, bundled as Port-channel 1</title><desc id="topo-1-d">Devices: SW1; SW2. Links: SW1 Fa0/1-2 to SW2 Fa0/1-2 (Port-channel 1 (LACP)).</desc><line class="tl" x1="110" y1="0" x2="110" y2="300" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><g class="tk tk--net"><rect x="35.7" y="141" width="148.6" height="18" rx="6" fill="#f2f4f7" stroke="#cdd2da" stroke-width="1"/><text x="110" y="154" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">Port-channel 1 (LACP)</text></g><g class="tk"><rect x="81.9" y="81" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="94" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/1-2</text></g><g class="tk"><rect x="81.9" y="201" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="214" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/1-2</text></g><g class="tnode"><g transform="translate(110,0)"><rect x="-21" y="-10" width="42" height="20" rx="5" class="ti-br" fill="#2f6bff"/><path d="M-12 -3h22l-4 -3M12 3h-22l4 3" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="110" y="-21" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">SW1</text></g><g class="tnode"><g transform="translate(110,300)"><rect x="-21" y="-10" width="42" height="20" rx="5" class="ti-br" fill="#2f6bff"/><path d="M-12 -3h22l-4 -3M12 3h-22l4 3" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="110" y="327" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">SW2</text></g></svg></div><figcaption>Two cables between SW1 and SW2, bundled as <span class="nw"><span class="nw">Port-channel</span></span> 1</figcaption></figure>
+<p>On SW1, and the same on SW2:</p>
+<pre><code>SW1(config)# interface range fa0/1 - 2
+SW1(config-if-range)# channel-group 1 mode active
+SW1(config-if-range)# exit
+SW1(config)# interface port-channel 1
+SW1(config-if)# switchport mode trunk
+</code></pre>
+<p>When the bundle works, on SW1:</p>
+<pre><code>SW1# show etherchannel summary
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SU)           LACP   Fa0/1(P) Fa0/2(P)
+</code></pre>
+<p>(Newer IOS versions write <code>P - bundled in <span class="nw">port-channel</span></code> in the legend; the flag is the same.)</p>
+<ul>
+<li><strong><code class="nw">Po1(SU)</code></strong>: a Layer 2 channel, in use. This is the state you want.</li>
+<li><strong><code class="nw">LACP</code></strong>: the bundle was negotiated with LACP.</li>
+<li><strong><code class="nw">Fa0/1(P)</code> and <code class="nw">Fa0/2(P)</code></strong>: both ports are in the bundle and carry traffic.</li>
+</ul>
+<aside class="cta-inline" aria-label="Routerel on Google Play"><img src="../../../assets/icon-96.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><p><strong>Practice EtherChannel on your phone.</strong> 45+ questions with explanations and 2 troubleshooting labs in the network&nbsp;simulator.</p><a class="cta-inline-link" data-play data-soon-href="../../../en/" href="../../../en/"><span data-when="live">Get it on Google&nbsp;Play</span><span data-when="soon">Routerel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="cta-inline-ios">Android only for now.</p></aside>
+<h2 id="when-it-doesn-t-form">When it doesn&#39;t&nbsp;form</h2>
+<p>Now both ends use <code><span class="nw">channel-group</span> 1 mode passive</code>. Passive only answers; nobody starts the negotiation:</p>
+<pre><code>SW1# show etherchannel summary
+...
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SD)           LACP   Fa0/1(I) Fa0/2(I)
+</code></pre>
+<ul>
+<li><strong><code class="nw">Po1(SD)</code></strong>: the channel is down, no port is bundled.</li>
+<li><strong><code class="nw">Fa0/1(I)</code> and <code class="nw">Fa0/2(I)</code></strong>: the ports are <span class="nw">stand-alone</span>, each one works by itself as an ordinary port. With STP, one of the two cables ends up blocked, the symptom everyone notices first.</li>
+</ul>
+<h2 id="the-flags-and-what-to-do">The flags and what to&nbsp;do</h2>
+<div class="table-scroll"><p class="table-hint" aria-hidden="true">swipe<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p><div class="table-wrap" role="region" tabindex="0" aria-label="Table (scrolls sideways)"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>What it means and what to check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code class="nw">P</code></td>
+<td>The port is bundled. Nothing to do</td>
+</tr>
+<tr>
+<td><code class="nw">I</code></td>
+<td class="tw"><span class="nw">Stand-alone</span>: the other end didn&#39;t negotiate. Compare the modes at both ends</td>
+</tr>
+<tr>
+<td><code class="nw">s</code></td>
+<td class="tw">Suspended: the port&#39;s settings don&#39;t match the group. Compare speed, duplex, VLANs and trunk settings on all the ports</td>
+</tr>
+<tr>
+<td><code class="nw">D</code></td>
+<td class="tw">Down: the port or the cable is down. Check <code class="nw"><span class="nw">show</span> <span class="nw">ip</span> <span class="nw">interface</span> <span class="nw">brief</span></code> or <code class="nw"><span class="nw">show</span> <span class="nw">interfaces</span> <span class="nw">status</span></code></td>
+</tr>
+<tr>
+<td><code class="nw">w</code></td>
+<td class="tw">Waiting to be aggregated: the negotiation isn&#39;t finished</td>
+</tr>
+</tbody></table></div></div>
+<h2 id="what-to-check">What to&nbsp;check</h2>
+<ul>
+<li><strong>The modes don&#39;t fit.</strong> LACP wants <code class="nw">active</code> with <code class="nw">active</code> or <code class="nw">active</code> with <code class="nw">passive</code>. PAgP wants <code class="nw">desirable</code> with <code class="nw">desirable</code> or <code class="nw">desirable</code> with <code class="nw">auto</code>. Two passive ends, or two auto ends, never form a bundle. Neither does LACP at one end and PAgP at the other: the Protocol column shows the difference.</li>
+<li><strong>The ports don&#39;t match.</strong> All ports in a group need the same speed, duplex, switchport mode and VLAN settings; otherwise the port is suspended (<code class="nw">s</code>).</li>
+<li><strong>Settings on the wrong interface.</strong> Configure the logical <code class="nw">interface <span class="nw">port-channel</span> 1</code> for trunk and VLAN settings, and keep <code class="nw"><span class="nw">channel-group</span></code> on the physical ports.</li>
+<li><strong>Details of a channel.</strong> <code>show etherchannel <span class="nw">port-channel</span></code> and <code>show interfaces etherchannel</code> give more, and <code class="nw">show <span class="nw">spanning-tree</span></code> shows Po1 as one port.</li>
+</ul>
+<h2 id="try-it-two-free-questions">Try it: two free&nbsp;questions</h2>
+<p>Two questions from the free part of the Routerel app. Tap an answer to see why each option is right or wrong.</p>
+<div class="pt-inline"><noscript><p class="tool-noscript">The questions need JavaScript. Turn it on in your browser and reload the page.</p></noscript><p class="pt-progress" data-pt-progress aria-live="polite">0 of 2 answered · 0 correct</p><div class="pt-list" data-pt>
+      <article class="pt-q" id="pq1" data-q="0">
+        <p class="pt-num"><span>Question 1 of 2</span> <span class="pt-part">CCNA&nbsp;2&nbsp;·&nbsp;IEN</span></p>
+        <p class="pt-stem">Refer to the exhibit. Which statement describes how Po2 on ASW3 was configured?</p>
+        <div class="table-scroll pt-exhibit"><p class="table-hint" aria-hidden="true">swipe<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p><div class="table-wrap pt-code" role="region" tabindex="0" aria-label="Exhibit"><pre><code>ASW3# show etherchannel summary
+Flags:  D - down        P - bundled in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use
+
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+-----------------------------------------------
+2      Po2(SU)          -        Gi0/23(P)   Gi0/24(P)</code></pre></div></div>
+        <div class="pt-opts" role="group" aria-label="Question 1 of 2"><button type="button" class="pt-opt" data-opt="a" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">The members use <span class="nw">channel-group</span> 2 mode on, so no negotiation protocol runs</span></button><button type="button" class="pt-opt" data-opt="b" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">The members use LACP passive mode, which is not listed in the Protocol column</span></button><button type="button" class="pt-opt" data-opt="c" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Po2 is a routed channel, configured with no switchport</span></button><button type="button" class="pt-opt" data-opt="d" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">The members use PAgP auto mode and wait for the neighbor</span></button></div>
+        <div class="pt-feedback" aria-live="polite" hidden></div>
+      </article>
+      <article class="pt-q" id="pq2" data-q="1">
+        <p class="pt-num"><span>Question 2 of 2</span> <span class="pt-part">CCNA&nbsp;2&nbsp;·&nbsp;IEN</span></p>
+        <p class="pt-stem">A network designer cables four Gigabit Ethernet links between two distribution switches to get more bandwidth, but configures nothing else. With default settings, how many of those links will forward user traffic?</p>
+        <div class="pt-opts" role="group" aria-label="Question 2 of 2"><button type="button" class="pt-opt" data-opt="a" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">One, because STP blocks the other three redundant links</span></button><button type="button" class="pt-opt" data-opt="b" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">All four, because the switches balance the load automatically</span></button><button type="button" class="pt-opt" data-opt="c" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Two, because STP blocks only half of the parallel links</span></button><button type="button" class="pt-opt" data-opt="d" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">None, because the switches <span class="nw">err-disable</span> all parallel links</span></button></div>
+        <div class="pt-feedback" aria-live="polite" hidden></div>
+      </article>
+      </div></div><div class="cta-box cta-box--article cta-play has-qr"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><path d="M19 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M37 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle cx="15" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle cx="49" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg><div class="cta-main"><h3>Practice <code class="nw">show etherchannel summary</code> in the&nbsp;simulator</h3><p>2 troubleshooting labs in the Routerel network simulator, including one where two cables between two switches act as one only after you fix the LACP mode, plus 45+ questions on EtherChannel, each explained right after you&nbsp;answer.</p><div class="cta-get"><div class="cta-android"><a class="play" data-play data-soon-href="../../../en/" href="../../../en/"><svg viewBox="0 0 26 28" aria-hidden="true" focusable="false"><path d="M3 2.6v22.8c0 1.2 1.3 1.9 2.3 1.3l19.4-11.4c1-.6 1-2 0-2.6L5.3 1.3C4.3.7 3 1.4 3 2.6z" fill="url(#rtl-play)"/><path d="M3 2.6v22.8c0 .5.2.9.5 1.1L15 14 3.5 1.5c-.3.2-.5.6-.5 1.1z" fill="#fff" opacity=".18"/></svg><span><small data-when="live">Get it on</small><small data-when="soon">Coming soon to</small><strong>Google Play</strong></span></a><p class="cta-trial" data-when="live"><span class="nw">7-day</span> free trial for new&nbsp;subscribers</p></div><p class="cta-ios">Android only for now. The guides and free tools on this site work on your iPhone too.</p></div></div><figure class="cta-qr"><img src="../../../assets/qr/command-show-etherchannel-summary-en.svg" width="132" height="132" alt="QR code for Routerel on Google Play" loading="lazy" decoding="async"><figcaption>Scan with your<br>Android phone</figcaption></figure></div><h2 id="frequently-asked-questions">Frequently asked&nbsp;questions</h2>
+<div class="faq faq--article"><details><summary><span class="q">What does <code class="nw">Po1(SU)</code> mean?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Po1 is the <span class="nw">port-channel</span> interface. S means it is a Layer 2 channel and U means it is in use. Together they are the healthy state of a bundle: SU.</p></div></details><details><summary><span class="q">What does <code class="nw">Po1(SD)</code> mean?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>S is again Layer 2, but D means the <span class="nw">port-channel</span> is down: no member port is bundled. Look at the flags of the member ports to see why.</p></div></details><details><summary><span class="q">What is the difference between the P and I flags on a member port?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>P means the port is in the <span class="nw">port-channel</span> and carries traffic. I means it is <span class="nw">stand-alone</span>: it works as an ordinary port because it didn&#39;t join the bundle, usually because the other end didn&#39;t negotiate.</p></div></details><details><summary><span class="q">Why are two passive ends never bundled?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Passive (LACP) and auto (PAgP) only answer when the other side starts the negotiation. If both ends only wait, nobody sends the first message and the ports stay <span class="nw">stand-alone</span>.</p></div></details></div>
+      
+      <section class="related" aria-labelledby="rel-title">
+        <h2 id="rel-title">Read next</h2>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../../en/guides/vlans-and-trunks/"><span class="tagline">Guide · 14 min</span><h3>VLANs and Trunks: 802.1Q, Native VLAN,&nbsp;<span class="nw">Inter-VLAN</span></h3><p>VLANs and trunks explained: access vs trunk ports, the 802.1Q tag, native VLAN, DTP, <span class="nw">inter-VLAN</span> routing, Cisco IOS configuration and troubleshooting.</p></a><a class="card post-card lift" href="../../../en/commands/switchport-trunk-native-vlan/"><span class="tagline">Command · 5 min</span><h3>switchport trunk native vlan: When to Change&nbsp;It</h3><p>What switchport trunk native vlan does, when to change it, a full Cisco IOS example, how to verify it and what a native VLAN mismatch looks like.</p></a></div>
+      </section>
+    </article>
+  </div>
+</main>
+<script type="application/json" id="pt-data">{"lang":"en","n":2,"t":{"count":"0 of 2 answered · 0 correct","right":"Correct","wrong":"Not quite","explanation":"Remember","result":"You got 0 of 2 right (0%)."},"q":[{"id":"ien-m07-q033","type":"single","choose":1,"correct":["a"],"why":{"a":"Correct: a dash in the Protocol column means a static channel.","b":"Any LACP mode, active or passive, shows LACP in the Protocol column.","c":"S means Layer 2; a routed channel shows R.","d":"A PAgP channel would show PAgP in the Protocol column."},"explanation":"The Protocol column of show etherchannel summary shows LACP or PAgP when a negotiation protocol is used, and a dash when the members use mode on. A static channel can work perfectly (SU with members P), but the switches never exchange negotiation messages, so they cannot detect a miscabled or wrongly configured neighbor port."},{"id":"ien-m07-q001","type":"single","choose":1,"correct":["a"],"why":{"a":"Correct: STP keeps a single forwarding path between the two switches and blocks the rest to prevent a loop.","b":"Load sharing across parallel links happens only after they are bundled into an EtherChannel, which is not configured here.","c":"STP has no &#39;half&#39; rule; between two switches it leaves exactly one path forwarding.","d":"Parallel links are not \u003cspan class=\"nw\">err-disabled\u003c/span> by default; STP simply places the extra ports in a blocking state."},"explanation":"Spanning Tree Protocol is on by default and sees parallel links as a Layer 2 loop, so it blocks all but one. EtherChannel bundles the links into one logical port channel, so STP sees a single link and all members can carry traffic."}]}</script>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="../../../en/"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36" loading="lazy"><span>Routerel</span></a>
+        <p>CCNA practice on your phone: questions with explanations, spaced repetition and exam simulations. In English and Romanian.</p>
+      </div>
+      <div><h2>The app</h2><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/#how-it-works">How it works</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="../../../en/guides/">CCNA guides</a></li><li><a href="../../../en/articles/">CCNA articles</a></li><li><a href="../../../en/commands/">Cisco IOS commands</a></li><li><a href="../../../en/ccna-practice-test/">Free practice test</a></li><li><a href="../../../en/tools/">Free tools</a></li><li><a href="../../../" hreflang="ro" lang="ro" data-set-lang="ro">Română</a></li></ul></div>
+      <div><h2>Legal & contact</h2><ul><li><a href="../../../en/privacy">Privacy policy</a></li><li><a href="../../../en/terms">Terms of use</a></li><li><a href="../../../en/delete-account">Delete your account</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      <p>Routerel is an independent app, not affiliated with, sponsored or endorsed by Cisco Systems, Inc. Cisco, CCNA and Cisco Networking Academy are trademarks of Cisco Systems, Inc.</p>
+      <p>© 2026 Routerel</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

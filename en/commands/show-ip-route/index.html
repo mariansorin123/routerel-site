@@ -1,0 +1,251 @@
+<!doctype html>
+<!-- Pagină generată. Nu o edita de mână: vezi tools/site/ (npm run build:guides / npm run sync:tools / npm run build:legal). -->
+<html lang="en" class="play-soon has-promo" data-utm-medium="command" data-utm-campaign="show-ip-route-en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>show ip route: Codes, AD and Metric Explained | Routerel</title>
+  <meta name="description" content="How to read show ip route: the codes C, L, S and O, the [110/2] numbers, the gateway of last resort and what to check when a route is missing.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://routerel.app/en/commands/show-ip-route/">
+  <link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-ip-route/">
+  <link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-ip-route/">
+  <link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-ip-route/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../../assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Routerel">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:title" content="show ip route: Codes, AD and Metric Explained | Routerel">
+  <meta property="og:description" content="How to read show ip route: the codes C, L, S and O, the [110/2] numbers, the gateway of last resort and what to check when a route is missing.">
+  <meta property="og:url" content="https://routerel.app/en/commands/show-ip-route/">
+  <meta property="og:image" content="https://routerel.app/assets/og-en.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Routerel: the router chick mascot and the app name">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="show ip route: Codes, AD and Metric Explained | Routerel">
+  <meta name="twitter:description" content="How to read show ip route: the codes C, L, S and O, the [110/2] numbers, the gateway of last resort and what to check when a route is missing.">
+  <meta name="twitter:image" content="https://routerel.app/assets/og-en.png">
+  <script src="../../../assets/practice-test.js" defer></script>
+  <meta property="article:published_time" content="2026-12-11">
+  <meta property="article:modified_time" content="2026-12-11">
+  <meta name="routerel:updated" content="2026-12-11">
+  <link rel="preload" href="../../../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/roboto-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../style.css">
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("routerel-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}var u=navigator.userAgent||"";window.__promoLeft=function(){var r=new Date(Date.now()+72e5),n=Math.round((Date.UTC(2026,11,25)-Date.UTC(r.getUTCFullYear(),r.getUTCMonth(),r.getUTCDate()))/864e5),b="\u00A0";if(document.documentElement.lang==="ro")return n<=0?"Ultima zi":n===1?"Mai e 1"+b+"zi":"Mai sunt "+n+(n%100===0||n%100>=20?" de":"")+b+"zile";return n<=0?"Last day":n+b+"day"+(n===1?"":"s")+" left"};if(Date.now()>=Date.UTC(2026,11,25,21,59,59)||/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))d.classList.add("promo-off");setTimeout(function(){if(!window.__rtl)d.classList.remove("js")},4000)})(document.documentElement)</script>
+  <script src="../../../assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://routerel.app/en/commands/show-ip-route/#article","headline":"show ip route: Codes, AD and Metric Explained","description":"How to read show ip route: the codes C, L, S and O, the [110/2] numbers, the gateway of last resort and what to check when a route is missing.","inLanguage":"en","datePublished":"2026-12-11","dateModified":"2026-12-11","keywords":"show ip route, show ip route explained, Cisco routing table, administrative distance, gateway of last resort, O*E2 route, Cisco IOS show commands","author":{"@type":"Organization","name":"Routerel","url":"https://routerel.app/"},"publisher":{"@type":"Organization","name":"Routerel","logo":{"@type":"ImageObject","url":"https://routerel.app/assets/icon-512.png"}},"image":"https://routerel.app/assets/og-en.png","mainEntityOfPage":"https://routerel.app/en/commands/show-ip-route/","isPartOf":{"@id":"https://routerel.app/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://routerel.app/en/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://routerel.app/en/commands/"},{"@type":"ListItem","position":3,"name":"show ip route: Codes, AD and Metric Explained","item":"https://routerel.app/en/commands/show-ip-route/"}]},{"@type":"FAQPage","@id":"https://routerel.app/en/commands/show-ip-route/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What does the L code mean in show ip route?","acceptedAnswer":{"@type":"Answer","text":"L is a local route: a /32 host route for the address of one of the router's own interfaces. It makes the router recognize packets addressed to itself. It appears next to the C route of that interface."}},{"@type":"Question","name":"What do the two numbers in [110/2] mean?","acceptedAnswer":{"@type":"Answer","text":"The first is the administrative distance, which says how much the router trusts the source of the route (110 for OSPF). The second is the metric of the routing protocol (for OSPF, the cost). Lower is better for both."}},{"@type":"Question","name":"What is the gateway of last resort?","acceptedAnswer":{"@type":"Answer","text":"The next hop of the default route 0.0.0.0/0. The router uses it for every destination that has no more specific route. If it says 'not set', packets to unknown networks are dropped."}},{"@type":"Question","name":"Which route does the router choose when several match?","acceptedAnswer":{"@type":"Answer","text":"The one with the longest prefix, that is, the most specific. Only among routes with the same prefix does it compare administrative distance first and then metric."}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rtl-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#2f6bff"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<button type="button" class="promo-bar" data-promo-open aria-haspopup="dialog"><span class="promo-bar-main"><strong>−50%</strong><span class="promo-bar-mid"> first month with </span> <strong>CHRISTMAS50</strong></span><span class="promo-bar-days" data-promo-days></span><span class="promo-bar-cta"><span class="promo-bar-cta-t">See offer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span></button>
+<script>(function(s){var e=s.previousElementSibling&&s.previousElementSibling.querySelector("[data-promo-days]");if(e&&window.__promoLeft)e.textContent="· "+window.__promoLeft()})(document.currentScript)</script>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../../../en/" aria-label="Routerel home"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36"><span>Routerel</span></a>
+    <nav class="main-nav" aria-label="Main"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language"><a href="../../../comenzi/show-ip-route/" hreflang="ro" lang="ro" title="Română">RO</a><span aria-current="true" lang="en">EN</span></div>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+      <a class="btn btn--sm header-cta" data-play data-soon-href="../../../en/#pricing" href="../../../en/#pricing"><span data-when="live">Try free</span><span data-when="soon">See pricing</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Main" hidden>
+    <div class="container"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+  </nav>
+</header>
+<main id="main">
+  <div class="container section section--tight">
+    <article class="prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../../../en/commands/">Commands</a></li><li><span aria-current="page">show ip route: Codes, AD and Metric Explained</span></li></ol></nav>
+      <p class="eyebrow">Cisco IOS command</p>
+      <h1><span class="cmd-h">show ip route:</span> codes, AD and metric&nbsp;explained</h1>
+      <div class="article-meta">
+        <span class="avatar"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><circle cx="23" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="24" cy="31.5" r="3" fill="#1a1d24"/><circle cx="41" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="42" cy="31.5" r="3" fill="#1a1d24"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg></span>
+        <span>The Routerel team</span><span aria-hidden="true">·</span>
+        <span>Updated: <time datetime="2026-12-11">December 11, 2026</time></span><span aria-hidden="true">·</span>
+        <span>6 min read</span>
+      </div>
+      <div class="ref-card ref-card--cmd"><p class="ref-label">Syntax</p><pre class="ref-code"><code><span class="nw">show</span> <span class="nw">ip</span> <span class="nw">route</span> <span class="nw">[ospf</span> <span class="nw">|</span> <span class="nw">static</span> <span class="nw">|</span> <span class="nw">connected</span> <span class="nw">|</span> <span class="nw">ip-address]</span></code></pre><dl class="ref-meta"><div><dt>Mode</dt><dd>User or privileged EXEC (<code class="nw">R1&gt;</code> or <code class="nw">R1#</code>)</dd></div><div><dt>Does</dt><dd>Shows the IPv4 routing table: every network the router can reach, how it learned it and where it sends the packets</dd></div><div><dt>In Routerel</dt><dd>Routing concepts and static routing (CCNA 3 · CEN)</dd></div><div><dt>In the simulator</dt><dd>Yes, in the lab “The way out to the Internet is missing”</dd></div></dl></div>
+      <p class="lead"><code class="nw">show ip route</code> prints the routing table, the list the router checks for every packet it has to forward. When a ping fails between two networks, this is the second place to look, after the interface status: either the route is there and points the wrong way, or it isn&#39;t there at all.</p>
+      <nav class="toc toc--fold" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc-list"><span class="toc-toggle-t">Contents</span> <span class="toc-toggle-n">8 sections</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ol id="toc-list"><li><a href="#how-the-output-is-built">How the output is built</a></li><li><a href="#full-example">Full example</a></li><li><a href="#reading-one-line">Reading one line</a></li><li><a href="#the-administrative-distances-to-remember">The administrative distances to remember</a></li><li><a href="#which-route-is-used">Which route is used</a></li><li><a href="#a-route-is-missing-what-to-check">A route is missing: what to check</a></li><li><a href="#try-it-two-free-questions">Try it: two free questions</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ol></nav>
+<h2 id="how-the-output-is-built">How the output is&nbsp;built</h2>
+<ol>
+<li><strong>The codes at the top</strong> say how each route was learned: <code class="nw">C</code> connected, <code class="nw">L</code> local, <code class="nw">S</code> static, <code class="nw">O</code> OSPF, and so on.</li>
+<li><strong>Gateway of last resort</strong> is the default route, or <code class="nw">not set</code> if there is none.</li>
+<li><strong>One line per route.</strong> The default route, if there is one, comes first. The other routes are grouped by classful network, with a header line such as <code>10.0.0.0/8 is variably subnetted, 2 subnets, 2 masks</code>. When every route in a group has the same mask, the header says “is subnetted” and gives the mask once, and the lines under it don&#39;t repeat it.</li>
+</ol>
+<h2 id="full-example">Full example</h2>
+<p>R1 and R2 run OSPF over a /30 link. R2 plays the edge router: it has a default route and passes it to R1 with <code><span class="nw">default-information</span> originate</code>. In this lab R2&#39;s default route points to its Loopback0, because there is no ISP; in a real network it would point to the ISP.</p>
+<figure class="topology"><div class="topology-frame"><svg class="topology-svg" xmlns="http://www.w3.org/2000/svg" viewBox="59.4 -52 101.2 406" width="101" height="406" style="--topo-w:101" role="img" aria-labelledby="topo-1-t topo-1-d"><title id="topo-1-t">R1 learns the networks and the default route from R2 through OSPF</title><desc id="topo-1-d">Devices: R1, Lo0 1.1.1.1; R2, Lo0 2.2.2.2. Links: R1 G0/1 .1 to R2 G0/1 .2 (10.1.12.0/30).</desc><line class="tl" x1="110" y1="0" x2="110" y2="300" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><g class="tk tk--net"><rect x="65.4" y="141" width="89.2" height="18" rx="6" fill="#f2f4f7" stroke="#cdd2da" stroke-width="1"/><text x="110" y="154" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">10.1.12.0/30</text></g><g class="tk"><rect x="81.9" y="81" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="94" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/1 .1</text></g><g class="tk"><rect x="81.9" y="201" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="214" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/1 .2</text></g><g class="tnode"><g transform="translate(110,0)"><ellipse cx="0" cy="6" rx="18" ry="6" class="ti-dk" fill="#1f4fd1"/><rect x="-18" y="-4" width="36" height="10" class="ti-dk" fill="#1f4fd1"/><ellipse cx="0" cy="-4" rx="18" ry="6" class="ti-br" fill="#2f6bff"/><path d="M-8 -4h16M0 -8v8" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="110" y="-35" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">R1</text><text class="ta" x="110" y="-21" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">Lo0 1.1.1.1</text></g><g class="tnode"><g transform="translate(110,300)"><ellipse cx="0" cy="6" rx="18" ry="6" class="ti-dk" fill="#1f4fd1"/><rect x="-18" y="-4" width="36" height="10" class="ti-dk" fill="#1f4fd1"/><ellipse cx="0" cy="-4" rx="18" ry="6" class="ti-br" fill="#2f6bff"/><path d="M-8 -4h16M0 -8v8" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="110" y="329" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">R2</text><text class="ta" x="110" y="343" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">Lo0 2.2.2.2</text></g></svg></div><figcaption>R1 learns the networks and the default route from R2 through OSPF</figcaption></figure>
+<p>On R1 (R2 has the same commands with its own addresses and router ID):</p>
+<pre><code>R1(config)# interface g0/1
+R1(config-if)# ip address 10.1.12.1 255.255.255.252
+R1(config-if)# no shutdown
+R1(config-if)# interface loopback 0
+R1(config-if)# ip address 1.1.1.1 255.255.255.255
+R1(config-if)# exit
+R1(config)# router ospf 1
+R1(config-router)# router-id 1.1.1.1
+R1(config-router)# network 10.1.12.0 0.0.0.3 area 0
+R1(config-router)# network 1.1.1.1 0.0.0.0 area 0
+</code></pre>
+<p>On R2, in addition:</p>
+<pre><code>R2(config-router)# default-information originate
+R2(config-router)# exit
+R2(config)# ip route 0.0.0.0 0.0.0.0 loopback 0
+</code></pre>
+<p>The routing table of R1:</p>
+<pre><code>R1# show ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+
+Gateway of last resort is 10.1.12.2 to network 0.0.0.0
+
+O*E2  0.0.0.0/0 [110/1] via 10.1.12.2, 00:00:01, GigabitEthernet0/1
+      1.0.0.0/32 is subnetted, 1 subnets
+C        1.1.1.1 is directly connected, Loopback0
+      2.0.0.0/32 is subnetted, 1 subnets
+O        2.2.2.2 [110/2] via 10.1.12.2, 00:00:01, GigabitEthernet0/1
+      10.0.0.0/8 is variably subnetted, 2 subnets, 2 masks
+C        10.1.12.0/30 is directly connected, GigabitEthernet0/1
+L        10.1.12.1/32 is directly connected, GigabitEthernet0/1
+</code></pre>
+<aside class="cta-inline" aria-label="Routerel on Google Play"><img src="../../../assets/icon-96.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><p><strong>Practice routing on your phone.</strong> 90+ questions with explanations and 6 troubleshooting labs in the network&nbsp;simulator.</p><a class="cta-inline-link" data-play data-soon-href="../../../en/" href="../../../en/"><span data-when="live">Get it on Google&nbsp;Play</span><span data-when="soon">Routerel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="cta-inline-ios">Android only for now.</p></aside>
+<h2 id="reading-one-line">Reading one&nbsp;line</h2>
+<p>Take <code>O 2.2.2.2 [110/2] via 10.1.12.2, 00:00:01, GigabitEthernet0/1</code>:</p>
+<ul>
+<li><strong><code class="nw">O</code></strong> is the code: learned from OSPF.</li>
+<li><strong><code class="nw">2.2.2.2</code></strong> is the destination network. The prefix length, /32, is in the <code class="nw">2.0.0.0/32 is subnetted</code> header above it: IOS does not repeat it on the lines of a group that has a single mask. Under the header with two masks (<code class="nw">10.0.0.0/8</code>), each line carries its own mask.</li>
+<li><strong><code class="nw">110</code></strong> is the administrative distance, the trust in the source (OSPF is 110).</li>
+<li><strong><code class="nw">2</code></strong> is the metric of the protocol; for OSPF it is the cost.</li>
+<li><strong><code class="nw">via 10.1.12.2</code></strong> is the next hop, the neighbor that gets the packets.</li>
+<li><strong><code class="nw">00:00:01</code></strong> is how long ago the route was learned or last updated.</li>
+<li><strong><code class="nw">GigabitEthernet0/1</code></strong> is the interface the packets leave through.</li>
+</ul>
+<p>A <code class="nw">C</code> line has no next hop: the network is directly connected to that interface. The <code class="nw">L</code> line next to it is the router&#39;s own address, as a /32.</p>
+<p>The first route line, right after <code class="nw">Gateway of last resort</code>, is the default route: <code class="nw">O*E2 0.0.0.0/0</code>. <code class="nw">*</code> marks it as the candidate default, and <code class="nw">E2</code> means OSPF external type 2: it came from outside OSPF, and its metric (1 here) is the one set where it was injected, not increased by the cost of the links it crossed. It is why the gateway of last resort at the top is 10.1.12.2.</p>
+<h2 id="the-administrative-distances-to-remember">The administrative distances to&nbsp;remember</h2>
+<div class="table-scroll"><p class="table-hint" aria-hidden="true">swipe<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p><div class="table-wrap" role="region" tabindex="0" aria-label="Table (scrolls sideways)"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>AD</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Connected</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Static</td>
+<td>1</td>
+</tr>
+<tr>
+<td>EIGRP (internal)</td>
+<td>90</td>
+</tr>
+<tr>
+<td>OSPF</td>
+<td>110</td>
+</tr>
+<tr>
+<td>RIP</td>
+<td>120</td>
+</tr>
+</tbody></table></div></div>
+<h2 id="which-route-is-used">Which route is&nbsp;used</h2>
+<p>The router first looks for the <strong>longest prefix</strong> that contains the destination: /30 beats /16, and any specific route beats <code class="nw">0.0.0.0/0</code>. Administrative distance and metric only decide between routes with the <em>same</em> prefix. To see the choice for one destination, give <code class="nw">show ip route</code> an address. With a static route <code>ip route 172.16.0.0 255.255.0.0 10.0.12.2</code> on a router, asking for a host inside it gives:</p>
+<pre><code>R1# show ip route 172.16.5.9
+Routing entry for 172.16.0.0/16
+  Known via &quot;static&quot;, distance 1, metric 0
+  Routing Descriptor Blocks:
+  * 10.0.12.2
+      Route metric is 0, traffic share count is 1
+</code></pre>
+<p>For a destination with no matching route and no default route:</p>
+<pre><code>R1# show ip route 8.8.8.8
+% Network not in table
+</code></pre>
+<h2 id="a-route-is-missing-what-to-check">A route is missing: what to&nbsp;check</h2>
+<ul>
+<li><strong>A connected network isn&#39;t there.</strong> The interface is down or has no address; check <code class="nw">show ip interface brief</code>. A connected route appears only when the interface is up/up.</li>
+<li><strong>A static route isn&#39;t there.</strong> The next hop must be reachable through the routing table (usually through a connected network), and an exit interface that is down removes the route too.</li>
+<li><strong>An OSPF route isn&#39;t there.</strong> The neighbor isn&#39;t FULL, or no <code class="nw">network</code> statement matches the interface. Start with <code class="nw">show ip ospf neighbor</code>.</li>
+<li><strong>The route is there but traffic still fails.</strong> The other router needs a route back to your network. A ping needs the way there and the way back.</li>
+<li><strong><code>Gateway of last resort is not set</code>.</strong> There is no default route, so anything unknown is dropped.</li>
+</ul>
+<h2 id="try-it-two-free-questions">Try it: two free&nbsp;questions</h2>
+<p>Two questions from the free part of the Routerel app. Tap an answer to see why each option is right or wrong.</p>
+<div class="pt-inline"><noscript><p class="tool-noscript">The questions need JavaScript. Turn it on in your browser and reload the page.</p></noscript><p class="pt-progress" data-pt-progress aria-live="polite">0 of 2 answered · 0 correct</p><div class="pt-list" data-pt>
+      <article class="pt-q" id="pq1" data-q="0">
+        <p class="pt-num"><span>Question 1 of 2</span> <span class="pt-part">CCNA&nbsp;3&nbsp;·&nbsp;CEN</span></p>
+        <p class="pt-stem">Refer to the exhibit. R2 is the edge router toward the ISP, and R1 is an OSPF neighbor of R2 inside area 0. How does the default route appear in the routing table of R1?</p>
+        <div class="table-scroll pt-exhibit"><p class="table-hint" aria-hidden="true">swipe<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p><div class="table-wrap pt-code" role="region" tabindex="0" aria-label="Exhibit"><pre><code>R2# show running-config | section ip route|router ospf
+router ospf 1
+ router-id 10.0.0.2
+ passive-interface GigabitEthernet0/0/1
+ default-information originate
+ip route 0.0.0.0 0.0.0.0 203.0.113.17</code></pre></div></div>
+        <div class="pt-opts" role="group" aria-label="Question 1 of 2"><button type="button" class="pt-opt" data-opt="a" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">O*E2 0.0.0.0/0 [110/1] via R2</span></button><button type="button" class="pt-opt" data-opt="b" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">S* 0.0.0.0/0 [1/0] via R2</span></button><button type="button" class="pt-opt" data-opt="c" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">O*IA 0.0.0.0/0 [110/2] via R2</span></button><button type="button" class="pt-opt" data-opt="d" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">O 0.0.0.0/0 [110/2] via R2</span></button><button type="button" class="pt-opt" data-opt="e" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">R1 gets no default route, because the ISP interface on R2 does not run OSPF</span></button></div>
+        <div class="pt-feedback" aria-live="polite" hidden></div>
+      </article>
+      <article class="pt-q" id="pq2" data-q="1">
+        <p class="pt-num"><span>Question 2 of 2</span> <span class="pt-part">CCNA&nbsp;3&nbsp;·&nbsp;CEN</span></p>
+        <p class="pt-stem">Refer to the exhibit. The network 192.168.77.0/24 is missing from R1&#39;s routing table, although G0/0/1 is configured with 192.168.77.1/24 and is cabled to a working switch. What should the administrator do?</p>
+        <div class="table-scroll pt-exhibit"><p class="table-hint" aria-hidden="true">swipe<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p><div class="table-wrap pt-code" role="region" tabindex="0" aria-label="Exhibit"><pre><code>R1# show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0/0   10.12.0.1       YES manual up                    up
+GigabitEthernet0/0/1   192.168.77.1    YES manual administratively down down
+Serial0/1/0            unassigned      YES unset  administratively down down</code></pre></div></div>
+        <div class="pt-opts" role="group" aria-label="Question 2 of 2"><button type="button" class="pt-opt" data-opt="a" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Enter no shutdown in interface configuration mode for G0/0/1</span></button><button type="button" class="pt-opt" data-opt="b" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Configure a static route to 192.168.77.0/24 via G0/0/1</span></button><button type="button" class="pt-opt" data-opt="c" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Enter ip routing in global configuration mode</span></button><button type="button" class="pt-opt" data-opt="d" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Advertise 192.168.77.0/24 with a dynamic routing protocol</span></button><button type="button" class="pt-opt" data-opt="e" aria-pressed="false"><span class="pt-mark" aria-hidden="true"></span><span class="pt-text">Change the address to 192.168.77.0 so it matches the network</span></button></div>
+        <div class="pt-feedback" aria-live="polite" hidden></div>
+      </article>
+      </div></div><div class="cta-box cta-box--article cta-play has-qr"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><path d="M19 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M37 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle cx="15" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle cx="49" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg><div class="cta-main"><h3>Practice <code class="nw">show ip route</code> in the&nbsp;simulator</h3><p>6 troubleshooting labs in the Routerel network simulator, including one where PC1 can&#39;t reach a server on the Internet because R1&#39;s default route never makes it into the table, plus 90+ questions on routing and static routes, each explained right after you&nbsp;answer.</p><div class="cta-get"><div class="cta-android"><a class="play" data-play data-soon-href="../../../en/" href="../../../en/"><svg viewBox="0 0 26 28" aria-hidden="true" focusable="false"><path d="M3 2.6v22.8c0 1.2 1.3 1.9 2.3 1.3l19.4-11.4c1-.6 1-2 0-2.6L5.3 1.3C4.3.7 3 1.4 3 2.6z" fill="url(#rtl-play)"/><path d="M3 2.6v22.8c0 .5.2.9.5 1.1L15 14 3.5 1.5c-.3.2-.5.6-.5 1.1z" fill="#fff" opacity=".18"/></svg><span><small data-when="live">Get it on</small><small data-when="soon">Coming soon to</small><strong>Google Play</strong></span></a><p class="cta-trial" data-when="live"><span class="nw">7-day</span> free trial for new&nbsp;subscribers</p></div><p class="cta-ios">Android only for now. The guides and free tools on this site work on your iPhone too.</p></div></div><figure class="cta-qr"><img src="../../../assets/qr/command-show-ip-route-en.svg" width="132" height="132" alt="QR code for Routerel on Google Play" loading="lazy" decoding="async"><figcaption>Scan with your<br>Android phone</figcaption></figure></div><h2 id="frequently-asked-questions">Frequently asked&nbsp;questions</h2>
+<div class="faq faq--article"><details><summary><span class="q">What does the L code mean in <code class="nw">show ip route</code>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>L is a local route: a /32 host route for the address of one of the router&#39;s own interfaces. It makes the router recognize packets addressed to itself. It appears next to the C route of that interface.</p></div></details><details><summary><span class="q">What do the two numbers in [110/2] mean?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>The first is the administrative distance, which says how much the router trusts the source of the route (110 for OSPF). The second is the metric of the routing protocol (for OSPF, the cost). Lower is better for both.</p></div></details><details><summary><span class="q">What is the gateway of last resort?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>The next hop of the default route 0.0.0.0/0. The router uses it for every destination that has no more specific route. If it says &quot;not set&quot;, packets to unknown networks are dropped.</p></div></details><details><summary><span class="q">Which route does the router choose when several match?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>The one with the longest prefix, that is, the most specific. Only among routes with the same prefix does it compare administrative distance first and then metric.</p></div></details></div>
+      
+      <section class="related" aria-labelledby="rel-title">
+        <h2 id="rel-title">Read next</h2>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../../en/commands/ip-route/"><span class="tagline">Command · 6 min</span><h3>ip route: Static, Default and Floating Routes on&nbsp;Cisco</h3><p>How ip route works: next hop or exit interface, the default route, the floating static route with a higher distance, and why a route doesn&#39;t show up.</p></a><a class="card post-card lift" href="../../../en/commands/show-ip-ospf-neighbor/"><span class="tagline">Command · 5 min</span><h3>show ip ospf neighbor: States and Output&nbsp;Explained</h3><p>What every column of show ip ospf neighbor means, the states FULL, 2WAY and EXSTART, DR and BDR roles, and what to check when a neighbor is missing.</p></a></div>
+      </section>
+    </article>
+  </div>
+</main>
+<script type="application/json" id="pt-data">{"lang":"en","n":2,"t":{"count":"0 of 2 answered · 0 correct","right":"Correct","wrong":"Not quite","explanation":"Remember","result":"You got 0 of 2 right (0%)."},"q":[{"id":"cen-m04-q007","type":"single","choose":1,"correct":["a"],"why":{"a":"Correct: a default route sent by \u003cspan class=\"nw\">default-information\u003c/span> originate is an OSPF external type 2 route.","b":"The static route exists only on R2; R1 learns the default route through OSPF.","c":"IA marks routes from another OSPF area; this route comes from outside OSPF.","d":"A plain O marks an \u003cspan class=\"nw\">intra-area\u003c/span> network; a propagated default route is flagged as external and as a candidate default.","e":"OSPF does not need to run toward the ISP; \u003cspan class=\"nw\">default-information\u003c/span> originate advertises R2&#39;s static default route."},"explanation":"To propagate a default route, the edge router needs its own default route and the \u003cspan class=\"nw\">default-information\u003c/span> originate command under router ospf. The other OSPF routers learn it as an external route, shown as O*E2 with administrative distance 110. For E2 routes the metric stays at the advertised value, 1 by default, no matter how far away the edge router is."},{"id":"cen-m01-q030","type":"single","choose":1,"correct":["a"],"why":{"a":"Correct: the interface is shut down, so its connected route cannot be installed.","b":"A directly connected network needs no static route, and the interface would still be down.","c":"IPv4 routing is enabled by default on routers and does not bring an interface up.","d":"Routing protocols share routes with neighbors; they do not create a router&#39;s own connected routes.","e":"192.168.77.0 is the network address and cannot be assigned to an interface."},"explanation":"A router adds the C and L routes for an interface only when the interface has an address and is up/up. &quot;Administratively down&quot; means the interface is still shut down, which is the default state of router interfaces. After no shutdown, the connected and local routes appear automatically; no routing protocol or static route is needed for them."}]}</script>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="../../../en/"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36" loading="lazy"><span>Routerel</span></a>
+        <p>CCNA practice on your phone: questions with explanations, spaced repetition and exam simulations. In English and Romanian.</p>
+      </div>
+      <div><h2>The app</h2><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/#how-it-works">How it works</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="../../../en/guides/">CCNA guides</a></li><li><a href="../../../en/articles/">CCNA articles</a></li><li><a href="../../../en/commands/">Cisco IOS commands</a></li><li><a href="../../../en/ccna-practice-test/">Free practice test</a></li><li><a href="../../../en/tools/">Free tools</a></li><li><a href="../../../" hreflang="ro" lang="ro" data-set-lang="ro">Română</a></li></ul></div>
+      <div><h2>Legal & contact</h2><ul><li><a href="../../../en/privacy">Privacy policy</a></li><li><a href="../../../en/terms">Terms of use</a></li><li><a href="../../../en/delete-account">Delete your account</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      <p>Routerel is an independent app, not affiliated with, sponsored or endorsed by Cisco Systems, Inc. Cisco, CCNA and Cisco Networking Academy are trademarks of Cisco Systems, Inc.</p>
+      <p>© 2026 Routerel</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
