@@ -1,0 +1,174 @@
+<!doctype html>
+<!-- Pagină generată. Nu o edita de mână: vezi tools/site/ (npm run build:guides / npm run sync:tools / npm run build:legal). -->
+<html lang="en" class="play-soon has-promo" data-utm-medium="command" data-utm-campaign="router-id-en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>router-id: How OSPF Chooses and Sets the Router ID</title>
+  <meta name="description" content="What router-id does in OSPF: how the router ID is chosen, how to set it, why a change needs clear ip ospf process and what duplicate IDs do. IOS example.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://routerel.app/en/commands/router-id/">
+  <link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/router-id/">
+  <link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/router-id/">
+  <link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/router-id/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../../assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Routerel">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:title" content="router-id: How OSPF Chooses and Sets the Router ID">
+  <meta property="og:description" content="What router-id does in OSPF: how the router ID is chosen, how to set it, why a change needs clear ip ospf process and what duplicate IDs do. IOS example.">
+  <meta property="og:url" content="https://routerel.app/en/commands/router-id/">
+  <meta property="og:image" content="https://routerel.app/assets/og-en.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Routerel: the router chick mascot and the app name">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="router-id: How OSPF Chooses and Sets the Router ID">
+  <meta name="twitter:description" content="What router-id does in OSPF: how the router ID is chosen, how to set it, why a change needs clear ip ospf process and what duplicate IDs do. IOS example.">
+  <meta name="twitter:image" content="https://routerel.app/assets/og-en.png">
+  <meta property="article:published_time" content="2026-12-18">
+  <meta property="article:modified_time" content="2026-12-18">
+  <meta name="routerel:updated" content="2026-12-18">
+  <link rel="preload" href="../../../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/roboto-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../style.css">
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("routerel-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}var u=navigator.userAgent||"";window.__promoLeft=function(){var r=new Date(Date.now()+72e5),n=Math.round((Date.UTC(2026,11,25)-Date.UTC(r.getUTCFullYear(),r.getUTCMonth(),r.getUTCDate()))/864e5),b="\u00A0";if(document.documentElement.lang==="ro")return n<=0?"Ultima zi":n===1?"Mai e 1"+b+"zi":"Mai sunt "+n+(n%100===0||n%100>=20?" de":"")+b+"zile";return n<=0?"Last day":n+b+"day"+(n===1?"":"s")+" left"};if(Date.now()>=Date.UTC(2026,11,25,21,59,59)||/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))d.classList.add("promo-off");setTimeout(function(){if(!window.__rtl)d.classList.remove("js")},4000)})(document.documentElement)</script>
+  <script src="../../../assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://routerel.app/en/commands/router-id/#article","headline":"router-id: How OSPF Chooses and Sets the Router ID","description":"What router-id does in OSPF: how the router ID is chosen, how to set it, why a change needs clear ip ospf process and what duplicate IDs do. IOS example.","inLanguage":"en","datePublished":"2026-12-18","dateModified":"2026-12-18","keywords":"router-id, OSPF router ID, OSPF router-id command, clear ip ospf process, OSPF duplicate router ID, Cisco IOS OSPF commands","author":{"@type":"Organization","name":"Routerel","url":"https://routerel.app/"},"publisher":{"@type":"Organization","name":"Routerel","logo":{"@type":"ImageObject","url":"https://routerel.app/assets/icon-512.png"}},"image":"https://routerel.app/assets/og-en.png","mainEntityOfPage":"https://routerel.app/en/commands/router-id/","isPartOf":{"@id":"https://routerel.app/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://routerel.app/en/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://routerel.app/en/commands/"},{"@type":"ListItem","position":3,"name":"router-id: How OSPF Chooses and Sets the Router ID","item":"https://routerel.app/en/commands/router-id/"}]},{"@type":"FAQPage","@id":"https://routerel.app/en/commands/router-id/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How does a router choose its OSPF router ID?","acceptedAnswer":{"@type":"Answer","text":"In this order: the address set with router-id; otherwise the highest IP address of a loopback interface; otherwise the highest IP address of an active physical interface. The choice is made when the OSPF process starts."}},{"@type":"Question","name":"Why doesn't a new router-id take effect?","acceptedAnswer":{"@type":"Answer","text":"The router ID is read when the process starts, so on a process that already has neighbors, a change waits for a restart. IOS says it: use clear ip ospf process (or reload). A process with no neighbors yet applies the new ID at once. Clearing the process drops the neighbors for a moment."}},{"@type":"Question","name":"Does the router ID have to be a real address?","acceptedAnswer":{"@type":"Answer","text":"No. It has the format of an IPv4 address, but it doesn't have to exist on any interface. It only has to be unique among the OSPF routers. Many networks use the address of a loopback, so the ID is easy to recognize."}},{"@type":"Question","name":"What happens if two routers have the same router ID?","acceptedAnswer":{"@type":"Answer","text":"They don't become adjacent: each one ignores the Hellos of the other, and the routes behind them are missing. Set a different router-id on one of them and restart its OSPF process."}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rtl-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#2f6bff"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<button type="button" class="promo-bar" data-promo-open aria-haspopup="dialog"><span class="promo-bar-main"><strong>−50%</strong><span class="promo-bar-mid"> first month with </span> <strong>CHRISTMAS50</strong></span><span class="promo-bar-days" data-promo-days></span><span class="promo-bar-cta"><span class="promo-bar-cta-t">See offer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span></button>
+<script>(function(s){var e=s.previousElementSibling&&s.previousElementSibling.querySelector("[data-promo-days]");if(e&&window.__promoLeft)e.textContent="· "+window.__promoLeft()})(document.currentScript)</script>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../../../en/" aria-label="Routerel home"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36"><span>Routerel</span></a>
+    <nav class="main-nav" aria-label="Main"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language"><a href="../../../comenzi/router-id/" hreflang="ro" lang="ro" title="Română">RO</a><span aria-current="true" lang="en">EN</span></div>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+      <a class="btn btn--sm header-cta" data-play data-soon-href="../../../en/#pricing" href="../../../en/#pricing"><span data-when="live">Try free</span><span data-when="soon">See pricing</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Main" hidden>
+    <div class="container"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+  </nav>
+</header>
+<main id="main">
+  <div class="container section section--tight">
+    <article class="prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../../../en/commands/">Commands</a></li><li><span aria-current="page"><span class="nw">router-id</span>: How OSPF Chooses and Sets the Router ID</span></li></ol></nav>
+      <p class="eyebrow">Cisco IOS command</p>
+      <h1><span class="cmd-h"><span class="nw">router-id</span>:</span> how OSPF chooses and sets the router&nbsp;ID</h1>
+      <div class="article-meta">
+        <span class="avatar"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><circle cx="23" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="24" cy="31.5" r="3" fill="#1a1d24"/><circle cx="41" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="42" cy="31.5" r="3" fill="#1a1d24"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg></span>
+        <span>The Routerel team</span><span aria-hidden="true">·</span>
+        <span>Updated: <time datetime="2026-12-18">December 18, 2026</time></span><span aria-hidden="true">·</span>
+        <span>5 min read</span>
+      </div>
+      <div class="ref-card ref-card--cmd"><p class="ref-label">Syntax</p><pre class="ref-code"><code><span class="nw">router-id</span> <span class="nw">ip-address</span></code></pre><dl class="ref-meta"><div><dt>Mode</dt><dd>Router configuration (<code class="nw">R1(<span class="nw">config-router</span>)#</code>), under <code class="nw">router ospf</code></dd></div><div><dt>Does</dt><dd>Sets the router ID that identifies this router in OSPF. Without it, IOS picks one from the interfaces</dd></div><div><dt>In Routerel</dt><dd>OSPF (CCNA 3 · CEN)</dd></div><div><dt>In the simulator</dt><dd>Yes, in the lab “OSPF: the new router won&#39;t join”</dd></div></dl></div>
+      <p class="lead">Every OSPF router has a <strong>router ID</strong>, a <span class="nw">32-bit</span> number written like an IPv4 address (<code class="nw">1.1.1.1</code>). It is how the other routers recognize this one in neighbor tables and in the database. <code class="nw"><span class="nw">router-id</span></code> sets it by hand, and it is worth doing, because the automatic choice depends on the interfaces.</p>
+      <nav class="toc toc--fold" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc-list"><span class="toc-toggle-t">Contents</span> <span class="toc-toggle-n">7 sections</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ol id="toc-list"><li><a href="#how-the-router-id-is-chosen">How the router ID is chosen</a></li><li><a href="#full-example">Full example</a></li><li><a href="#changing-the-router-id-of-a-running-router">Changing the router ID of a running router</a></li><li><a href="#the-trap-the-same-id-on-two-routers">The trap: the same ID on two routers</a></li><li><a href="#what-to-check">What to check</a></li><li><a href="#try-it-in-the-simulator">Try it in the simulator</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ol></nav>
+<h2 id="how-the-router-id-is-chosen">How the router ID is&nbsp;chosen</h2>
+<ol>
+<li><strong>The <code class="nw"><span class="nw">router-id</span></code> command</strong>, if there is one.</li>
+<li>Otherwise, the <strong>highest IP address on a loopback interface</strong>.</li>
+<li>Otherwise, the <strong>highest IP address on an active physical interface</strong>.</li>
+</ol>
+<p>The choice happens <strong>when the OSPF process starts</strong>. After that the ID doesn&#39;t change by itself, even if you add a loopback with a higher address. The router ID doesn&#39;t have to be a real address on the router; it only has to be <strong>unique</strong> among the OSPF routers.</p>
+<p>Without <code class="nw"><span class="nw">router-id</span></code>, the ID depends on what is configured when the router starts, and a loopback added later can leave you with a router that has a different ID after the next reload. Setting it by hand removes the guess.</p>
+<h2 id="full-example">Full example</h2>
+<p>R1 and R2 are connected and run OSPF in area 0. Each has a loopback with its own ID as address.</p>
+<figure class="topology"><div class="topology-frame"><svg class="topology-svg" xmlns="http://www.w3.org/2000/svg" viewBox="59.4 -52 101.2 326" width="101" height="326" style="--topo-w:101" role="img" aria-labelledby="topo-1-t topo-1-d"><title id="topo-1-t">R1 and R2 in area 0, each with its own router ID</title><desc id="topo-1-d">Devices: R1, ID 1.1.1.1; R2, ID 2.2.2.2. Links: R1 G0/0 .1 to R2 G0/0 .2 (10.0.12.0/30).</desc><line class="tl" x1="110" y1="0" x2="110" y2="220" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><g class="tk tk--net"><rect x="65.4" y="101" width="89.2" height="18" rx="6" fill="#f2f4f7" stroke="#cdd2da" stroke-width="1"/><text x="110" y="114" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">10.0.12.0/30</text></g><g class="tk"><rect x="81.9" y="57" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="70" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/0 .1</text></g><g class="tk"><rect x="81.9" y="145" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="158" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/0 .2</text></g><g class="tnode"><g transform="translate(110,0)"><ellipse cx="0" cy="6" rx="18" ry="6" class="ti-dk" fill="#1f4fd1"/><rect x="-18" y="-4" width="36" height="10" class="ti-dk" fill="#1f4fd1"/><ellipse cx="0" cy="-4" rx="18" ry="6" class="ti-br" fill="#2f6bff"/><path d="M-8 -4h16M0 -8v8" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="110" y="-35" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">R1</text><text class="ta" x="110" y="-21" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">ID 1.1.1.1</text></g><g class="tnode"><g transform="translate(110,220)"><ellipse cx="0" cy="6" rx="18" ry="6" class="ti-dk" fill="#1f4fd1"/><rect x="-18" y="-4" width="36" height="10" class="ti-dk" fill="#1f4fd1"/><ellipse cx="0" cy="-4" rx="18" ry="6" class="ti-br" fill="#2f6bff"/><path d="M-8 -4h16M0 -8v8" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="110" y="249" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">R2</text><text class="ta" x="110" y="263" text-anchor="middle" font-size="11.5" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">ID 2.2.2.2</text></g></svg></div><figcaption>R1 and R2 in area 0, each with its own router ID</figcaption></figure>
+<p>On R1:</p>
+<pre><code>R1(config)# interface loopback 0
+R1(config-if)# ip address 1.1.1.1 255.255.255.255
+R1(config-if)# exit
+R1(config)# router ospf 1
+R1(config-router)# router-id 1.1.1.1
+R1(config-router)# network 10.0.12.0 0.0.0.3 area 0
+R1(config-router)# network 1.1.1.1 0.0.0.0 area 0
+</code></pre>
+<p>On R2 the same, with <code class="nw">2.2.2.2</code>. To verify, the first line of <code class="nw">show ip ospf</code> (excerpt):</p>
+<pre><code>R1# show ip ospf
+ Routing Process &quot;ospf 1&quot; with ID 1.1.1.1
+...
+</code></pre>
+<p>And the neighbor table shows the ID of the other router in the first column (see <a href="../show-ip-ospf-neighbor/">show ip ospf neighbor</a>):</p>
+<pre><code>R1# show ip ospf neighbor
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2           1   FULL/DR         00:00:39    10.0.12.2       GigabitEthernet0/0
+</code></pre>
+<aside class="cta-inline" aria-label="Routerel on Google Play"><img src="../../../assets/icon-96.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><p><strong>Practice OSPF on your phone.</strong> 90+ questions with explanations and 5 troubleshooting labs in the network&nbsp;simulator.</p><a class="cta-inline-link" data-play data-soon-href="../../../en/" href="../../../en/"><span data-when="live">Get it on Google&nbsp;Play</span><span data-when="soon">Routerel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="cta-inline-ios">Android only for now.</p></aside>
+<h2 id="changing-the-router-id-of-a-running-router">Changing the router ID of a running&nbsp;router</h2>
+<p>The ID is read when the process starts. If the process has <strong>no neighbors yet</strong>, a new <code class="nw"><span class="nw">router-id</span></code> applies at once. On a process that <strong>already has neighbors</strong>, as R1 does here with R2, the new ID is stored but not used yet. IOS says it:</p>
+<pre><code>R1(config)# router ospf 1
+R1(config-router)# router-id 11.11.11.11
+% OSPF: Reload or use &quot;clear ip ospf process&quot; command, for this to take effect
+</code></pre>
+<p>Until you restart the process, <code class="nw">show ip ospf</code> still prints the old ID. To apply it:</p>
+<pre><code>R1# clear ip ospf process
+Reset ALL OSPF processes? [no]: yes
+</code></pre>
+<p>Now <code class="nw">show ip ospf</code> says <code class="nw">with ID 11.11.11.11</code>.</p>
+<p><strong>Both ends see it.</strong> On R1 the neighbors disappear while the process restarts, so routing through R1 stops for a few seconds. On R2 the neighbor appears again under the new ID:</p>
+<pre><code>R2# show ip ospf neighbor
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+11.11.11.11       1   FULL/BDR        00:00:39    10.0.12.1       GigabitEthernet0/0
+</code></pre>
+<p>Do it in a maintenance window, and never in the middle of the day on a router that carries traffic.</p>
+<h2 id="the-trap-the-same-id-on-two-routers">The trap: the same ID on two&nbsp;routers</h2>
+<p>Cisco&#39;s OSPF troubleshooting guide says that routers with the same router ID ignore each other&#39;s Hellos and don&#39;t become adjacent. This is typical for a <strong>router copied from another one&#39;s configuration</strong> (the <code class="nw"><span class="nw">router-id</span></code> line comes along) or for two routers whose loopbacks have the same address. The symptoms:</p>
+<ul>
+<li><strong>R2 has no neighbor</strong> on a link that is up, with matching area, timers and network commands.</li>
+<li>The routes behind the new router are missing everywhere.</li>
+</ul>
+<p>The way to see it is <code class="nw">show ip ospf</code> on both routers: the first line shows the same ID. The fix is a different <code class="nw"><span class="nw">router-id</span></code> on one of them, followed by <code class="nw">clear ip ospf process</code>.</p>
+<h2 id="what-to-check">What to&nbsp;check</h2>
+<ul>
+<li><strong>No neighbor, although everything else matches.</strong> <code class="nw">show ip ospf</code> on both routers: are the IDs different?</li>
+<li><strong>A new <span class="nw">router-id</span> doesn&#39;t show up.</strong> The process has neighbors and you didn&#39;t restart it. Use <code class="nw">clear ip ospf process</code>.</li>
+<li><strong>The ID is not the one you expected.</strong> It was chosen from an interface when the process started. Set <code class="nw"><span class="nw">router-id</span></code> and restart.</li>
+</ul>
+<h2 id="try-it-in-the-simulator">Try it in the&nbsp;simulator</h2>
+<p><code class="nw"><span class="nw">router-id</span></code> and <code class="nw">clear ip ospf process</code> are in the simulator, including the message above and the confirmation question. One difference: with two routers on the same ID, the simulator shows no neighbor and prints no log message, while a real router also logs the problem.</p>
+<div class="cta-box cta-box--article cta-play has-qr"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><path d="M19 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M37 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle cx="15" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle cx="49" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg><div class="cta-main"><h3>Practice <code class="nw"><span class="nw">router-id</span></code> in the&nbsp;simulator</h3><p>5 troubleshooting labs in the Routerel network simulator, including one where a new router can&#39;t join OSPF because its router ID is already taken, plus 90+ questions on OSPF, each explained right after you&nbsp;answer.</p><div class="cta-get"><div class="cta-android"><a class="play" data-play data-soon-href="../../../en/" href="../../../en/"><svg viewBox="0 0 26 28" aria-hidden="true" focusable="false"><path d="M3 2.6v22.8c0 1.2 1.3 1.9 2.3 1.3l19.4-11.4c1-.6 1-2 0-2.6L5.3 1.3C4.3.7 3 1.4 3 2.6z" fill="url(#rtl-play)"/><path d="M3 2.6v22.8c0 .5.2.9.5 1.1L15 14 3.5 1.5c-.3.2-.5.6-.5 1.1z" fill="#fff" opacity=".18"/></svg><span><small data-when="live">Get it on</small><small data-when="soon">Coming soon to</small><strong>Google Play</strong></span></a><p class="cta-trial" data-when="live"><span class="nw">7-day</span> free trial for new&nbsp;subscribers</p></div><p class="cta-ios">Android only for now. The guides and free tools on this site work on your iPhone too.</p></div></div><figure class="cta-qr"><img src="../../../assets/qr/command-router-id-en.svg" width="132" height="132" alt="QR code for Routerel on Google Play" loading="lazy" decoding="async"><figcaption>Scan with your<br>Android phone</figcaption></figure></div><p>Read the whole topic in the <a href="../../guides/ospf-explained/">OSPF guide</a>.</p>
+<h2 id="frequently-asked-questions">Frequently asked&nbsp;questions</h2>
+<div class="faq faq--article"><details><summary><span class="q">How does a router choose its OSPF router ID?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>In this order: the address set with <code class="nw"><span class="nw">router-id</span></code>; otherwise the highest IP address of a loopback interface; otherwise the highest IP address of an active physical interface. The choice is made when the OSPF process starts.</p></div></details><details><summary><span class="q">Why doesn&#39;t a new <code class="nw"><span class="nw">router-id</span></code> take effect?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>The router ID is read when the process starts, so on a process that already has neighbors, a change waits for a restart. IOS says it: use <code class="nw">clear ip ospf process</code> (or reload). A process with no neighbors yet applies the new ID at once. Clearing the process drops the neighbors for a moment.</p></div></details><details><summary><span class="q">Does the router ID have to be a real address?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>No. It has the format of an IPv4 address, but it doesn&#39;t have to exist on any interface. It only has to be unique among the OSPF routers. Many networks use the address of a loopback, so the ID is easy to recognize.</p></div></details><details><summary><span class="q">What happens if two routers have the same router ID?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>They don&#39;t become adjacent: each one ignores the Hellos of the other, and the routes behind them are missing. Set a different <code class="nw"><span class="nw">router-id</span></code> on one of them and restart its OSPF process.</p></div></details></div>
+      
+      <section class="related" aria-labelledby="rel-title">
+        <h2 id="rel-title">Read next</h2>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../../en/commands/show-ip-ospf-neighbor/"><span class="tagline">Command · 5 min</span><h3>show ip ospf neighbor: States and Output&nbsp;Explained</h3><p>What every column of show ip ospf neighbor means, the states FULL, 2WAY and EXSTART, DR and BDR roles, and what to check when a neighbor is missing.</p></a><a class="card post-card lift" href="../../../en/guides/ospf-explained/"><span class="tagline">Guide · 16 min</span><h3>OSPF Explained: <span class="nw">Single-Area</span> OSPFv2 Configuration&nbsp;(2026)</h3><p><span class="nw">Single-area</span> OSPF explained: router ID, neighbor states, DR/BDR election, cost, network and ip ospf configuration, show commands and troubleshooting.</p></a></div>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="../../../en/"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36" loading="lazy"><span>Routerel</span></a>
+        <p>CCNA practice on your phone: questions with explanations, spaced repetition and exam simulations. In English and Romanian.</p>
+      </div>
+      <div><h2>The app</h2><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/#how-it-works">How it works</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="../../../en/guides/">CCNA guides</a></li><li><a href="../../../en/articles/">CCNA articles</a></li><li><a href="../../../en/commands/">Cisco IOS commands</a></li><li><a href="../../../en/ccna-practice-test/">Free practice test</a></li><li><a href="../../../en/tools/">Free tools</a></li><li><a href="../../../" hreflang="ro" lang="ro" data-set-lang="ro">Română</a></li></ul></div>
+      <div><h2>Legal & contact</h2><ul><li><a href="../../../en/privacy">Privacy policy</a></li><li><a href="../../../en/terms">Terms of use</a></li><li><a href="../../../en/delete-account">Delete your account</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      <p>Routerel is an independent app, not affiliated with, sponsored or endorsed by Cisco Systems, Inc. Cisco, CCNA and Cisco Networking Academy are trademarks of Cisco Systems, Inc.</p>
+      <p>© 2026 Routerel</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

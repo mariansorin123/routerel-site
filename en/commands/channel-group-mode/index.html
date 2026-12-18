@@ -1,0 +1,221 @@
+<!doctype html>
+<!-- Pagină generată. Nu o edita de mână: vezi tools/site/ (npm run build:guides / npm run sync:tools / npm run build:legal). -->
+<html lang="en" class="play-soon has-promo" data-utm-medium="command" data-utm-campaign="channel-group-mode-en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>channel-group mode: active, passive, desirable, auto, on</title>
+  <meta name="description" content="What channel-group mode does in an EtherChannel: LACP active and passive, PAgP desirable and auto, and on. Which pairs form a bundle, with an IOS example.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://routerel.app/en/commands/channel-group-mode/">
+  <link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/channel-group-mode/">
+  <link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/channel-group-mode/">
+  <link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/channel-group-mode/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../../assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Routerel">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:title" content="channel-group mode: active, passive, desirable, auto, on">
+  <meta property="og:description" content="What channel-group mode does in an EtherChannel: LACP active and passive, PAgP desirable and auto, and on. Which pairs form a bundle, with an IOS example.">
+  <meta property="og:url" content="https://routerel.app/en/commands/channel-group-mode/">
+  <meta property="og:image" content="https://routerel.app/assets/og-en.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Routerel: the router chick mascot and the app name">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="channel-group mode: active, passive, desirable, auto, on">
+  <meta name="twitter:description" content="What channel-group mode does in an EtherChannel: LACP active and passive, PAgP desirable and auto, and on. Which pairs form a bundle, with an IOS example.">
+  <meta name="twitter:image" content="https://routerel.app/assets/og-en.png">
+  <meta property="article:published_time" content="2026-12-18">
+  <meta property="article:modified_time" content="2026-12-18">
+  <meta name="routerel:updated" content="2026-12-18">
+  <link rel="preload" href="../../../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/roboto-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../style.css">
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("routerel-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}var u=navigator.userAgent||"";window.__promoLeft=function(){var r=new Date(Date.now()+72e5),n=Math.round((Date.UTC(2026,11,25)-Date.UTC(r.getUTCFullYear(),r.getUTCMonth(),r.getUTCDate()))/864e5),b="\u00A0";if(document.documentElement.lang==="ro")return n<=0?"Ultima zi":n===1?"Mai e 1"+b+"zi":"Mai sunt "+n+(n%100===0||n%100>=20?" de":"")+b+"zile";return n<=0?"Last day":n+b+"day"+(n===1?"":"s")+" left"};if(Date.now()>=Date.UTC(2026,11,25,21,59,59)||/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))d.classList.add("promo-off");setTimeout(function(){if(!window.__rtl)d.classList.remove("js")},4000)})(document.documentElement)</script>
+  <script src="../../../assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://routerel.app/en/commands/channel-group-mode/#article","headline":"channel-group mode: active, passive, desirable, auto, on","description":"What channel-group mode does in an EtherChannel: LACP active and passive, PAgP desirable and auto, and on. Which pairs form a bundle, with an IOS example.","inLanguage":"en","datePublished":"2026-12-18","dateModified":"2026-12-18","keywords":"channel-group mode, EtherChannel modes, LACP active passive, PAgP desirable auto, EtherChannel mode on, EtherChannel not forming, Cisco IOS interface commands","author":{"@type":"Organization","name":"Routerel","url":"https://routerel.app/"},"publisher":{"@type":"Organization","name":"Routerel","logo":{"@type":"ImageObject","url":"https://routerel.app/assets/icon-512.png"}},"image":"https://routerel.app/assets/og-en.png","mainEntityOfPage":"https://routerel.app/en/commands/channel-group-mode/","isPartOf":{"@id":"https://routerel.app/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://routerel.app/en/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://routerel.app/en/commands/"},{"@type":"ListItem","position":3,"name":"channel-group mode: active, passive, desirable, auto, on","item":"https://routerel.app/en/commands/channel-group-mode/"}]},{"@type":"FAQPage","@id":"https://routerel.app/en/commands/channel-group-mode/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What is the difference between active and passive?","acceptedAnswer":{"@type":"Answer","text":"Both use LACP, the open standard. A port in active mode starts the negotiation by sending LACP packets; a port in passive mode only answers them. The bundle forms if at least one end is active."}},{"@type":"Question","name":"What is the difference between desirable and auto?","acceptedAnswer":{"@type":"Answer","text":"Both use PAgP, the Cisco protocol. With desirable, the port starts the negotiation; auto only answers. The bundle forms if at least one end is desirable."}},{"@type":"Question","name":"Can I use LACP at one end and PAgP at the other?","acceptedAnswer":{"@type":"Answer","text":"No. The two protocols don't understand each other, so the ports stay stand-alone. Pick one protocol for both ends; LACP is the safer choice because every vendor supports it."}},{"@type":"Question","name":"When do I use mode on?","acceptedAnswer":{"@type":"Answer","text":"Rarely. It forces the ports into the bundle with no negotiation and no check on the other end, and it works only against another port in mode on. A wrong cable or a wrong setting at the other end isn't detected."}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rtl-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#2f6bff"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<button type="button" class="promo-bar" data-promo-open aria-haspopup="dialog"><span class="promo-bar-main"><strong>−50%</strong><span class="promo-bar-mid"> first month with </span> <strong>CHRISTMAS50</strong></span><span class="promo-bar-days" data-promo-days></span><span class="promo-bar-cta"><span class="promo-bar-cta-t">See offer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span></button>
+<script>(function(s){var e=s.previousElementSibling&&s.previousElementSibling.querySelector("[data-promo-days]");if(e&&window.__promoLeft)e.textContent="· "+window.__promoLeft()})(document.currentScript)</script>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../../../en/" aria-label="Routerel home"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36"><span>Routerel</span></a>
+    <nav class="main-nav" aria-label="Main"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language"><a href="../../../comenzi/channel-group-mode/" hreflang="ro" lang="ro" title="Română">RO</a><span aria-current="true" lang="en">EN</span></div>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+      <a class="btn btn--sm header-cta" data-play data-soon-href="../../../en/#pricing" href="../../../en/#pricing"><span data-when="live">Try free</span><span data-when="soon">See pricing</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Main" hidden>
+    <div class="container"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+  </nav>
+</header>
+<main id="main">
+  <div class="container section section--tight">
+    <article class="prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../../../en/commands/">Commands</a></li><li><span aria-current="page"><span class="nw">channel-group</span> mode: active, passive, desirable, auto, on</span></li></ol></nav>
+      <p class="eyebrow">Cisco IOS command</p>
+      <h1><span class="cmd-h"><span class="nw">channel-group</span> mode:</span> active, passive, desirable, auto or&nbsp;on</h1>
+      <div class="article-meta">
+        <span class="avatar"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><circle cx="23" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="24" cy="31.5" r="3" fill="#1a1d24"/><circle cx="41" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="42" cy="31.5" r="3" fill="#1a1d24"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg></span>
+        <span>The Routerel team</span><span aria-hidden="true">·</span>
+        <span>Updated: <time datetime="2026-12-18">December 18, 2026</time></span><span aria-hidden="true">·</span>
+        <span>5 min read</span>
+      </div>
+      <div class="ref-card ref-card--cmd"><p class="ref-label">Syntax</p><pre class="ref-code"><code><span class="nw">channel-group</span> <span class="nw">number</span> <span class="nw">mode</span> <span class="nw">active</span> <span class="nw">|</span> <span class="nw">passive</span> <span class="nw">|</span> <span class="nw">desirable</span> <span class="nw">|</span> <span class="nw">auto</span> <span class="nw">|</span> <span class="nw">on</span></code></pre><dl class="ref-meta"><div><dt>Mode</dt><dd>Interface configuration (<code class="nw">SW1(<span class="nw">config-if</span>)#</code>), on each physical port of the bundle, at both ends of the link</dd></div><div><dt>Does</dt><dd>Puts the port in a channel group and chooses how it negotiates the bundle: LACP, PAgP or no negotiation at all</dd></div><div><dt>In Routerel</dt><dd>EtherChannel (CCNA 2 · IEN)</dd></div><div><dt>In the simulator</dt><dd>Yes, in the lab “<span class="nw">Port-channel</span> 1 won&#39;t form”</dd></div></dl></div>
+      <p class="lead">An EtherChannel binds several cables between two switches into one logical link. <code class="nw"><span class="nw">channel-group</span></code> puts a physical port in the bundle, and its <strong>mode</strong> decides how the two switches agree to form it: with LACP, with PAgP, or without asking.</p>
+      <nav class="toc toc--fold" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc-list"><span class="toc-toggle-t">Contents</span> <span class="toc-toggle-n">8 sections</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ol id="toc-list"><li><a href="#the-five-modes">The five modes</a></li><li><a href="#full-example">Full example</a></li><li><a href="#how-to-verify-it">How to verify it</a></li><li><a href="#what-it-looks-like-when-the-modes-don-t-fit">What it looks like when the modes don&#39;t fit</a></li><li><a href="#traps">Traps</a></li><li><a href="#what-to-check">What to check</a></li><li><a href="#try-it-in-the-simulator">Try it in the simulator</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ol></nav>
+<h2 id="the-five-modes">The five&nbsp;modes</h2>
+<ul>
+<li><strong><code class="nw">active</code></strong> (LACP, the open standard) starts the negotiation.</li>
+<li><strong><code class="nw">passive</code></strong> (LACP) waits and only answers.</li>
+<li><strong><code class="nw">desirable</code></strong> (PAgP, the Cisco protocol) starts the negotiation.</li>
+<li><strong><code class="nw">auto</code></strong> (PAgP) waits and only answers.</li>
+<li><strong><code class="nw">on</code></strong> (no protocol) forces the port into the bundle without negotiating.</li>
+</ul>
+<p>Which combinations of modes at the two ends form a bundle:</p>
+<div class="table-scroll"><p class="table-hint" aria-hidden="true">swipe<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p><div class="table-wrap" role="region" tabindex="0" aria-label="Table (scrolls sideways)"><table>
+<thead>
+<tr>
+<th>Modes at the two ends</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code class="nw">active</code> +&nbsp;<code class="nw">active</code></td>
+<td>Bundle</td>
+</tr>
+<tr>
+<td><code class="nw">active</code> +&nbsp;<code class="nw">passive</code></td>
+<td>Bundle</td>
+</tr>
+<tr>
+<td><code class="nw">desirable</code> +&nbsp;<code class="nw">desirable</code></td>
+<td>Bundle</td>
+</tr>
+<tr>
+<td><code class="nw">desirable</code> +&nbsp;<code class="nw">auto</code></td>
+<td>Bundle</td>
+</tr>
+<tr>
+<td><code class="nw">on</code> +&nbsp;<code class="nw">on</code></td>
+<td>Bundle, no negotiation</td>
+</tr>
+<tr>
+<td><code class="nw">passive</code> +&nbsp;<code class="nw">passive</code></td>
+<td><strong>No bundle</strong>: nobody starts</td>
+</tr>
+<tr>
+<td><code class="nw">auto</code> +&nbsp;<code class="nw">auto</code></td>
+<td><strong>No bundle</strong>: nobody starts</td>
+</tr>
+<tr>
+<td>LACP +&nbsp;PAgP</td>
+<td><strong>No bundle</strong>: different protocols</td>
+</tr>
+<tr>
+<td><code class="nw">on</code> +&nbsp;another mode</td>
+<td><strong>No bundle</strong></td>
+</tr>
+</tbody></table></div></div>
+<p>Use LACP (<code class="nw">active</code> at both ends, or <code class="nw">active</code> with <code class="nw">passive</code>) unless you have a reason not to: every vendor supports it, and PAgP works only between Cisco devices.</p>
+<h2 id="full-example">Full example</h2>
+<p>SW1 and SW2 are joined by two cables, Fa0/1 and Fa0/2, bundled with LACP as <span class="nw">Port-channel</span> 1 and used as a trunk.</p>
+<figure class="topology"><div class="topology-frame"><svg class="topology-svg" xmlns="http://www.w3.org/2000/svg" viewBox="29.7 -38 160.6 376" width="161" height="376" style="--topo-w:161" role="img" aria-labelledby="topo-1-t topo-1-d"><title id="topo-1-t">Two cables between SW1 and SW2, bundled as Port-channel 1</title><desc id="topo-1-d">Devices: SW1; SW2. Links: SW1 Fa0/1-2 to SW2 Fa0/1-2 (Port-channel 1 (LACP)).</desc><line class="tl" x1="110" y1="0" x2="110" y2="300" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><g class="tk tk--net"><rect x="35.7" y="141" width="148.6" height="18" rx="6" fill="#f2f4f7" stroke="#cdd2da" stroke-width="1"/><text x="110" y="154" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">Port-channel 1 (LACP)</text></g><g class="tk"><rect x="81.9" y="81" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="94" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/1-2</text></g><g class="tk"><rect x="81.9" y="201" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="214" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">Fa0/1-2</text></g><g class="tnode"><g transform="translate(110,0)"><rect x="-21" y="-10" width="42" height="20" rx="5" class="ti-br" fill="#2f6bff"/><path d="M-12 -3h22l-4 -3M12 3h-22l4 3" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="110" y="-21" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">SW1</text></g><g class="tnode"><g transform="translate(110,300)"><rect x="-21" y="-10" width="42" height="20" rx="5" class="ti-br" fill="#2f6bff"/><path d="M-12 -3h22l-4 -3M12 3h-22l4 3" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="110" y="327" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">SW2</text></g></svg></div><figcaption>Two cables between SW1 and SW2, bundled as <span class="nw"><span class="nw">Port-channel</span></span> 1</figcaption></figure>
+<p>On SW1 (<code class="nw">active</code> at both ends works too; here SW2 uses <code class="nw">passive</code>):</p>
+<pre><code>SW1(config)# interface range fa0/1 - 2
+SW1(config-if-range)# channel-group 1 mode active
+SW1(config-if-range)# exit
+SW1(config)# interface port-channel 1
+SW1(config-if)# switchport mode trunk
+</code></pre>
+<p>On SW2:</p>
+<pre><code>SW2(config)# interface range fa0/1 - 2
+SW2(config-if-range)# channel-group 1 mode passive
+SW2(config-if-range)# exit
+SW2(config)# interface port-channel 1
+SW2(config-if)# switchport mode trunk
+</code></pre>
+<p><code class="nw"><span class="nw">channel-group</span> 1</code> creates <code class="nw"><span class="nw">Port-channel</span> 1</code> by itself. The trunk settings go on that logical interface; IOS copies them to the member ports.</p>
+<aside class="cta-inline" aria-label="Routerel on Google Play"><img src="../../../assets/icon-96.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><p><strong>Practice EtherChannel on your phone.</strong> 45+ questions with explanations and 2 troubleshooting labs in the network&nbsp;simulator.</p><a class="cta-inline-link" data-play data-soon-href="../../../en/" href="../../../en/"><span data-when="live">Get it on Google&nbsp;Play</span><span data-when="soon">Routerel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="cta-inline-ios">Android only for now.</p></aside>
+<h2 id="how-to-verify-it">How to verify&nbsp;it</h2>
+<p>On either switch (excerpt):</p>
+<pre><code>SW2# show etherchannel summary
+...
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SU)           LACP   Fa0/1(P) Fa0/2(P)
+</code></pre>
+<ul>
+<li><strong><code class="nw">Po1(SU)</code></strong>: a Layer 2 channel, in use.</li>
+<li><strong><code class="nw">LACP</code></strong>: both ends negotiated with LACP. With <code class="nw">desirable</code> or <code class="nw">auto</code> the column says <code class="nw">PAgP</code>, and with <code class="nw">on</code> it shows <code class="nw">-</code>.</li>
+<li><strong><code class="nw">(P)</code></strong> on both ports: they are in the bundle. All the flags are in <a href="../show-etherchannel-summary/">show etherchannel summary</a>.</li>
+</ul>
+<h2 id="what-it-looks-like-when-the-modes-don-t-fit">What it looks like when the modes don&#39;t&nbsp;fit</h2>
+<p>If both ends are <code class="nw">passive</code>, nobody sends the first LACP packet:</p>
+<pre><code>SW1# show etherchannel summary
+...
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SD)           LACP   Fa0/1(I) Fa0/2(I)
+</code></pre>
+<p>The channel is down (<code class="nw">SD</code>) and both ports are <span class="nw">stand-alone</span> (<code class="nw">I</code>): each one works alone, and Spanning Tree blocks one of the cables. The same picture appears with <code class="nw">auto</code> at both ends, only the Protocol column says <code class="nw">PAgP</code>. With LACP at one end and PAgP at the other, you see <code class="nw">LACP</code> on one switch and <code class="nw">PAgP</code> on the other, and <code class="nw">I</code> on every port.</p>
+<h2 id="traps">Traps</h2>
+<p><strong>One command on both ends, with matching modes.</strong> You see the effect (<code class="nw">I</code> ports) but not the cause: the Protocol column shows only this switch&#39;s protocol, and neither end&#39;s mode (<code class="nw">active</code> or <code class="nw">passive</code>) appears in it. Run <code class="nw">show etherchannel summary</code> at both ends and compare.</p>
+<p><strong>Mixing protocols on the same group.</strong> Once a <span class="nw">port-channel</span> is created with LACP modes, a port with <code class="nw">desirable</code> is rejected, and the other way around. Remove the ports from the group first with <code class="nw">no <span class="nw">channel-group</span></code>.</p>
+<p><strong><code class="nw">mode on</code> hides mistakes.</strong> Without negotiation, the switch doesn&#39;t check that the other end is really an EtherChannel, so a wrong cable or a forgotten setting isn&#39;t caught. A real switch puts its <code class="nw">on</code> ports in the bundle by force, which can create a loop if the other end is not bundled the same way.</p>
+<p><strong>Different ports.</strong> All the ports in a group need the same speed, duplex, VLAN and trunk settings. A port that differs is suspended (<code class="nw">s</code>).</p>
+<h2 id="what-to-check">What to&nbsp;check</h2>
+<ul>
+<li><strong><code class="nw">Po1(SD)</code> and ports with <code class="nw">I</code>.</strong> Compare the modes at the two ends: two passive ends or two auto ends never form a bundle.</li>
+<li><strong><code class="nw">LACP</code> on one switch and <code class="nw">PAgP</code> on the other.</strong> Change one end so both use the same protocol.</li>
+<li><strong>A port with <code class="nw">s</code>.</strong> Compare speed, duplex and trunk settings with the other ports in the group.</li>
+<li><strong>The bundle is up but a VLAN doesn&#39;t cross.</strong> The trunk settings are on <code class="nw">interface <span class="nw">port-channel</span> 1</code>; check them with <a href="../show-interfaces-trunk/">show interfaces trunk</a>.</li>
+</ul>
+<h2 id="try-it-in-the-simulator">Try it in the&nbsp;simulator</h2>
+<p>The simulator has all five modes and the <code class="nw">show etherchannel summary</code> flags. One difference: an <code class="nw">on</code> end next to an LACP end shows both sides down, while a real switch forces its <code class="nw">on</code> ports into the bundle without asking.</p>
+<div class="cta-box cta-box--article cta-play has-qr"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><path d="M19 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M37 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle cx="15" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle cx="49" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg><div class="cta-main"><h3>Practice <code class="nw"><span class="nw">channel-group</span> mode</code> in the&nbsp;simulator</h3><p>2 troubleshooting labs in the Routerel network simulator, including one where <span class="nw">Port-channel</span> 1 won&#39;t form because the two switches use different protocols, plus 45+ questions on EtherChannel, each explained right after you&nbsp;answer.</p><div class="cta-get"><div class="cta-android"><a class="play" data-play data-soon-href="../../../en/" href="../../../en/"><svg viewBox="0 0 26 28" aria-hidden="true" focusable="false"><path d="M3 2.6v22.8c0 1.2 1.3 1.9 2.3 1.3l19.4-11.4c1-.6 1-2 0-2.6L5.3 1.3C4.3.7 3 1.4 3 2.6z" fill="url(#rtl-play)"/><path d="M3 2.6v22.8c0 .5.2.9.5 1.1L15 14 3.5 1.5c-.3.2-.5.6-.5 1.1z" fill="#fff" opacity=".18"/></svg><span><small data-when="live">Get it on</small><small data-when="soon">Coming soon to</small><strong>Google Play</strong></span></a><p class="cta-trial" data-when="live"><span class="nw">7-day</span> free trial for new&nbsp;subscribers</p></div><p class="cta-ios">Android only for now. The guides and free tools on this site work on your iPhone too.</p></div></div><figure class="cta-qr"><img src="../../../assets/qr/command-channel-group-mode-en.svg" width="132" height="132" alt="QR code for Routerel on Google Play" loading="lazy" decoding="async"><figcaption>Scan with your<br>Android phone</figcaption></figure></div><h2 id="frequently-asked-questions">Frequently asked&nbsp;questions</h2>
+<div class="faq faq--article"><details><summary><span class="q">What is the difference between <code class="nw">active</code> and <code class="nw">passive</code>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Both use LACP, the open standard. A port in <code class="nw">active</code> mode starts the negotiation by sending LACP packets; a port in <code class="nw">passive</code> mode only answers them. The bundle forms if at least one end is <code class="nw">active</code>.</p></div></details><details><summary><span class="q">What is the difference between <code class="nw">desirable</code> and <code class="nw">auto</code>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Both use PAgP, the Cisco protocol. With <code class="nw">desirable</code>, the port starts the negotiation; <code class="nw">auto</code> only answers. The bundle forms if at least one end is <code class="nw">desirable</code>.</p></div></details><details><summary><span class="q">Can I use LACP at one end and PAgP at the other?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>No. The two protocols don&#39;t understand each other, so the ports stay <span class="nw">stand-alone</span>. Pick one protocol for both ends; LACP is the safer choice because every vendor supports it.</p></div></details><details><summary><span class="q">When do I use <code class="nw">mode on</code>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Rarely. It forces the ports into the bundle with no negotiation and no check on the other end, and it works only against another port in <code class="nw">mode on</code>. A wrong cable or a wrong setting at the other end isn&#39;t detected.</p></div></details></div>
+      
+      <section class="related" aria-labelledby="rel-title">
+        <h2 id="rel-title">Read next</h2>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../../en/commands/show-etherchannel-summary/"><span class="tagline">Command · 5 min</span><h3>show etherchannel summary: SU, P, D and s Flags&nbsp;Explained</h3><p>How to read show etherchannel summary: the flags SU, SD, P, I and s, the Protocol column (LACP, PAgP or none), and what to check when a bundle won&#39;t form.</p></a><a class="card post-card lift" href="../../../en/guides/vlans-and-trunks/"><span class="tagline">Guide · 14 min</span><h3>VLANs and Trunks: 802.1Q, Native VLAN,&nbsp;<span class="nw">Inter-VLAN</span></h3><p>VLANs and trunks explained: access vs trunk ports, the 802.1Q tag, native VLAN, DTP, <span class="nw">inter-VLAN</span> routing, Cisco IOS configuration and troubleshooting.</p></a></div>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="../../../en/"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36" loading="lazy"><span>Routerel</span></a>
+        <p>CCNA practice on your phone: questions with explanations, spaced repetition and exam simulations. In English and Romanian.</p>
+      </div>
+      <div><h2>The app</h2><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/#how-it-works">How it works</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="../../../en/guides/">CCNA guides</a></li><li><a href="../../../en/articles/">CCNA articles</a></li><li><a href="../../../en/commands/">Cisco IOS commands</a></li><li><a href="../../../en/ccna-practice-test/">Free practice test</a></li><li><a href="../../../en/tools/">Free tools</a></li><li><a href="../../../" hreflang="ro" lang="ro" data-set-lang="ro">Română</a></li></ul></div>
+      <div><h2>Legal & contact</h2><ul><li><a href="../../../en/privacy">Privacy policy</a></li><li><a href="../../../en/terms">Terms of use</a></li><li><a href="../../../en/delete-account">Delete your account</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      <p>Routerel is an independent app, not affiliated with, sponsored or endorsed by Cisco Systems, Inc. Cisco, CCNA and Cisco Networking Academy are trademarks of Cisco Systems, Inc.</p>
+      <p>© 2026 Routerel</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<!-- Pagină generată. Nu o edita de mână: vezi tools/site/ (npm run build:guides / npm run sync:tools / npm run build:legal). -->
+<html lang="en" class="play-soon has-promo" data-utm-medium="command" data-utm-campaign="enable-secret-en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>enable secret: Protect Privileged EXEC Mode | Routerel</title>
+  <meta name="description" content="What enable secret does on Cisco IOS: a hashed password for privileged EXEC mode. enable secret vs enable password, how to check it and why type 5 is weak.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://routerel.app/en/commands/enable-secret/">
+  <link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/enable-secret/">
+  <link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/enable-secret/">
+  <link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/enable-secret/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../../assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Routerel">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:title" content="enable secret: Protect Privileged EXEC Mode | Routerel">
+  <meta property="og:description" content="What enable secret does on Cisco IOS: a hashed password for privileged EXEC mode. enable secret vs enable password, how to check it and why type 5 is weak.">
+  <meta property="og:url" content="https://routerel.app/en/commands/enable-secret/">
+  <meta property="og:image" content="https://routerel.app/assets/og-en.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Routerel: the router chick mascot and the app name">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="enable secret: Protect Privileged EXEC Mode | Routerel">
+  <meta name="twitter:description" content="What enable secret does on Cisco IOS: a hashed password for privileged EXEC mode. enable secret vs enable password, how to check it and why type 5 is weak.">
+  <meta name="twitter:image" content="https://routerel.app/assets/og-en.png">
+  <meta property="article:published_time" content="2026-12-18">
+  <meta property="article:modified_time" content="2026-12-18">
+  <meta name="routerel:updated" content="2026-12-18">
+  <link rel="preload" href="../../../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/roboto-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../style.css">
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("routerel-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}var u=navigator.userAgent||"";window.__promoLeft=function(){var r=new Date(Date.now()+72e5),n=Math.round((Date.UTC(2026,11,25)-Date.UTC(r.getUTCFullYear(),r.getUTCMonth(),r.getUTCDate()))/864e5),b="\u00A0";if(document.documentElement.lang==="ro")return n<=0?"Ultima zi":n===1?"Mai e 1"+b+"zi":"Mai sunt "+n+(n%100===0||n%100>=20?" de":"")+b+"zile";return n<=0?"Last day":n+b+"day"+(n===1?"":"s")+" left"};if(Date.now()>=Date.UTC(2026,11,25,21,59,59)||/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))d.classList.add("promo-off");setTimeout(function(){if(!window.__rtl)d.classList.remove("js")},4000)})(document.documentElement)</script>
+  <script src="../../../assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://routerel.app/en/commands/enable-secret/#article","headline":"enable secret: Protect Privileged EXEC Mode","description":"What enable secret does on Cisco IOS: a hashed password for privileged EXEC mode. enable secret vs enable password, how to check it and why type 5 is weak.","inLanguage":"en","datePublished":"2026-12-18","dateModified":"2026-12-18","keywords":"enable secret, enable secret vs enable password, Cisco privileged EXEC password, enable secret type 5, Cisco IOS password hash, Cisco IOS security commands","author":{"@type":"Organization","name":"Routerel","url":"https://routerel.app/"},"publisher":{"@type":"Organization","name":"Routerel","logo":{"@type":"ImageObject","url":"https://routerel.app/assets/icon-512.png"}},"image":"https://routerel.app/assets/og-en.png","mainEntityOfPage":"https://routerel.app/en/commands/enable-secret/","isPartOf":{"@id":"https://routerel.app/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://routerel.app/en/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://routerel.app/en/commands/"},{"@type":"ListItem","position":3,"name":"enable secret: Protect Privileged EXEC Mode","item":"https://routerel.app/en/commands/enable-secret/"}]},{"@type":"FAQPage","@id":"https://routerel.app/en/commands/enable-secret/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What is the difference between enable secret and enable password?","acceptedAnswer":{"@type":"Answer","text":"enable secret stores a hash of the password, so the configuration doesn't show it. enable password stores it as plain text. If both are set, only the secret works. Use enable secret."}},{"@type":"Question","name":"Which password does the router ask for if I set both?","acceptedAnswer":{"@type":"Answer","text":"The secret. The enable password is ignored as long as an enable secret exists, so the old password stays in the configuration doing nothing, and anyone who reads it gets a false idea."}},{"@type":"Question","name":"Can I read the password from the configuration?","acceptedAnswer":{"@type":"Answer","text":"Not directly. The configuration shows a hash (enable secret 5 $1$... on IOS 15), which can't be turned back into the password. But a short or common password can be guessed from the hash, so the password itself has to be strong."}},{"@type":"Question","name":"Do I need to save after setting it?","acceptedAnswer":{"@type":"Answer","text":"Yes. The command changes the running configuration. Without copy running-config startup-config, the old password comes back after a reload."}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rtl-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#2f6bff"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<button type="button" class="promo-bar" data-promo-open aria-haspopup="dialog"><span class="promo-bar-main"><strong>−50%</strong><span class="promo-bar-mid"> first month with </span> <strong>CHRISTMAS50</strong></span><span class="promo-bar-days" data-promo-days></span><span class="promo-bar-cta"><span class="promo-bar-cta-t">See offer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span></button>
+<script>(function(s){var e=s.previousElementSibling&&s.previousElementSibling.querySelector("[data-promo-days]");if(e&&window.__promoLeft)e.textContent="· "+window.__promoLeft()})(document.currentScript)</script>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../../../en/" aria-label="Routerel home"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36"><span>Routerel</span></a>
+    <nav class="main-nav" aria-label="Main"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language"><a href="../../../comenzi/enable-secret/" hreflang="ro" lang="ro" title="Română">RO</a><span aria-current="true" lang="en">EN</span></div>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+      <a class="btn btn--sm header-cta" data-play data-soon-href="../../../en/#pricing" href="../../../en/#pricing"><span data-when="live">Try free</span><span data-when="soon">See pricing</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Main" hidden>
+    <div class="container"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+  </nav>
+</header>
+<main id="main">
+  <div class="container section section--tight">
+    <article class="prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../../../en/commands/">Commands</a></li><li><span aria-current="page">enable secret: Protect Privileged EXEC Mode</span></li></ol></nav>
+      <p class="eyebrow">Cisco IOS command</p>
+      <h1><span class="cmd-h">enable secret:</span> protect privileged EXEC&nbsp;mode</h1>
+      <div class="article-meta">
+        <span class="avatar"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><circle cx="23" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="24" cy="31.5" r="3" fill="#1a1d24"/><circle cx="41" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="42" cy="31.5" r="3" fill="#1a1d24"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg></span>
+        <span>The Routerel team</span><span aria-hidden="true">·</span>
+        <span>Updated: <time datetime="2026-12-18">December 18, 2026</time></span><span aria-hidden="true">·</span>
+        <span>5 min read</span>
+      </div>
+      <div class="ref-card ref-card--cmd"><p class="ref-label">Syntax</p><pre class="ref-code"><code><span class="nw">enable</span> <span class="nw">secret</span> <span class="nw">password</span></code></pre><dl class="ref-meta"><div><dt>Mode</dt><dd>Global configuration (<code class="nw">R1(config)#</code>), on a router or a switch</dd></div><div><dt>Does</dt><dd>Sets the password that the <code class="nw">enable</code> command asks for to enter privileged EXEC mode, and stores it as a hash, not as text</dd></div><div><dt>In Routerel</dt><dd>Basic device configuration (CCNA 1 · ITN)</dd></div></dl></div>
+      <p class="lead">Every Cisco router and switch starts in <strong>user EXEC mode</strong> (<code class="nw">R1&gt;</code>), where you can only look. <code class="nw">enable</code> takes you to <strong>privileged EXEC mode</strong> (<code class="nw">R1#</code>), where you can see everything and change the configuration. <code class="nw">enable secret</code> is the command that puts a password on that door.</p>
+      <nav class="toc toc--fold" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc-list"><span class="toc-toggle-t">Contents</span> <span class="toc-toggle-n">8 sections</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ol id="toc-list"><li><a href="#what-the-command-does">What the command does</a></li><li><a href="#full-example">Full example</a></li><li><a href="#enable-secret-vs-enable-password">enable secret vs enable password</a></li><li><a href="#is-type-5-enough">Is type 5 enough?</a></li><li><a href="#the-trap">The trap</a></li><li><a href="#what-to-check">What to check</a></li><li><a href="#try-it-in-the-simulator">Try it in the simulator</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ol></nav>
+<h2 id="what-the-command-does">What the command&nbsp;does</h2>
+<ol>
+<li>After <code class="nw">enable secret class</code>, the <code class="nw">enable</code> command asks for a password, and <code class="nw">class</code> opens it.</li>
+<li>The device stores a <strong>hash</strong> of the password, not the password. The configuration shows <code class="nw">enable secret 5 $1$...</code> (on IOS 15), and someone who reads it doesn&#39;t see the password.</li>
+<li>It protects <strong>every way in</strong>, if the user doesn&#39;t already have privilege 15: console, SSH and Telnet all reach privileged EXEC through <code class="nw">enable</code>, while a user with privilege 15 goes straight to <code class="nw">R1#</code>.</li>
+<li><code class="nw">enable secret</code> and <code class="nw">enable password</code> do the same job, but with <code class="nw">enable password</code> the password is stored as readable text. If both exist, <strong>the secret wins</strong>, and the password is ignored.</li>
+</ol>
+<h2 id="full-example">Full example</h2>
+<p>R1 has no password for privileged EXEC mode yet. The administrator sets one on the device.</p>
+<pre><code>R1(config)# enable secret class
+</code></pre>
+<p>To check it, look in the configuration (this is the line the command produces on IOS 15):</p>
+<pre><code>R1# show running-config | include enable
+enable secret 5 $1$Qv4d$k5A./zxVC7vpVWHlTPjkc1
+</code></pre>
+<ul>
+<li><strong><code class="nw">enable secret</code></strong>: the command is stored.</li>
+<li><strong><code class="nw">5</code></strong>: the type of the hash. Type 5 is MD5 with a salt (the <code class="nw">$1$Qv4d$</code> part).</li>
+<li><strong><code class="nw">9cTjUIEqNGurQiFU.ZeCi1</code></strong>: the hash of the password. The same password with a different salt gives a different hash.</li>
+</ul>
+<p>Then leave the mode and come back:</p>
+<pre><code>R1# disable
+R1&gt; enable
+Password:
+</code></pre>
+<p>The password isn&#39;t shown as you type it.</p>
+<aside class="cta-inline" aria-label="Routerel on Google Play"><img src="../../../assets/icon-96.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><p><strong>Practice the commands on your phone.</strong> 75+ questions with explanations and 45 troubleshooting labs in the network&nbsp;simulator.</p><a class="cta-inline-link" data-play data-soon-href="../../../en/" href="../../../en/"><span data-when="live">Get it on Google&nbsp;Play</span><span data-when="soon">Routerel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="cta-inline-ios">Android only for now.</p></aside>
+<h2 id="enable-secret-vs-enable-password">enable secret vs enable&nbsp;password</h2>
+<p>If an old <code class="nw">enable password cisco</code> is still there, both lines appear:</p>
+<pre><code>R1# show running-config | include enable
+enable secret 5 $1$Qv4d$k5A./zxVC7vpVWHlTPjkc1
+enable password cisco
+</code></pre>
+<p>The router asks for <code class="nw">class</code>, not for <code class="nw">cisco</code>. The <code class="nw">enable password</code> line still sits in the configuration <strong>as readable text</strong>, and anyone who reads the file sees it. Remove it, with <code class="nw">no enable password</code>.</p>
+<h2 id="is-type-5-enough">Is type 5&nbsp;enough?</h2>
+<p>Type 5 is MD5. It is a <span class="nw">one-way</span> hash, but it is old, and Cisco&#39;s documentation treats it as deprecated: the recommendation is to move to type 8 (PBKDF2 with <span class="nw">SHA-256</span>) or type 9 (scrypt). The version decides what you get: <strong>on IOS 15, <code class="nw">enable secret</code> gives type 5</strong>, as in the example above, while <strong>on recent IOS XE (17.x), it gives type 9 (scrypt) by default</strong>. On versions that support them, you can also choose the algorithm in the command:</p>
+<pre><code>R1(config)# enable algorithm-type scrypt secret class
+</code></pre>
+<p>The configuration then shows <code class="nw">enable secret 9 $9$...</code>. The simulator behaves like IOS 15 and always gives type 5. Either way, <strong>a hash doesn&#39;t save a weak password</strong>: a short or common word can be guessed from the hash with a program.</p>
+<h2 id="the-trap">The trap</h2>
+<p><strong>A password that protects nothing.</strong> Three mistakes are common:</p>
+<ul>
+<li><strong><code class="nw">enable password</code> instead of <code class="nw">enable secret</code></strong>: the password is readable in the configuration, and in backups and printouts.</li>
+<li><strong>A forgotten <code class="nw">enable password</code> next to a new <code class="nw">enable secret</code></strong>: it looks like a second password, and it isn&#39;t one.</li>
+<li><strong>Not saved</strong>: after <code class="nw">reload</code> the device returns to the old setting. Run <code>copy <span class="nw">running-config</span> <span class="nw">startup-config</span></code>.</li>
+</ul>
+<p>And one misunderstanding: <code class="nw">enable secret</code> is not the console or SSH login password. Those are separate (<code class="nw">line console 0</code>, <code class="nw">line vty 0 4</code>, or a user with <code class="nw">username</code>), so a device can have an enable secret and still let anyone log in to user EXEC mode.</p>
+<h2 id="what-to-check">What to&nbsp;check</h2>
+<ul>
+<li><strong><code class="nw">enable</code> doesn&#39;t ask for a password.</strong> Look for <code class="nw">enable secret</code> in <code>show <span class="nw">running-config</span> | include enable</code>. Nothing there means there is no password.</li>
+<li><strong>The password you remember doesn&#39;t work.</strong> If both <code class="nw">enable secret</code> and <code class="nw">enable password</code> exist, only the secret counts.</li>
+<li><strong>A password is visible in the configuration.</strong> Look for <code class="nw">enable password</code>, and for lines such as <code class="nw">password</code> under <code class="nw">line</code> (those need <code>service <span class="nw">password-encryption</span></code>, and even then the result is weak).</li>
+</ul>
+<h2 id="try-it-in-the-simulator">Try it in the&nbsp;simulator</h2>
+<p><code class="nw">enable secret</code> and <code class="nw">enable password</code> work in the simulator, which stores the secret as a type 5 hash, as in the example above. It gives only type 5 and doesn&#39;t accept <code class="nw">enable <span class="nw">algorithm-type</span></code>.</p>
+<div class="cta-box cta-box--article cta-play has-qr"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><path d="M19 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M37 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle cx="15" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle cx="49" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg><div class="cta-main"><h3>Practice <code class="nw">enable secret</code> in the&nbsp;simulator</h3><p>45 troubleshooting labs in the Routerel network simulator, where you type the commands on the console of each device, plus 75+ questions on basic device configuration, each explained right after you&nbsp;answer.</p><div class="cta-get"><div class="cta-android"><a class="play" data-play data-soon-href="../../../en/" href="../../../en/"><svg viewBox="0 0 26 28" aria-hidden="true" focusable="false"><path d="M3 2.6v22.8c0 1.2 1.3 1.9 2.3 1.3l19.4-11.4c1-.6 1-2 0-2.6L5.3 1.3C4.3.7 3 1.4 3 2.6z" fill="url(#rtl-play)"/><path d="M3 2.6v22.8c0 .5.2.9.5 1.1L15 14 3.5 1.5c-.3.2-.5.6-.5 1.1z" fill="#fff" opacity=".18"/></svg><span><small data-when="live">Get it on</small><small data-when="soon">Coming soon to</small><strong>Google Play</strong></span></a><p class="cta-trial" data-when="live"><span class="nw">7-day</span> free trial for new&nbsp;subscribers</p></div><p class="cta-ios">Android only for now. The guides and free tools on this site work on your iPhone too.</p></div></div><figure class="cta-qr"><img src="../../../assets/qr/command-enable-secret-en.svg" width="132" height="132" alt="QR code for Routerel on Google Play" loading="lazy" decoding="async"><figcaption>Scan with your<br>Android phone</figcaption></figure></div><p>Read the whole topic in the <a href="../../guides/cisco-ios-basic-commands/">Cisco IOS basic commands guide</a>.</p>
+<h2 id="frequently-asked-questions">Frequently asked&nbsp;questions</h2>
+<div class="faq faq--article"><details><summary><span class="q">What is the difference between <code class="nw">enable secret</code> and <code class="nw">enable password</code>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p><code class="nw">enable secret</code> stores a hash of the password, so the configuration doesn&#39;t show it. <code class="nw">enable password</code> stores it as plain text. If both are set, only the secret works. Use <code class="nw">enable secret</code>.</p></div></details><details><summary><span class="q">Which password does the router ask for if I set both?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>The secret. The enable password is ignored as long as an enable secret exists, so the old password stays in the configuration doing nothing, and anyone who reads it gets a false idea.</p></div></details><details><summary><span class="q">Can I read the password from the configuration?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Not directly. The configuration shows a hash (<code class="nw">enable secret 5 $1$...</code> on IOS 15), which can&#39;t be turned back into the password. But a short or common password can be guessed from the hash, so the password itself has to be strong.</p></div></details><details><summary><span class="q">Do I need to save after setting it?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Yes. The command changes the running configuration. Without <code>copy <span class="nw">running-config</span> <span class="nw">startup-config</span></code>, the old password comes back after a reload.</p></div></details></div>
+      
+      <section class="related" aria-labelledby="rel-title">
+        <h2 id="rel-title">Read next</h2>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../../en/guides/cisco-ios-basic-commands/"><span class="tagline">Guide · 13 min</span><h3>Basic Cisco IOS Commands: CCNA Cheat&nbsp;Sheet</h3><p>Basic Cisco IOS commands cheat sheet for CCNA: CLI modes, initial setup, passwords and SSH, interfaces, saving the config, show commands, troubleshooting.</p></a><a class="card post-card lift" href="../../../en/commands/crypto-key-generate-rsa/"><span class="tagline">Command · 5 min</span><h3>crypto key generate rsa: Set Up SSH on a Cisco&nbsp;Router</h3><p>How to set up SSH on a Cisco router: hostname, domain name, crypto key generate rsa, a local user and vty lines. Check with show ip ssh, fix common errors.</p></a></div>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="../../../en/"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36" loading="lazy"><span>Routerel</span></a>
+        <p>CCNA practice on your phone: questions with explanations, spaced repetition and exam simulations. In English and Romanian.</p>
+      </div>
+      <div><h2>The app</h2><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/#how-it-works">How it works</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="../../../en/guides/">CCNA guides</a></li><li><a href="../../../en/articles/">CCNA articles</a></li><li><a href="../../../en/commands/">Cisco IOS commands</a></li><li><a href="../../../en/ccna-practice-test/">Free practice test</a></li><li><a href="../../../en/tools/">Free tools</a></li><li><a href="../../../" hreflang="ro" lang="ro" data-set-lang="ro">Română</a></li></ul></div>
+      <div><h2>Legal & contact</h2><ul><li><a href="../../../en/privacy">Privacy policy</a></li><li><a href="../../../en/terms">Terms of use</a></li><li><a href="../../../en/delete-account">Delete your account</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      <p>Routerel is an independent app, not affiliated with, sponsored or endorsed by Cisco Systems, Inc. Cisco, CCNA and Cisco Networking Academy are trademarks of Cisco Systems, Inc.</p>
+      <p>© 2026 Routerel</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

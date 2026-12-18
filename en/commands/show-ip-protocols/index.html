@@ -1,0 +1,203 @@
+<!doctype html>
+<!-- Pagină generată. Nu o edita de mână: vezi tools/site/ (npm run build:guides / npm run sync:tools / npm run build:legal). -->
+<html lang="en" class="play-soon has-promo" data-utm-medium="command" data-utm-campaign="show-ip-protocols-en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>show ip protocols: What Routing Protocol Is Running</title>
+  <meta name="description" content="How to read show ip protocols on Cisco IOS: router ID, networks and areas, passive interfaces, sources and distance. OSPF example with a wrong area.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://routerel.app/en/commands/show-ip-protocols/">
+  <link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/show-ip-protocols/">
+  <link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/show-ip-protocols/">
+  <link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/show-ip-protocols/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../../assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Routerel">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ro_RO">
+  <meta property="og:title" content="show ip protocols: What Routing Protocol Is Running">
+  <meta property="og:description" content="How to read show ip protocols on Cisco IOS: router ID, networks and areas, passive interfaces, sources and distance. OSPF example with a wrong area.">
+  <meta property="og:url" content="https://routerel.app/en/commands/show-ip-protocols/">
+  <meta property="og:image" content="https://routerel.app/assets/og-en.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Routerel: the router chick mascot and the app name">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="show ip protocols: What Routing Protocol Is Running">
+  <meta name="twitter:description" content="How to read show ip protocols on Cisco IOS: router ID, networks and areas, passive interfaces, sources and distance. OSPF example with a wrong area.">
+  <meta name="twitter:image" content="https://routerel.app/assets/og-en.png">
+  <meta property="article:published_time" content="2026-12-18">
+  <meta property="article:modified_time" content="2026-12-18">
+  <meta name="routerel:updated" content="2026-12-18">
+  <link rel="preload" href="../../../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../../assets/fonts/roboto-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../style.css">
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("routerel-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}var u=navigator.userAgent||"";window.__promoLeft=function(){var r=new Date(Date.now()+72e5),n=Math.round((Date.UTC(2026,11,25)-Date.UTC(r.getUTCFullYear(),r.getUTCMonth(),r.getUTCDate()))/864e5),b="\u00A0";if(document.documentElement.lang==="ro")return n<=0?"Ultima zi":n===1?"Mai e 1"+b+"zi":"Mai sunt "+n+(n%100===0||n%100>=20?" de":"")+b+"zile";return n<=0?"Last day":n+b+"day"+(n===1?"":"s")+" left"};if(Date.now()>=Date.UTC(2026,11,25,21,59,59)||/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))d.classList.add("promo-off");setTimeout(function(){if(!window.__rtl)d.classList.remove("js")},4000)})(document.documentElement)</script>
+  <script src="../../../assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://routerel.app/en/commands/show-ip-protocols/#article","headline":"show ip protocols: What Routing Protocol Is Running","description":"How to read show ip protocols on Cisco IOS: router ID, networks and areas, passive interfaces, sources and distance. OSPF example with a wrong area.","inLanguage":"en","datePublished":"2026-12-18","dateModified":"2026-12-18","keywords":"show ip protocols, show ip protocols OSPF, Routing for Networks, Routing Information Sources, Cisco routing protocol verification, Cisco IOS show commands","author":{"@type":"Organization","name":"Routerel","url":"https://routerel.app/"},"publisher":{"@type":"Organization","name":"Routerel","logo":{"@type":"ImageObject","url":"https://routerel.app/assets/icon-512.png"}},"image":"https://routerel.app/assets/og-en.png","mainEntityOfPage":"https://routerel.app/en/commands/show-ip-protocols/","isPartOf":{"@id":"https://routerel.app/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://routerel.app/en/"},{"@type":"ListItem","position":2,"name":"Commands","item":"https://routerel.app/en/commands/"},{"@type":"ListItem","position":3,"name":"show ip protocols: What Routing Protocol Is Running","item":"https://routerel.app/en/commands/show-ip-protocols/"}]},{"@type":"FAQPage","@id":"https://routerel.app/en/commands/show-ip-protocols/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What is the difference between show ip protocols and show ip route?","acceptedAnswer":{"@type":"Answer","text":"show ip route shows the result, the routes the router uses. show ip protocols shows the configuration behind it: which protocol runs, which networks and areas it covers, which interfaces are passive. Use it to find out why a route is missing."}},{"@type":"Question","name":"What does Routing for Networks list?","acceptedAnswer":{"@type":"Answer","text":"The network statements of the protocol, exactly as typed: the address, the wildcard mask and the area. An interface takes part in OSPF only if its address matches one of these lines."}},{"@type":"Question","name":"What are the Routing Information Sources?","acceptedAnswer":{"@type":"Answer","text":"The routers this one learned routes from, shown by router ID, with their administrative distance and the time since the last update. If a router you expect is not in the list, the router has not heard from it."}},{"@type":"Question","name":"What does Distance: (default is 110) mean?","acceptedAnswer":{"@type":"Answer","text":"The administrative distance of OSPF: how much the router trusts routes learned from it. Static routes have 1 and connected networks 0, so they win over OSPF. A lower distance is more trusted."}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rtl-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#2f6bff"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<button type="button" class="promo-bar" data-promo-open aria-haspopup="dialog"><span class="promo-bar-main"><strong>−50%</strong><span class="promo-bar-mid"> first month with </span> <strong>CHRISTMAS50</strong></span><span class="promo-bar-days" data-promo-days></span><span class="promo-bar-cta"><span class="promo-bar-cta-t">See offer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span></button>
+<script>(function(s){var e=s.previousElementSibling&&s.previousElementSibling.querySelector("[data-promo-days]");if(e&&window.__promoLeft)e.textContent="· "+window.__promoLeft()})(document.currentScript)</script>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../../../en/" aria-label="Routerel home"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36"><span>Routerel</span></a>
+    <nav class="main-nav" aria-label="Main"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language"><a href="../../../comenzi/show-ip-protocols/" hreflang="ro" lang="ro" title="Română">RO</a><span aria-current="true" lang="en">EN</span></div>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+      <a class="btn btn--sm header-cta" data-play data-soon-href="../../../en/#pricing" href="../../../en/#pricing"><span data-when="live">Try free</span><span data-when="soon">See pricing</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Main" hidden>
+    <div class="container"><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/guides/">Guides</a></li><li><a href="../../../en/articles/">Articles</a></li><li><a href="../../../en/tools/">Tools</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+  </nav>
+</header>
+<main id="main">
+  <div class="container section section--tight">
+    <article class="prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../../../en/commands/">Commands</a></li><li><span aria-current="page">show ip protocols: What Routing Protocol Is Running</span></li></ol></nav>
+      <p class="eyebrow">Cisco IOS command</p>
+      <h1><span class="cmd-h">show ip protocols:</span> what routing protocol is&nbsp;running</h1>
+      <div class="article-meta">
+        <span class="avatar"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><circle cx="23" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="24" cy="31.5" r="3" fill="#1a1d24"/><circle cx="41" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="42" cy="31.5" r="3" fill="#1a1d24"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg></span>
+        <span>The Routerel team</span><span aria-hidden="true">·</span>
+        <span>Updated: <time datetime="2026-12-18">December 18, 2026</time></span><span aria-hidden="true">·</span>
+        <span>5 min read</span>
+      </div>
+      <div class="ref-card ref-card--cmd"><p class="ref-label">Syntax</p><pre class="ref-code"><code><span class="nw">show</span> <span class="nw">ip</span> <span class="nw">protocols</span></code></pre><dl class="ref-meta"><div><dt>Mode</dt><dd>User or privileged EXEC (<code class="nw">R1&gt;</code> or <code class="nw">R1#</code>), on a router or a Layer 3 switch</dd></div><div><dt>Does</dt><dd>Shows which routing protocols run on the router and how each is set up: networks, passive interfaces, sources of routes and administrative distance</dd></div><div><dt>In Routerel</dt><dd>OSPF (CCNA 3 · CEN)</dd></div><div><dt>In the simulator</dt><dd>Yes, in the lab “OSPF: R3 is left alone”</dd></div></dl></div>
+      <p class="lead"><code class="nw">show ip protocols</code> answers a question that <code class="nw">show ip route</code> can&#39;t: <strong>how is the routing protocol set up on this router?</strong> When a route is missing, this is the command that shows whether the router covers the interface, which area it uses and whom it has heard from.</p>
+      <nav class="toc toc--fold" aria-labelledby="toc-title"><h2 id="toc-title">Contents</h2><button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc-list"><span class="toc-toggle-t">Contents</span> <span class="toc-toggle-n">7 sections</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ol id="toc-list"><li><a href="#what-the-output-shows">What the output shows</a></li><li><a href="#full-example">Full example</a></li><li><a href="#when-something-is-wrong-a-wrong-area">When something is wrong: a wrong area</a></li><li><a href="#the-asbr-line">The ASBR line</a></li><li><a href="#what-to-check">What to check</a></li><li><a href="#try-it-in-the-simulator">Try it in the simulator</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ol></nav>
+<h2 id="what-the-output-shows">What the output&nbsp;shows</h2>
+<p>For each routing protocol on the router, a block with the same parts. For OSPF:</p>
+<ul>
+<li><strong>Routing Protocol is &quot;ospf 1&quot;</strong> is the protocol and the process number.</li>
+<li><strong>Router ID</strong> is the ID of this router (see <a href="../router-id/"><span class="nw">router-id</span></a>).</li>
+<li><strong>Number of areas</strong> says how many areas the router belongs to.</li>
+<li><strong>Routing for Networks</strong> lists the <code class="nw">network</code> statements, with the area of each.</li>
+<li><strong>Passive Interface(s)</strong> lists the interfaces where <a href="../passive-interface/"><span class="nw">passive-interface</span></a> is on. It appears only if there are some.</li>
+<li><strong>Routing Information Sources</strong> lists the routers it has heard from, by router ID, with the distance and the time of the last update.</li>
+<li><strong>Distance</strong> is the administrative distance of the protocol (110 for OSPF).</li>
+</ul>
+<h2 id="full-example">Full example</h2>
+<p>R1, R2 and R3 are in a row and run OSPF in area 0. On R1, G0/0 is the LAN and is passive.</p>
+<figure class="topology"><div class="topology-frame"><svg class="topology-svg" xmlns="http://www.w3.org/2000/svg" viewBox="59.4 -38 101.2 378" width="101" height="378" style="--topo-w:101" role="img" aria-labelledby="topo-1-t topo-1-d"><title id="topo-1-t">R1, R2 and R3 in a row, all in OSPF area 0</title><desc id="topo-1-d">Devices: R1; R2; R3. Links: R1 G0/1 .1 to R2 G0/1 .2 (10.0.12.0/30); R2 G0/2 .1 to R3 G0/1 .2 (10.0.23.0/30).</desc><line class="tl" x1="110" y1="0" x2="110" y2="150" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><line class="tl" x1="110" y1="150" x2="110" y2="300" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><g class="tk tk--net"><rect x="65.4" y="66" width="89.2" height="18" rx="6" fill="#f2f4f7" stroke="#cdd2da" stroke-width="1"/><text x="110" y="79" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">10.0.12.0/30</text></g><g class="tk tk--net"><rect x="65.4" y="216" width="89.2" height="18" rx="6" fill="#f2f4f7" stroke="#cdd2da" stroke-width="1"/><text x="110" y="229" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">10.0.23.0/30</text></g><g class="tk"><rect x="81.9" y="36" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="49" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/1 .1</text></g><g class="tk"><rect x="81.9" y="96" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="109" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/1 .2</text></g><g class="tk"><rect x="81.9" y="186" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="199" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/2 .1</text></g><g class="tk"><rect x="81.9" y="246" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="259" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/1 .2</text></g><g class="tnode"><g transform="translate(110,0)"><ellipse cx="0" cy="6" rx="18" ry="6" class="ti-dk" fill="#1f4fd1"/><rect x="-18" y="-4" width="36" height="10" class="ti-dk" fill="#1f4fd1"/><ellipse cx="0" cy="-4" rx="18" ry="6" class="ti-br" fill="#2f6bff"/><path d="M-8 -4h16M0 -8v8" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="110" y="-21" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">R1</text></g><g class="tnode"><g transform="translate(110,150)"><ellipse cx="0" cy="6" rx="18" ry="6" class="ti-dk" fill="#1f4fd1"/><rect x="-18" y="-4" width="36" height="10" class="ti-dk" fill="#1f4fd1"/><ellipse cx="0" cy="-4" rx="18" ry="6" class="ti-br" fill="#2f6bff"/><path d="M-8 -4h16M0 -8v8" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="136" y="153" text-anchor="start" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">R2</text></g><g class="tnode"><g transform="translate(110,300)"><ellipse cx="0" cy="6" rx="18" ry="6" class="ti-dk" fill="#1f4fd1"/><rect x="-18" y="-4" width="36" height="10" class="ti-dk" fill="#1f4fd1"/><ellipse cx="0" cy="-4" rx="18" ry="6" class="ti-br" fill="#2f6bff"/><path d="M-8 -4h16M0 -8v8" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="110" y="329" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">R3</text></g></svg></div><figcaption>R1, R2 and R3 in a row, all in OSPF area 0</figcaption></figure>
+<p>On R1:</p>
+<pre><code>R1(config)# router ospf 1
+R1(config-router)# router-id 1.1.1.1
+R1(config-router)# network 192.168.1.0 0.0.0.255 area 0
+R1(config-router)# network 10.0.12.0 0.0.0.3 area 0
+R1(config-router)# passive-interface g0/0
+</code></pre>
+<p>When everything works:</p>
+<pre><code>R1# show ip protocols
+*** IP Routing is NSF aware ***
+
+Routing Protocol is &quot;ospf 1&quot;
+  Outgoing update filter list for all interfaces is not set
+  Incoming update filter list for all interfaces is not set
+  Router ID 1.1.1.1
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    192.168.1.0 0.0.0.255 area 0
+    10.0.12.0 0.0.0.3 area 0
+  Passive Interface(s):
+    GigabitEthernet0/0
+  Routing Information Sources:
+    Gateway         Distance      Last Update
+    2.2.2.2              110      00:12:41
+    3.3.3.3              110      00:12:41
+  Distance: (default is 110)
+</code></pre>
+<ul>
+<li><strong><code class="nw">Routing for Networks</code></strong>: both addresses are covered, each in area 0.</li>
+<li><strong><code class="nw">Passive Interface(s)</code></strong>: G0/0 sends no Hellos, as intended.</li>
+<li><strong>Sources</strong>: R1 has heard from the other two routers, R2 and R3 (its own ID is not in the list), so R1 knows the whole area, although it has only one neighbor.</li>
+<li><strong><code class="nw">Maximum path: 4</code></strong>: how many <span class="nw">equal-cost</span> routes to the same network it can use.</li>
+</ul>
+<aside class="cta-inline" aria-label="Routerel on Google Play"><img src="../../../assets/icon-96.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><p><strong>Practice routing on your phone.</strong> 90+ questions with explanations and 6 troubleshooting labs in the network&nbsp;simulator.</p><a class="cta-inline-link" data-play data-soon-href="../../../en/" href="../../../en/"><span data-when="live">Get it on Google&nbsp;Play</span><span data-when="soon">Routerel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="cta-inline-ios">Android only for now.</p></aside>
+<h2 id="when-something-is-wrong-a-wrong-area">When something is wrong: a wrong&nbsp;area</h2>
+<p>Now R3 has the network of the link to R2 in area 1 (<code>network 10.0.23.0 0.0.0.3 area 1</code>), while R2 has it in area 0. On R3:</p>
+<pre><code>R3# show ip protocols
+*** IP Routing is NSF aware ***
+
+Routing Protocol is &quot;ospf 1&quot;
+  Outgoing update filter list for all interfaces is not set
+  Incoming update filter list for all interfaces is not set
+  Router ID 3.3.3.3
+  It is an area border router
+  Number of areas in this router is 2. 2 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    192.168.3.0 0.0.0.255 area 0
+    10.0.23.0 0.0.0.3 area 1
+  Routing Information Sources:
+    Gateway         Distance      Last Update
+  Distance: (default is 110)
+</code></pre>
+<ul>
+<li><strong><code class="nw">Number of areas ... is 2</code></strong>: R3 should belong to one area, and the second one is the mistake.</li>
+<li><strong><code>It is an area border router</code></strong>: R3 has active interfaces in two areas, 0 and 1, so IOS calls it an ABR. Here it is the sign of the mistake, not of a design.</li>
+<li><strong><code class="nw">10.0.23.0 0.0.0.3 area 1</code></strong>: the line differs from R2&#39;s (<code class="nw">area 0</code>). Two routers become neighbors only if the area of their link matches.</li>
+<li><strong>An empty sources list</strong>: R3 has heard from nobody, because it has no neighbors.</li>
+</ul>
+<p>Both ends tell the same story. On R2, the sources list has 1.1.1.1 and not R3 (3.3.3.3), and <code class="nw">show ip ospf neighbor</code> on R2 has no line for it. Run the command on both routers of the link and compare the area on the matching lines.</p>
+<h2 id="the-asbr-line">The ASBR&nbsp;line</h2>
+<p>On a router that advertises a default route into OSPF, with <a href="../default-information-originate/"><span class="nw">default-information</span> originate</a>, two more lines appear after the Router ID, and they mean that the router takes routes from outside OSPF into it:</p>
+<pre><code>  Router ID 1.1.1.1
+  It is an autonomous system boundary router
+  Redistributing External Routes from,
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+</code></pre>
+<h2 id="what-to-check">What to&nbsp;check</h2>
+<ul>
+<li><strong>A network is missing from <code class="nw">Routing for Networks</code>.</strong> The interface isn&#39;t covered by a <code class="nw">network</code> statement, or the wildcard mask doesn&#39;t match its address. OSPF doesn&#39;t use the interface.</li>
+<li><strong>The area differs between two neighbors.</strong> Correct the <code class="nw">network</code> line so both have the same area on the link.</li>
+<li><strong>A neighbor is missing from the sources.</strong> Look at the link with <a href="../show-ip-ospf-neighbor/">show ip ospf neighbor</a>: no neighbor, no information.</li>
+<li><strong>An interface that should be passive isn&#39;t.</strong> It is not under <code class="nw">Passive Interface(s)</code>.</li>
+<li><strong>No <code class="nw">Routing Protocol is</code> block</strong> (at most the NSF line). No routing protocol is configured on the router. Static routes don&#39;t appear here; see them with <a href="../show-ip-route/">show ip route</a>.</li>
+</ul>
+<h2 id="try-it-in-the-simulator">Try it in the&nbsp;simulator</h2>
+<p><code class="nw">show ip protocols</code> for OSPF is in the simulator. OSPF is the dynamic routing protocol the simulator runs, so this page shows OSPF only.</p>
+<div class="cta-box cta-box--article cta-play has-qr"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><path d="M19 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M37 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle cx="15" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle cx="49" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg><div class="cta-main"><h3>Practice <code class="nw">show ip protocols</code> in the&nbsp;simulator</h3><p>6 troubleshooting labs in the Routerel network simulator, including one where R3 stays alone in OSPF because its link is in the wrong area, plus 90+ questions on routing, each explained right after you&nbsp;answer.</p><div class="cta-get"><div class="cta-android"><a class="play" data-play data-soon-href="../../../en/" href="../../../en/"><svg viewBox="0 0 26 28" aria-hidden="true" focusable="false"><path d="M3 2.6v22.8c0 1.2 1.3 1.9 2.3 1.3l19.4-11.4c1-.6 1-2 0-2.6L5.3 1.3C4.3.7 3 1.4 3 2.6z" fill="url(#rtl-play)"/><path d="M3 2.6v22.8c0 .5.2.9.5 1.1L15 14 3.5 1.5c-.3.2-.5.6-.5 1.1z" fill="#fff" opacity=".18"/></svg><span><small data-when="live">Get it on</small><small data-when="soon">Coming soon to</small><strong>Google Play</strong></span></a><p class="cta-trial" data-when="live"><span class="nw">7-day</span> free trial for new&nbsp;subscribers</p></div><p class="cta-ios">Android only for now. The guides and free tools on this site work on your iPhone too.</p></div></div><figure class="cta-qr"><img src="../../../assets/qr/command-show-ip-protocols-en.svg" width="132" height="132" alt="QR code for Routerel on Google Play" loading="lazy" decoding="async"><figcaption>Scan with your<br>Android phone</figcaption></figure></div><p>Read the whole topic in the <a href="../../guides/ospf-explained/">OSPF guide</a>.</p>
+<h2 id="frequently-asked-questions">Frequently asked&nbsp;questions</h2>
+<div class="faq faq--article"><details><summary><span class="q">What is the difference between <code class="nw">show ip protocols</code> and <code class="nw">show ip route</code>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p><code class="nw">show ip route</code> shows the result, the routes the router uses. <code class="nw">show ip protocols</code> shows the configuration behind it: which protocol runs, which networks and areas it covers, which interfaces are passive. Use it to find out why a route is missing.</p></div></details><details><summary><span class="q">What does <code class="nw">Routing for Networks</code> list?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>The <code class="nw">network</code> statements of the protocol, exactly as typed: the address, the wildcard mask and the area. An interface takes part in OSPF only if its address matches one of these lines.</p></div></details><details><summary><span class="q">What are the Routing Information Sources?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>The routers this one learned routes from, shown by router ID, with their administrative distance and the time since the last update. If a router you expect is not in the list, the router has not heard from it.</p></div></details><details><summary><span class="q">What does <code>Distance: (default is 110)</code> mean?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>The administrative distance of OSPF: how much the router trusts routes learned from it. Static routes have 1 and connected networks 0, so they win over OSPF. A lower distance is more trusted.</p></div></details></div>
+      
+      <section class="related" aria-labelledby="rel-title">
+        <h2 id="rel-title">Read next</h2>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../../en/commands/show-ip-route/"><span class="tagline">Command · 6 min</span><h3>show ip route: Codes, AD and Metric&nbsp;Explained</h3><p>How to read show ip route: the codes C, L, S and O, the [110/2] numbers, the gateway of last resort and what to check when a route is missing.</p></a><a class="card post-card lift" href="../../../en/commands/passive-interface/"><span class="tagline">Command · 5 min</span><h3><span class="nw">passive-interface</span> in OSPF: What It&nbsp;Does</h3><p>What <span class="nw">passive-interface</span> does in OSPF: the network is advertised but no Hellos are sent, so no neighbors form. Example, default form and how to verify.</p></a></div>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="../../../en/"><img src="../../../assets/icon-96.webp" alt="" width="36" height="36" loading="lazy"><span>Routerel</span></a>
+        <p>CCNA practice on your phone: questions with explanations, spaced repetition and exam simulations. In English and Romanian.</p>
+      </div>
+      <div><h2>The app</h2><ul><li><a href="../../../en/#features">Features</a></li><li><a href="../../../en/#pricing">Pricing</a></li><li><a href="../../../en/#how-it-works">How it works</a></li><li><a href="../../../en/#faq">FAQ</a></li></ul></div>
+      <div><h2>Resources</h2><ul><li><a href="../../../en/guides/">CCNA guides</a></li><li><a href="../../../en/articles/">CCNA articles</a></li><li><a href="../../../en/commands/">Cisco IOS commands</a></li><li><a href="../../../en/ccna-practice-test/">Free practice test</a></li><li><a href="../../../en/tools/">Free tools</a></li><li><a href="../../../" hreflang="ro" lang="ro" data-set-lang="ro">Română</a></li></ul></div>
+      <div><h2>Legal & contact</h2><ul><li><a href="../../../en/privacy">Privacy policy</a></li><li><a href="../../../en/terms">Terms of use</a></li><li><a href="../../../en/delete-account">Delete your account</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      <p>Routerel is an independent app, not affiliated with, sponsored or endorsed by Cisco Systems, Inc. Cisco, CCNA and Cisco Networking Academy are trademarks of Cisco Systems, Inc.</p>
+      <p>© 2026 Routerel</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

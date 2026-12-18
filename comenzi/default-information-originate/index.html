@@ -1,0 +1,170 @@
+<!doctype html>
+<!-- Pagină generată. Nu o edita de mână: vezi tools/site/ (npm run build:guides / npm run sync:tools / npm run build:legal). -->
+<html lang="ro" class="play-soon has-promo" data-utm-medium="command" data-utm-campaign="default-information-originate">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>default-information originate: ruta implicită în OSPF</title>
+  <meta name="description" content="Ce face default-information originate în OSPF: routerul de margine își anunță ruta implicită. Exemplu, cuvântul always și verificări pe ambele routere.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://routerel.app/comenzi/default-information-originate/">
+  <link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/default-information-originate/">
+  <link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/default-information-originate/">
+  <link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/default-information-originate/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Routerel">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="default-information originate: ruta implicită în OSPF">
+  <meta property="og:description" content="Ce face default-information originate în OSPF: routerul de margine își anunță ruta implicită. Exemplu, cuvântul always și verificări pe ambele routere.">
+  <meta property="og:url" content="https://routerel.app/comenzi/default-information-originate/">
+  <meta property="og:image" content="https://routerel.app/assets/og-ro.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Routerel: mascota puiul de router și numele aplicației">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="default-information originate: ruta implicită în OSPF">
+  <meta name="twitter:description" content="Ce face default-information originate în OSPF: routerul de margine își anunță ruta implicită. Exemplu, cuvântul always și verificări pe ambele routere.">
+  <meta name="twitter:image" content="https://routerel.app/assets/og-ro.png">
+  <meta property="article:published_time" content="2026-12-18">
+  <meta property="article:modified_time" content="2026-12-18">
+  <meta name="routerel:updated" content="2026-12-18">
+  <link rel="preload" href="../../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/roboto-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css">
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("routerel-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}var u=navigator.userAgent||"";window.__promoLeft=function(){var r=new Date(Date.now()+72e5),n=Math.round((Date.UTC(2026,11,25)-Date.UTC(r.getUTCFullYear(),r.getUTCMonth(),r.getUTCDate()))/864e5),b="\u00A0";if(document.documentElement.lang==="ro")return n<=0?"Ultima zi":n===1?"Mai e 1"+b+"zi":"Mai sunt "+n+(n%100===0||n%100>=20?" de":"")+b+"zile";return n<=0?"Last day":n+b+"day"+(n===1?"":"s")+" left"};if(Date.now()>=Date.UTC(2026,11,25,21,59,59)||/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))d.classList.add("promo-off");setTimeout(function(){if(!window.__rtl)d.classList.remove("js")},4000)})(document.documentElement)</script>
+  <script src="../../assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://routerel.app/comenzi/default-information-originate/#article","headline":"default-information originate: ruta implicită în OSPF","description":"Ce face default-information originate în OSPF: routerul de margine își anunță ruta implicită. Exemplu, cuvântul always și verificări pe ambele routere.","inLanguage":"ro","datePublished":"2026-12-18","dateModified":"2026-12-18","keywords":"default-information originate, rută implicită OSPF, default-information originate always, O*E2 0.0.0.0/0, OSPF fără gateway of last resort, comenzi OSPF Cisco IOS","author":{"@type":"Organization","name":"Routerel","url":"https://routerel.app/"},"publisher":{"@type":"Organization","name":"Routerel","logo":{"@type":"ImageObject","url":"https://routerel.app/assets/icon-512.png"}},"image":"https://routerel.app/assets/og-ro.png","mainEntityOfPage":"https://routerel.app/comenzi/default-information-originate/","isPartOf":{"@id":"https://routerel.app/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Acasă","item":"https://routerel.app/"},{"@type":"ListItem","position":2,"name":"Comenzi","item":"https://routerel.app/comenzi/"},{"@type":"ListItem","position":3,"name":"default-information originate: ruta implicită în OSPF","item":"https://routerel.app/comenzi/default-information-originate/"}]},{"@type":"FAQPage","@id":"https://routerel.app/comenzi/default-information-originate/#faq","inLanguage":"ro","mainEntity":[{"@type":"Question","name":"De ce nu anunță OSPF singur ruta mea implicită?","acceptedAnswer":{"@type":"Answer","text":"OSPF anunță doar rețelele pe care le acoperi cu comenzi network. O rută implicită statică (ip route 0.0.0.0 0.0.0.0) nu e una dintre ele, iar OSPF n-o preia. default-information originate e comanda care îi spune lui OSPF s-o anunțe."}},{"@type":"Question","name":"Ce face cuvântul-cheie always?","acceptedAnswer":{"@type":"Answer","text":"Fără always, routerul anunță ruta implicită doar cât timp are una în propria tabelă de rutare. Cu always, o anunță chiar și fără, deci celelalte routere păstrează o rută implicită spre el orice s-ar întâmpla cu propria lui legătură."}},{"@type":"Question","name":"Ce înseamnă O*E2 în tabela de rutare?","acceptedAnswer":{"@type":"Answer","text":"O e OSPF, E2 e o rută externă de tip 2 (metrica e cea setată unde a intrat ruta în OSPF, iar costul din interiorul OSPF nu se adaugă), iar * o marchează drept rută implicită candidată."}},{"@type":"Question","name":"Scriu comanda pe fiecare router?","acceptedAnswer":{"@type":"Answer","text":"Nu, doar pe routerul care chiar are ieșirea, de obicei routerul de margine. Celelalte învață ruta implicită de la el, prin OSPF."}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rtl-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#2f6bff"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs></svg>
+<a class="skip-link" href="#main">Sari la conținut</a>
+<button type="button" class="promo-bar" data-promo-open aria-haspopup="dialog"><span class="promo-bar-main"><strong>−50%</strong><span class="promo-bar-mid"> prima lună cu </span> <strong>CHRISTMAS50</strong></span><span class="promo-bar-days" data-promo-days></span><span class="promo-bar-cta"><span class="promo-bar-cta-t">Vezi oferta</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span></button>
+<script>(function(s){var e=s.previousElementSibling&&s.previousElementSibling.querySelector("[data-promo-days]");if(e&&window.__promoLeft)e.textContent="· "+window.__promoLeft()})(document.currentScript)</script>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../../" aria-label="Routerel, acasă"><img src="../../assets/icon-96.webp" alt="" width="36" height="36"><span>Routerel</span></a>
+    <nav class="main-nav" aria-label="Principal"><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../ghiduri/">Ghiduri</a></li><li><a href="../../articole/">Articole</a></li><li><a href="../../tools/">Tools</a></li><li><a href="../../#faq">FAQ</a></li></ul></nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Limba"><span aria-current="true" lang="ro">RO</span><a href="../../en/commands/default-information-originate/" hreflang="en" lang="en" title="English">EN</a></div>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Schimbă tema"><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+      <a class="btn btn--sm header-cta" data-play data-soon-href="../../#preturi" href="../../#preturi"><span data-when="live">Încearcă gratuit</span><span data-when="soon">Vezi prețurile</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-nav" aria-label="Meniu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Principal" hidden>
+    <div class="container"><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../ghiduri/">Ghiduri</a></li><li><a href="../../articole/">Articole</a></li><li><a href="../../tools/">Tools</a></li><li><a href="../../#faq">FAQ</a></li></ul></div>
+  </nav>
+</header>
+<main id="main">
+  <div class="container section section--tight">
+    <article class="prose">
+      <nav class="crumbs" aria-label="Firimituri"><ol><li><a href="../../">Acasă</a></li><li><a href="../../comenzi/">Comenzi</a></li><li><span aria-current="page"><span class="nw">default-information</span> originate: ruta implicită în OSPF</span></li></ol></nav>
+      <p class="eyebrow">Comandă Cisco IOS</p>
+      <h1><span class="cmd-h"><span class="nw">default-information</span> originate:</span> ruta implicită în&nbsp;OSPF</h1>
+      <div class="article-meta">
+        <span class="avatar"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><circle cx="23" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="24" cy="31.5" r="3" fill="#1a1d24"/><circle cx="41" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="42" cy="31.5" r="3" fill="#1a1d24"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg></span>
+        <span>Echipa Routerel</span><span aria-hidden="true">·</span>
+        <span>Actualizat: <time datetime="2026-12-18">18 decembrie 2026</time></span><span aria-hidden="true">·</span>
+        <span>5 min de citit</span>
+      </div>
+      <div class="ref-card ref-card--cmd"><p class="ref-label">Sintaxa</p><pre class="ref-code"><code><span class="nw">default-information</span> <span class="nw">originate</span> <span class="nw">[always]</span></code></pre><dl class="ref-meta"><div><dt>Mod</dt><dd>Configurare de router (<code class="nw">R1(<span class="nw">config-router</span>)#</code>), sub <code class="nw">router ospf</code>, pe routerul de margine</dd></div><div><dt>Ce face</dt><dd>Face routerul să le spună celorlalte routere OSPF <span class="nw">să-l</span> folosească drept ieșire: anunță în OSPF o rută implicită (0.0.0.0/0)</dd></div><div><dt>În Routerel</dt><dd>OSPF (CCNA 3 · CEN)</dd></div><div><dt>În simulator</dt><dd>Da, în laboratorul „OSPF: doar R1 iese în Internet”</dd></div></dl></div>
+      <p class="lead">Routerele <span class="nw">dintr-o</span> rețea cunosc fiecare rețea internă, dar nu și drumul spre Internet. Un singur router, <strong>routerul de margine</strong>, are o rută implicită spre furnizor. <code><span class="nw">default-information</span> originate</code> îl face să împartă ruta aceea în OSPF, ca celelalte să nu aibă nevoie fiecare de o rută statică.</p>
+      <nav class="toc toc--fold" aria-labelledby="toc-title"><h2 id="toc-title">Cuprins</h2><button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc-list"><span class="toc-toggle-t">Cuprins</span> <span class="toc-toggle-n">7 secțiuni</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ol id="toc-list"><li><a href="#ce-face-comanda">Ce face comanda</a></li><li><a href="#exemplu-complet">Exemplu complet</a></li><li><a href="#ambele-capete-ale-legaturii">Ambele capete ale legăturii</a></li><li><a href="#cuvantul-cheie-always"><span class="nw">Cuvântul-cheie</span> always</a></li><li><a href="#ce-verifici">Ce verifici</a></li><li><a href="#incearca-in-simulator">Încearcă în simulator</a></li><li><a href="#intrebari-frecvente">Întrebări frecvente</a></li></ol></nav>
+<h2 id="ce-face-comanda">Ce face&nbsp;comanda</h2>
+<ol>
+<li>Routerul de margine are o <strong>rută implicită</strong> spre furnizor, o rută statică <code>ip route 0.0.0.0 0.0.0.0 <span class="nw">next-hop</span></code>.</li>
+<li>OSPF <span class="nw">n-o</span> anunță singur. Cu <code><span class="nw">default-information</span> originate</code>, routerul creează un LSA <strong>extern</strong> (tip 5) pentru 0.0.0.0/0 și îl răspândește, și devine granița dintre OSPF și exterior, un ASBR.</li>
+<li>Celelalte routere o instalează ca <strong>O*E2 0.0.0.0/0</strong>, cu routerul de margine ca next hop. O folosesc pentru orice destinație care nu se potrivește cu nimic altceva.</li>
+<li>Fără <code class="nw">always</code>, routerul anunță ruta implicită <strong>doar dacă are una</strong> în propria tabelă de rutare. Cu <code class="nw">always</code>, o anunță oricum.</li>
+</ol>
+<h2 id="exemplu-complet">Exemplu complet</h2>
+<p>R1 e routerul de margine: OSPF cu R2 pe o parte, <span class="nw">ISP-ul</span> pe cealaltă. R2 nu are încă ieșire.</p>
+<figure class="topology"><div class="topology-frame"><svg class="topology-svg" xmlns="http://www.w3.org/2000/svg" viewBox="52.8 -38 114.4 378" width="114" height="378" style="--topo-w:114" role="img" aria-labelledby="topo-1-t topo-1-d"><title id="topo-1-t">R1 ajunge la ISP; R2 trebuie să învețe ruta implicită de la R1</title><desc id="topo-1-d">Echipamente: R2; R1; ISP. Legături: R1 G0/0 .1 spre R2 G0/0 .2 (10.0.12.0/30); R1 G0/1 .1 spre ISP .2 (203.0.113.0/30).</desc><line class="tl" x1="110" y1="150" x2="110" y2="0" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><line class="tl" x1="110" y1="150" x2="110" y2="300" stroke="#b6bdc8" stroke-width="3" stroke-linecap="round"/><g class="tk tk--net"><rect x="65.4" y="66" width="89.2" height="18" rx="6" fill="#f2f4f7" stroke="#cdd2da" stroke-width="1"/><text x="110" y="79" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">10.0.12.0/30</text></g><g class="tk tk--net"><rect x="58.8" y="216" width="102.4" height="18" rx="6" fill="#f2f4f7" stroke="#cdd2da" stroke-width="1"/><text x="110" y="229" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#3a3f47">203.0.113.0/30</text></g><g class="tk"><rect x="81.9" y="96" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="109" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/0 .1</text></g><g class="tk"><rect x="81.9" y="36" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="49" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/0 .2</text></g><g class="tk"><rect x="81.9" y="186" width="56.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="199" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">G0/1 .1</text></g><g class="tk"><rect x="98.4" y="246" width="23.2" height="18" rx="6" fill="#e7eeff" stroke="#2f6bff" stroke-width="1"/><text x="110" y="259" text-anchor="middle" font-size="11" font-family="'Roboto Mono', ui-monospace, monospace" font-weight="500" fill="#1f4fd1">.2</text></g><g class="tnode"><g transform="translate(110,0)"><ellipse cx="0" cy="6" rx="18" ry="6" class="ti-dk" fill="#1f4fd1"/><rect x="-18" y="-4" width="36" height="10" class="ti-dk" fill="#1f4fd1"/><ellipse cx="0" cy="-4" rx="18" ry="6" class="ti-br" fill="#2f6bff"/><path d="M-8 -4h16M0 -8v8" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="110" y="-21" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">R2</text></g><g class="tnode"><g transform="translate(110,150)"><ellipse cx="0" cy="6" rx="18" ry="6" class="ti-dk" fill="#1f4fd1"/><rect x="-18" y="-4" width="36" height="10" class="ti-dk" fill="#1f4fd1"/><ellipse cx="0" cy="-4" rx="18" ry="6" class="ti-br" fill="#2f6bff"/><path d="M-8 -4h16M0 -8v8" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="136" y="153" text-anchor="start" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">R1</text></g><g class="tnode"><g transform="translate(110,300)"><ellipse cx="0" cy="6" rx="18" ry="6" class="ti-dk" fill="#1f4fd1"/><rect x="-18" y="-4" width="36" height="10" class="ti-dk" fill="#1f4fd1"/><ellipse cx="0" cy="-4" rx="18" ry="6" class="ti-br" fill="#2f6bff"/><path d="M-8 -4h16M0 -8v8" stroke="#fff" stroke-width="2" fill="none" class="ti-w"/></g><text class="tn" x="110" y="329" text-anchor="middle" font-size="13" font-family="Nunito, system-ui, sans-serif" font-weight="900" fill="#22262d">ISP</text></g></svg></div><figcaption>R1 ajunge la ISP; R2 trebuie să învețe ruta implicită de la R1</figcaption></figure>
+<p>OSPF funcționează deja între R1 și R2. Înainte de comenzile de mai jos, <code class="nw">show ip route</code> pe R2 nu are rută implicită (fragment):</p>
+<pre><code>R2# show ip route
+...
+Gateway of last resort is not set
+</code></pre>
+<p>Pe R1, ruta implicită statică spre ISP, apoi comanda:</p>
+<pre><code>R1(config)# ip route 0.0.0.0 0.0.0.0 203.0.113.2
+R1(config)# router ospf 1
+R1(config-router)# default-information originate
+</code></pre>
+<p>Acum pe R2 (fragment):</p>
+<pre><code>R2# show ip route
+...
+Gateway of last resort is 10.0.12.1 to network 0.0.0.0
+
+O*E2  0.0.0.0/0 [110/1] via 10.0.12.1, 00:00:12, GigabitEthernet0/0
+      10.0.0.0/8 is variably subnetted, 2 subnets, 2 masks
+C        10.0.12.0/30 is directly connected, GigabitEthernet0/0
+L        10.0.12.2/32 is directly connected, GigabitEthernet0/0
+...
+</code></pre>
+<ul>
+<li><strong><code class="nw">O*E2</code></strong>: OSPF, extern de tip 2, candidată la ruta implicită.</li>
+<li><strong><code class="nw">[110/1]</code></strong>: distanța administrativă 110 și metrica 1, valoarea setată de R1. O rută E2 își păstrează metrica pe tot drumul; costul căii OSPF nu se adaugă.</li>
+<li><strong><code class="nw">via 10.0.12.1</code></strong>: R1, routerul care originează ruta.</li>
+<li><strong><code>Gateway of last resort is 10.0.12.1</code></strong>: R2 trimite acum tot ce nu cunoaște la R1.</li>
+</ul>
+<p>Poți citi ruta și pe R1: <code class="nw">show ip route static</code> arată <code>S*   0.0.0.0/0 [1/0] via 203.0.113.2</code>, ruta pe care o anunță R1.</p>
+<aside class="cta-inline" aria-label="Routerel în Google Play"><img src="../../assets/icon-96.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><p><strong>Exersează OSPF pe telefon.</strong> 90+ întrebări cu explicații și 5 laboratoare de depanare în simulatorul de&nbsp;rețea.</p><a class="cta-inline-link" data-play data-soon-href="../../" href="../../"><span data-when="live">Descarcă din Google&nbsp;Play</span><span data-when="soon">Routerel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="cta-inline-ios">Deocamdată doar pe Android.</p></aside>
+<h2 id="ambele-capete-ale-legaturii">Ambele capete ale&nbsp;legăturii</h2>
+<ul>
+<li><strong>R1</strong> anunță ruta <strong>doar fiindcă are propria rută implicită</strong>. Dacă interfața spre ISP cade, ruta statică iese din tabela de rutare, R1 retrage anunțul, iar ruta dispare de pe R2 puțin mai târziu. Un ISP căzut, cu legătura încă sus, nu e detectat: ruta statică rămâne, iar R1 continuă <span class="nw">s-o</span> anunțe. Ca <span class="nw">să-l</span> prinzi ai nevoie de urmărire (IP SLA).</li>
+<li><strong>R2</strong> nu are nevoie de nimic în afară de OSPF cu R1. Comanda nu se scrie pe R2.</li>
+<li><strong>Adresele private</strong> (10.0.12.0/30 și rețelele din spatele lui R2) nu se rutează pe Internet. Fie R1 le traduce cu NAT (vezi <a href="../ip-nat-inside-source/">ip nat inside source</a>), fie <span class="nw">ISP-ul</span> are o rută de întoarcere spre ele. Fără niciuna, traficul pleacă, iar răspunsurile nu se mai întorc. E cel mai des motiv pentru „R2 are ruta implicită și tot nu ajunge pe Internet”.</li>
+</ul>
+<h2 id="cuvantul-cheie-always"><span class="nw">Cuvântul-cheie</span> always</h2>
+<pre><code>R1(config-router)# default-information originate always
+</code></pre>
+<p>Cu <code class="nw">always</code>, R1 anunță ruta implicită chiar dacă nu are niciuna. <span class="nw">Folosește-l</span> când routerul de margine trebuie să rămână ieșirea din rețea orice <span class="nw">s-ar</span> întâmpla cu propria lui legătură spre furnizor, dar cu un cost: cât timp R1 nu are drum spre Internet, R2 își trimite totuși traficul la R1, care îl aruncă. Fără <code class="nw">always</code>, R2 pierde în cazul acela ruta implicită și poate folosi alta, dacă există.</p>
+<p>Comanda acceptă și <code class="nw">metric</code>, <code class="nw"><span class="nw">metric-type</span></code> și <code class="nw"><span class="nw">route-map</span></code>; simulatorul o ia doar cu <code class="nw">always</code>.</p>
+<h2 id="ce-verifici">Ce verifici</h2>
+<ul>
+<li><strong>R2 nu are rută implicită.</strong> Pe R1: există o rută implicită (<code class="nw">show ip route static</code>)? Fără ea, comanda nu anunță nimic; creează ruta sau adaugă <code class="nw">always</code>.</li>
+<li><strong>Ruta e pe R2, dar nimic nu ajunge pe Internet.</strong> Răspunsurile nu au drum înapoi: R1 nu traduce adresele tale private (NAT), iar <span class="nw">ISP-ul</span> nu are rută de întoarcere spre ele. Verifică întâi de pe R2, cu un ping spre adresa <span class="nw">ISP-ului</span>.</li>
+<li><strong>Ruta lipsește pe un router aflat la câteva salturi.</strong> Verifică vecinii OSPF de pe drum cu <a href="../show-ip-ospf-neighbor/">show ip ospf neighbor</a>.</li>
+<li><strong>O rută implicită statică pe R2 o ascunde pe cea învățată.</strong> O rută statică are distanța 1, deci câștigă în fața distanței 110 a lui OSPF.</li>
+</ul>
+<h2 id="incearca-in-simulator">Încearcă în&nbsp;simulator</h2>
+<p><code><span class="nw">default-information</span> originate</code>, cu și fără <code class="nw">always</code>, e în simulator. În simulator, <code class="nw">show ip route</code> pune linia O*E2 la sfârșitul listei; un router real scrie ruta implicită prima, ca mai sus.</p>
+<div class="cta-box cta-box--article cta-play has-qr"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><path d="M19 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M37 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle cx="15" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle cx="49" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg><div class="cta-main"><h3>Exersează <code><span class="nw">default-information</span> originate</code> în&nbsp;simulator</h3><p>5 laboratoare de depanare în simulatorul de rețea Routerel, printre care unul în care doar R1 ajunge pe Internet, fiindcă nu își anunță ruta implicită în OSPF, plus 90+ întrebări despre OSPF, fiecare explicată imediat după ce&nbsp;răspunzi.</p><div class="cta-get"><div class="cta-android"><a class="play" data-play data-soon-href="../../" href="../../"><svg viewBox="0 0 26 28" aria-hidden="true" focusable="false"><path d="M3 2.6v22.8c0 1.2 1.3 1.9 2.3 1.3l19.4-11.4c1-.6 1-2 0-2.6L5.3 1.3C4.3.7 3 1.4 3 2.6z" fill="url(#rtl-play)"/><path d="M3 2.6v22.8c0 .5.2.9.5 1.1L15 14 3.5 1.5c-.3.2-.5.6-.5 1.1z" fill="#fff" opacity=".18"/></svg><span><small data-when="live">Descarcă din</small><small data-when="soon">În curând pe</small><strong>Google Play</strong></span></a><p class="cta-trial" data-when="live">7 zile gratuite pentru abonații&nbsp;noi</p></div><p class="cta-ios">Deocamdată doar pe Android. Ghidurile și <span class="nw">tool-urile</span> gratuite de pe site merg și pe iPhone.</p></div></div><figure class="cta-qr"><img src="../../assets/qr/command-default-information-originate.svg" width="132" height="132" alt="Cod QR spre Routerel în Google Play" loading="lazy" decoding="async"><figcaption>Scanează cu<br>telefonul Android</figcaption></figure></div><p>Citește toată tema în <a href="../../ghiduri/ospf/">ghidul despre OSPF</a>.</p>
+<h2 id="intrebari-frecvente">Întrebări frecvente</h2>
+<div class="faq faq--article"><details><summary><span class="q">De ce nu anunță OSPF singur ruta mea implicită?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>OSPF anunță doar rețelele pe care le acoperi cu comenzi <code class="nw">network</code>. O rută implicită statică (<code class="nw">ip route 0.0.0.0 0.0.0.0</code>) nu e una dintre ele, iar OSPF <span class="nw">n-o</span> preia. <code><span class="nw">default-information</span> originate</code> e comanda care îi spune lui OSPF <span class="nw">s-o</span> anunțe.</p></div></details><details><summary><span class="q">Ce face <span class="nw">cuvântul-cheie</span> <code class="nw">always</code>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Fără <code class="nw">always</code>, routerul anunță ruta implicită doar cât timp are una în propria tabelă de rutare. Cu <code class="nw">always</code>, o anunță chiar și fără, deci celelalte routere păstrează o rută implicită spre el orice <span class="nw">s-ar</span> întâmpla cu propria lui legătură.</p></div></details><details><summary><span class="q">Ce înseamnă <code class="nw">O*E2</code> în tabela de rutare?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p><code class="nw">O</code> e OSPF, <code class="nw">E2</code> e o rută externă de tip 2 (metrica e cea setată unde a intrat ruta în OSPF, iar costul din interiorul OSPF nu se adaugă), iar <code class="nw">*</code> o marchează drept rută implicită candidată.</p></div></details><details><summary><span class="q">Scriu comanda pe fiecare router?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Nu, doar pe routerul care chiar are ieșirea, de obicei routerul de margine. Celelalte învață ruta implicită de la el, prin OSPF.</p></div></details></div>
+      
+      <section class="related" aria-labelledby="rel-title">
+        <h2 id="rel-title">Citește și</h2>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../comenzi/ip-route/"><span class="tagline">Comandă · 6 min</span><h3>ip route: rute statice, implicite și floating pe&nbsp;Cisco</h3><p>Cum merge ip route: next hop sau interfață de ieșire, ruta implicită, ruta statică floating cu distanță mai mare și de ce o rută nu apare în tabelă.</p></a><a class="card post-card lift" href="../../comenzi/show-ip-route/"><span class="tagline">Comandă · 6 min</span><h3>show ip route: codurile, AD și metrica, pe&nbsp;înțeles</h3><p>Cum citești show ip route: codurile C, L, S și O, cifrele din [110/2], gateway of last resort și ce verifici când lipsește o rută.</p></a></div>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="../../"><img src="../../assets/icon-96.webp" alt="" width="36" height="36" loading="lazy"><span>Routerel</span></a>
+        <p>Exersezi CCNA pe telefon: întrebări cu explicații, repetiția greșelilor și simulări de examen. În română și engleză.</p>
+      </div>
+      <div><h2>Aplicația</h2><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../#cum-functioneaza">Cum funcționează</a></li><li><a href="../../#faq">Întrebări frecvente</a></li></ul></div>
+      <div><h2>Resurse</h2><ul><li><a href="../../ghiduri/">Ghiduri CCNA</a></li><li><a href="../../articole/">Articole CCNA</a></li><li><a href="../../comenzi/">Comenzi Cisco IOS</a></li><li><a href="../../test-ccna/">Test CCNA gratuit</a></li><li><a href="../../tools/">Tools gratuite</a></li><li><a href="../../en/" hreflang="en" lang="en" data-set-lang="en">English</a></li></ul></div>
+      <div><h2>Legal și contact</h2><ul><li><a href="../../privacy">Confidențialitate</a></li><li><a href="../../terms">Termeni de utilizare</a></li><li><a href="../../delete-account">Ștergerea contului</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      <p>Routerel este o aplicație independentă și nu este afiliată, sponsorizată sau aprobată de Cisco Systems, Inc. Cisco, CCNA și Cisco Networking Academy sunt mărci ale Cisco Systems, Inc.</p>
+      <p>© 2026 Routerel</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

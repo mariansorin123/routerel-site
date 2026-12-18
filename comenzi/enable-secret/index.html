@@ -1,0 +1,166 @@
+<!doctype html>
+<!-- Pagină generată. Nu o edita de mână: vezi tools/site/ (npm run build:guides / npm run sync:tools / npm run build:legal). -->
+<html lang="ro" class="play-soon has-promo" data-utm-medium="command" data-utm-campaign="enable-secret">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>enable secret: protejează modul privileged EXEC | Routerel</title>
+  <meta name="description" content="Ce face enable secret pe Cisco IOS: o parolă cu hash pentru modul privileged EXEC. enable secret vs enable password, verificare și de ce tipul 5 e slab.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://routerel.app/comenzi/enable-secret/">
+  <link rel="alternate" hreflang="ro" href="https://routerel.app/comenzi/enable-secret/">
+  <link rel="alternate" hreflang="en" href="https://routerel.app/en/commands/enable-secret/">
+  <link rel="alternate" hreflang="x-default" href="https://routerel.app/en/commands/enable-secret/">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../assets/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Routerel">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="enable secret: protejează modul privileged EXEC | Routerel">
+  <meta property="og:description" content="Ce face enable secret pe Cisco IOS: o parolă cu hash pentru modul privileged EXEC. enable secret vs enable password, verificare și de ce tipul 5 e slab.">
+  <meta property="og:url" content="https://routerel.app/comenzi/enable-secret/">
+  <meta property="og:image" content="https://routerel.app/assets/og-ro.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Routerel: mascota puiul de router și numele aplicației">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="enable secret: protejează modul privileged EXEC | Routerel">
+  <meta name="twitter:description" content="Ce face enable secret pe Cisco IOS: o parolă cu hash pentru modul privileged EXEC. enable secret vs enable password, verificare și de ce tipul 5 e slab.">
+  <meta name="twitter:image" content="https://routerel.app/assets/og-ro.png">
+  <meta property="article:published_time" content="2026-12-18">
+  <meta property="article:modified_time" content="2026-12-18">
+  <meta name="routerel:updated" content="2026-12-18">
+  <link rel="preload" href="../../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/roboto-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css">
+  <script>(function(d){d.classList.add("js");try{var t=localStorage.getItem("routerel-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t)}catch(e){}var u=navigator.userAgent||"";window.__promoLeft=function(){var r=new Date(Date.now()+72e5),n=Math.round((Date.UTC(2026,11,25)-Date.UTC(r.getUTCFullYear(),r.getUTCMonth(),r.getUTCDate()))/864e5),b="\u00A0";if(document.documentElement.lang==="ro")return n<=0?"Ultima zi":n===1?"Mai e 1"+b+"zi":"Mai sunt "+n+(n%100===0||n%100>=20?" de":"")+b+"zile";return n<=0?"Last day":n+b+"day"+(n===1?"":"s")+" left"};if(Date.now()>=Date.UTC(2026,11,25,21,59,59)||/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))d.classList.add("promo-off");setTimeout(function(){if(!window.__rtl)d.classList.remove("js")},4000)})(document.documentElement)</script>
+  <script src="../../assets/site.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://routerel.app/comenzi/enable-secret/#article","headline":"enable secret: protejează modul privileged EXEC","description":"Ce face enable secret pe Cisco IOS: o parolă cu hash pentru modul privileged EXEC. enable secret vs enable password, verificare și de ce tipul 5 e slab.","inLanguage":"ro","datePublished":"2026-12-18","dateModified":"2026-12-18","keywords":"enable secret, enable secret vs enable password, parola modului privileged EXEC Cisco, enable secret tip 5, hash parolă Cisco IOS, comenzi de securitate Cisco IOS","author":{"@type":"Organization","name":"Routerel","url":"https://routerel.app/"},"publisher":{"@type":"Organization","name":"Routerel","logo":{"@type":"ImageObject","url":"https://routerel.app/assets/icon-512.png"}},"image":"https://routerel.app/assets/og-ro.png","mainEntityOfPage":"https://routerel.app/comenzi/enable-secret/","isPartOf":{"@id":"https://routerel.app/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Acasă","item":"https://routerel.app/"},{"@type":"ListItem","position":2,"name":"Comenzi","item":"https://routerel.app/comenzi/"},{"@type":"ListItem","position":3,"name":"enable secret: protejează modul privileged EXEC","item":"https://routerel.app/comenzi/enable-secret/"}]},{"@type":"FAQPage","@id":"https://routerel.app/comenzi/enable-secret/#faq","inLanguage":"ro","mainEntity":[{"@type":"Question","name":"Care e diferența dintre enable secret și enable password?","acceptedAnswer":{"@type":"Answer","text":"enable secret păstrează un hash al parolei, deci configurația nu o arată. enable password o păstrează ca text simplu. Dacă sunt setate amândouă, merge doar secretul. Folosește enable secret."}},{"@type":"Question","name":"Ce parolă cere routerul dacă le setez pe amândouă?","acceptedAnswer":{"@type":"Answer","text":"Secretul. Parola enable e ignorată cât timp există un enable secret, deci parola veche rămâne în configurație fără să facă nimic, iar cine o citește își face o idee falsă."}},{"@type":"Question","name":"Pot citi parola din configurație?","acceptedAnswer":{"@type":"Answer","text":"Nu direct. Configurația arată un hash (enable secret 5 $1$... pe IOS 15), care nu poate fi transformat înapoi în parolă. Dar o parolă scurtă sau comună poate fi ghicită din hash, deci parola în sine trebuie să fie puternică."}},{"@type":"Question","name":"Trebuie să salvez după ce o setez?","acceptedAnswer":{"@type":"Answer","text":"Da. Comanda schimbă configurația curentă. Fără copy running-config startup-config, parola veche revine după o repornire."}}]}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rtl-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset=".55" stop-color="#2f6bff"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs></svg>
+<a class="skip-link" href="#main">Sari la conținut</a>
+<button type="button" class="promo-bar" data-promo-open aria-haspopup="dialog"><span class="promo-bar-main"><strong>−50%</strong><span class="promo-bar-mid"> prima lună cu </span> <strong>CHRISTMAS50</strong></span><span class="promo-bar-days" data-promo-days></span><span class="promo-bar-cta"><span class="promo-bar-cta-t">Vezi oferta</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span></button>
+<script>(function(s){var e=s.previousElementSibling&&s.previousElementSibling.querySelector("[data-promo-days]");if(e&&window.__promoLeft)e.textContent="· "+window.__promoLeft()})(document.currentScript)</script>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../../" aria-label="Routerel, acasă"><img src="../../assets/icon-96.webp" alt="" width="36" height="36"><span>Routerel</span></a>
+    <nav class="main-nav" aria-label="Principal"><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../ghiduri/">Ghiduri</a></li><li><a href="../../articole/">Articole</a></li><li><a href="../../tools/">Tools</a></li><li><a href="../../#faq">FAQ</a></li></ul></nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Limba"><span aria-current="true" lang="ro">RO</span><a href="../../en/commands/enable-secret/" hreflang="en" lang="en" title="English">EN</a></div>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Schimbă tema"><span class="i-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
+      <a class="btn btn--sm header-cta" data-play data-soon-href="../../#preturi" href="../../#preturi"><span data-when="live">Încearcă gratuit</span><span data-when="soon">Vezi prețurile</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-nav" aria-label="Meniu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Principal" hidden>
+    <div class="container"><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../ghiduri/">Ghiduri</a></li><li><a href="../../articole/">Articole</a></li><li><a href="../../tools/">Tools</a></li><li><a href="../../#faq">FAQ</a></li></ul></div>
+  </nav>
+</header>
+<main id="main">
+  <div class="container section section--tight">
+    <article class="prose">
+      <nav class="crumbs" aria-label="Firimituri"><ol><li><a href="../../">Acasă</a></li><li><a href="../../comenzi/">Comenzi</a></li><li><span aria-current="page">enable secret: protejează modul privileged EXEC</span></li></ol></nav>
+      <p class="eyebrow">Comandă Cisco IOS</p>
+      <h1><span class="cmd-h">enable secret:</span> protejează modul privileged&nbsp;EXEC</h1>
+      <div class="article-meta">
+        <span class="avatar"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><circle cx="23" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="24" cy="31.5" r="3" fill="#1a1d24"/><circle cx="41" cy="31" r="5.4" fill="#fff"/><circle class="m-pupil" cx="42" cy="31.5" r="3" fill="#1a1d24"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg></span>
+        <span>Echipa Routerel</span><span aria-hidden="true">·</span>
+        <span>Actualizat: <time datetime="2026-12-18">18 decembrie 2026</time></span><span aria-hidden="true">·</span>
+        <span>5 min de citit</span>
+      </div>
+      <div class="ref-card ref-card--cmd"><p class="ref-label">Sintaxa</p><pre class="ref-code"><code><span class="nw">enable</span> <span class="nw">secret</span> <span class="nw">parolă</span></code></pre><dl class="ref-meta"><div><dt>Mod</dt><dd>Configurare globală (<code class="nw">R1(config)#</code>), pe un router sau pe un switch</dd></div><div><dt>Ce face</dt><dd>Stabilește parola cerută de comanda <code class="nw">enable</code> ca să intri în modul privileged EXEC și o păstrează ca hash, nu ca text</dd></div><div><dt>În Routerel</dt><dd>Configurarea de bază a echipamentelor (CCNA 1 · ITN)</dd></div></dl></div>
+      <p class="lead">Orice router și switch Cisco pornește în <strong>modul user EXEC</strong> (<code class="nw">R1&gt;</code>), unde poți doar să te uiți. <code class="nw">enable</code> te duce în <strong>modul privileged EXEC</strong> (<code class="nw">R1#</code>), unde vezi tot și poți schimba configurația. <code class="nw">enable secret</code> e comanda care pune o parolă pe acea ușă.</p>
+      <nav class="toc toc--fold" aria-labelledby="toc-title"><h2 id="toc-title">Cuprins</h2><button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc-list"><span class="toc-toggle-t">Cuprins</span> <span class="toc-toggle-n">8 secțiuni</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ol id="toc-list"><li><a href="#ce-face-comanda">Ce face comanda</a></li><li><a href="#exemplu-complet">Exemplu complet</a></li><li><a href="#enable-secret-vs-enable-password">enable secret vs enable password</a></li><li><a href="#e-destul-tipul-5">E destul tipul 5?</a></li><li><a href="#capcana">Capcana</a></li><li><a href="#ce-verifici">Ce verifici</a></li><li><a href="#incearca-in-simulator">Încearcă în simulator</a></li><li><a href="#intrebari-frecvente">Întrebări frecvente</a></li></ol></nav>
+<h2 id="ce-face-comanda">Ce face&nbsp;comanda</h2>
+<ol>
+<li>După <code class="nw">enable secret class</code>, comanda <code class="nw">enable</code> cere o parolă, iar <code class="nw">class</code> o deschide.</li>
+<li>Echipamentul păstrează un <strong>hash</strong> al parolei, nu parola. Configurația arată <code class="nw">enable secret 5 $1$...</code> (pe IOS 15), iar cine o citește nu vede parola.</li>
+<li>Protejează <strong>orice drum de intrare</strong>, dacă utilizatorul nu are deja privilege 15: consola, SSH și Telnet ajung toate în privileged EXEC prin <code class="nw">enable</code>, iar un utilizator cu privilege 15 intră direct în <code class="nw">R1#</code>.</li>
+<li><code class="nw">enable secret</code> și <code class="nw">enable password</code> fac aceeași treabă, dar cu <code class="nw">enable password</code> parola e păstrată ca text lizibil. Dacă există amândouă, <strong>secretul câștigă</strong>, iar parola e ignorată.</li>
+</ol>
+<h2 id="exemplu-complet">Exemplu complet</h2>
+<p>R1 nu are încă parolă pentru modul privileged EXEC. Administratorul pune una pe echipament.</p>
+<pre><code>R1(config)# enable secret class
+</code></pre>
+<p>Ca să verifici, <span class="nw">uită-te</span> în configurație (linia pe care o produce comanda pe IOS 15):</p>
+<pre><code>R1# show running-config | include enable
+enable secret 5 $1$Qv4d$k5A./zxVC7vpVWHlTPjkc1
+</code></pre>
+<ul>
+<li><strong><code class="nw">enable secret</code></strong>: comanda e păstrată.</li>
+<li><strong><code class="nw">5</code></strong>: tipul <span class="nw">hash-ului</span>. Tipul 5 e MD5 cu salt (partea <code class="nw">$1$Qv4d$</code>).</li>
+<li><strong><code class="nw">9cTjUIEqNGurQiFU.ZeCi1</code></strong>: <span class="nw">hash-ul</span> parolei. Aceeași parolă, cu alt salt, dă alt hash.</li>
+</ul>
+<p>Apoi ieși din mod și intri la loc:</p>
+<pre><code>R1# disable
+R1&gt; enable
+Password:
+</code></pre>
+<p>Parola nu se afișează pe măsură ce o scrii.</p>
+<aside class="cta-inline" aria-label="Routerel în Google Play"><img src="../../assets/icon-96.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><p><strong>Exersează comenzile pe telefon.</strong> 75+ întrebări cu explicații și 45 de laboratoare de depanare în simulatorul de&nbsp;rețea.</p><a class="cta-inline-link" data-play data-soon-href="../../" href="../../"><span data-when="live">Descarcă din Google&nbsp;Play</span><span data-when="soon">Routerel</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><p class="cta-inline-ios">Deocamdată doar pe Android.</p></aside>
+<h2 id="enable-secret-vs-enable-password">enable secret vs enable&nbsp;password</h2>
+<p>Dacă mai există un <code class="nw">enable password cisco</code> vechi, apar ambele linii:</p>
+<pre><code>R1# show running-config | include enable
+enable secret 5 $1$Qv4d$k5A./zxVC7vpVWHlTPjkc1
+enable password cisco
+</code></pre>
+<p>Routerul cere <code class="nw">class</code>, nu <code class="nw">cisco</code>. Linia <code class="nw">enable password</code> rămâne totuși în configurație <strong>ca text lizibil</strong>, iar cine citește fișierul o vede. <span class="nw">Scoate-o</span> cu <code class="nw">no enable password</code>.</p>
+<h2 id="e-destul-tipul-5">E destul tipul&nbsp;5?</h2>
+<p>Tipul 5 e MD5. E un hash <span class="nw">într-un</span> singur sens, dar e vechi, iar documentația Cisco îl tratează ca depășit: recomandarea e să treci la tipul 8 (PBKDF2 cu <span class="nw">SHA-256</span>) sau la tipul 9 (scrypt). Versiunea hotărăște ce primești: <strong>pe IOS 15, <code class="nw">enable secret</code> dă tipul 5</strong>, ca în exemplul de mai sus, iar <strong>pe IOS XE recent (17.x) dă implicit tipul 9 (scrypt)</strong>. Pe versiunile care le suportă, poți alege algoritmul și în comandă:</p>
+<pre><code>R1(config)# enable algorithm-type scrypt secret class
+</code></pre>
+<p>Configurația arată atunci <code class="nw">enable secret 9 $9$...</code>. Simulatorul se poartă ca IOS 15 și dă mereu tipul 5. Oricum, <strong>un hash nu salvează o parolă slabă</strong>: un cuvânt scurt sau comun poate fi ghicit din hash cu un program.</p>
+<h2 id="capcana">Capcana</h2>
+<p><strong>O parolă care nu protejează nimic.</strong> Trei greșeli sunt frecvente:</p>
+<ul>
+<li><strong><code class="nw">enable password</code> în loc de <code class="nw">enable secret</code></strong>: parola se citește în configurație, în copii de siguranță și în listări.</li>
+<li><strong>Un <code class="nw">enable password</code> uitat lângă un <code class="nw">enable secret</code> nou</strong>: pare o a doua parolă și nu e.</li>
+<li><strong>Nesalvat</strong>: după <code class="nw">reload</code>, echipamentul se întoarce la setarea veche. Rulează <code>copy <span class="nw">running-config</span> <span class="nw">startup-config</span></code>.</li>
+</ul>
+<p>Și o neînțelegere: <code class="nw">enable secret</code> nu e parola de login pe consolă sau prin SSH. Acelea sunt separate (<code class="nw">line console 0</code>, <code class="nw">line vty 0 4</code> sau un utilizator creat cu <code class="nw">username</code>), deci un echipament poate avea enable secret și totuși să lase pe oricine în modul user EXEC.</p>
+<h2 id="ce-verifici">Ce verifici</h2>
+<ul>
+<li><strong><code class="nw">enable</code> nu cere parolă.</strong> Caută <code class="nw">enable secret</code> în <code>show <span class="nw">running-config</span> | include enable</code>. Dacă nu e nimic, nu există parolă.</li>
+<li><strong>Parola pe care o ții minte nu merge.</strong> Dacă există și <code class="nw">enable secret</code>, și <code class="nw">enable password</code>, contează doar secretul.</li>
+<li><strong>O parolă se vede în configurație.</strong> Caută <code class="nw">enable password</code> și linii precum <code class="nw">password</code> sub <code class="nw">line</code> (acelea cer <code>service <span class="nw">password-encryption</span></code>, iar și așa rezultatul e slab).</li>
+</ul>
+<h2 id="incearca-in-simulator">Încearcă în&nbsp;simulator</h2>
+<p><code class="nw">enable secret</code> și <code class="nw">enable password</code> merg în simulator, care păstrează secretul ca hash de tip 5, ca în exemplul de mai sus. Dă doar tipul 5 și nu acceptă <code class="nw">enable <span class="nw">algorithm-type</span></code>.</p>
+<div class="cta-box cta-box--article cta-play has-qr"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="m-breathe"><path d="M22 14l-5-9M42 14l5-9" stroke="#8a919c" stroke-width="3.4" stroke-linecap="round" fill="none"/><circle class="m-led m-led-l" cx="17" cy="5" r="3.6"/><circle class="m-led m-led-r" cx="47" cy="5" r="3.6"/><path class="m-body" d="M28 12q4-6 8 0"/><rect class="m-body" x="8" y="12" width="48" height="42" rx="18"/><rect class="m-belly" x="8" y="40" width="48" height="14" rx="7"/><path d="M19 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M37 31q4-5 8 0" stroke="#1a1d24" stroke-width="3" fill="none" stroke-linecap="round"/><path class="m-led" d="M29 37l3 3.5 3-3.5z"/><circle cx="15" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle cx="49" cy="38" r="3" fill="#ff8fb1" opacity=".7"/><circle class="m-ok" cx="18" cy="47" r="2"/><circle class="m-led" cx="24" cy="47" r="2"/><rect x="31" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="39" y="45" width="6" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><rect x="47" y="45" width="5" height="4" rx="1" fill="#0d1a3a" opacity=".55"/><path class="m-leg" d="M20 54v4M44 54v4" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></svg><div class="cta-main"><h3>Exersează <code class="nw">enable secret</code> în&nbsp;simulator</h3><p>45 de laboratoare de depanare în simulatorul de rețea Routerel, unde scrii comenzile pe consola fiecărui echipament, plus 75+ întrebări despre configurarea de bază a echipamentelor, fiecare explicată imediat după ce&nbsp;răspunzi.</p><div class="cta-get"><div class="cta-android"><a class="play" data-play data-soon-href="../../" href="../../"><svg viewBox="0 0 26 28" aria-hidden="true" focusable="false"><path d="M3 2.6v22.8c0 1.2 1.3 1.9 2.3 1.3l19.4-11.4c1-.6 1-2 0-2.6L5.3 1.3C4.3.7 3 1.4 3 2.6z" fill="url(#rtl-play)"/><path d="M3 2.6v22.8c0 .5.2.9.5 1.1L15 14 3.5 1.5c-.3.2-.5.6-.5 1.1z" fill="#fff" opacity=".18"/></svg><span><small data-when="live">Descarcă din</small><small data-when="soon">În curând pe</small><strong>Google Play</strong></span></a><p class="cta-trial" data-when="live">7 zile gratuite pentru abonații&nbsp;noi</p></div><p class="cta-ios">Deocamdată doar pe Android. Ghidurile și <span class="nw">tool-urile</span> gratuite de pe site merg și pe iPhone.</p></div></div><figure class="cta-qr"><img src="../../assets/qr/command-enable-secret.svg" width="132" height="132" alt="Cod QR spre Routerel în Google Play" loading="lazy" decoding="async"><figcaption>Scanează cu<br>telefonul Android</figcaption></figure></div><p>Citește toată tema în <a href="../../ghiduri/comenzi-cisco-ios/">ghidul comenzilor de bază Cisco IOS</a>.</p>
+<h2 id="intrebari-frecvente">Întrebări frecvente</h2>
+<div class="faq faq--article"><details><summary><span class="q">Care e diferența dintre <code class="nw">enable secret</code> și <code class="nw">enable password</code>?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p><code class="nw">enable secret</code> păstrează un hash al parolei, deci configurația nu o arată. <code class="nw">enable password</code> o păstrează ca text simplu. Dacă sunt setate amândouă, merge doar secretul. Folosește <code class="nw">enable secret</code>.</p></div></details><details><summary><span class="q">Ce parolă cere routerul dacă le setez pe amândouă?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Secretul. Parola enable e ignorată cât timp există un enable secret, deci parola veche rămâne în configurație fără să facă nimic, iar cine o citește își face o idee falsă.</p></div></details><details><summary><span class="q">Pot citi parola din configurație?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Nu direct. Configurația arată un hash (<code class="nw">enable secret 5 $1$...</code> pe IOS 15), care nu poate fi transformat înapoi în parolă. Dar o parolă scurtă sau comună poate fi ghicită din hash, deci parola în sine trebuie să fie puternică.</p></div></details><details><summary><span class="q">Trebuie să salvez după ce o setez?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="answer"><p>Da. Comanda schimbă configurația curentă. Fără <code>copy <span class="nw">running-config</span> <span class="nw">startup-config</span></code>, parola veche revine după o repornire.</p></div></details></div>
+      
+      <section class="related" aria-labelledby="rel-title">
+        <h2 id="rel-title">Citește și</h2>
+        <div class="grid grid--2"><a class="card post-card lift" href="../../ghiduri/comenzi-cisco-ios/"><span class="tagline">Ghid · 13 min</span><h3>Comenzile Cisco IOS de bază (fișă pentru&nbsp;CCNA)</h3><p>Fișa comenzilor Cisco IOS de bază pentru CCNA: modurile CLI, configurarea inițială, parole și SSH, interfețe, salvarea configurației, show și depanare.</p></a><a class="card post-card lift" href="../../comenzi/crypto-key-generate-rsa/"><span class="tagline">Comandă · 5 min</span><h3>crypto key generate rsa: SSH pe un router&nbsp;Cisco</h3><p>Cum pornești SSH pe un router Cisco: hostname, domeniu, crypto key generate rsa, utilizator local și linii vty. Verifici cu show ip ssh, repari erorile.</p></a></div>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a class="brand" href="../../"><img src="../../assets/icon-96.webp" alt="" width="36" height="36" loading="lazy"><span>Routerel</span></a>
+        <p>Exersezi CCNA pe telefon: întrebări cu explicații, repetiția greșelilor și simulări de examen. În română și engleză.</p>
+      </div>
+      <div><h2>Aplicația</h2><ul><li><a href="../../#functii">Funcții</a></li><li><a href="../../#preturi">Prețuri</a></li><li><a href="../../#cum-functioneaza">Cum funcționează</a></li><li><a href="../../#faq">Întrebări frecvente</a></li></ul></div>
+      <div><h2>Resurse</h2><ul><li><a href="../../ghiduri/">Ghiduri CCNA</a></li><li><a href="../../articole/">Articole CCNA</a></li><li><a href="../../comenzi/">Comenzi Cisco IOS</a></li><li><a href="../../test-ccna/">Test CCNA gratuit</a></li><li><a href="../../tools/">Tools gratuite</a></li><li><a href="../../en/" hreflang="en" lang="en" data-set-lang="en">English</a></li></ul></div>
+      <div><h2>Legal și contact</h2><ul><li><a href="../../privacy">Confidențialitate</a></li><li><a href="../../terms">Termeni de utilizare</a></li><li><a href="../../delete-account">Ștergerea contului</a></li></ul><ul><li><a href="mailto:contact@routerel.app">contact@routerel.app</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      <p>Routerel este o aplicație independentă și nu este afiliată, sponsorizată sau aprobată de Cisco Systems, Inc. Cisco, CCNA și Cisco Networking Academy sunt mărci ale Cisco Systems, Inc.</p>
+      <p>© 2026 Routerel</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
