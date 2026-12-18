@@ -34,7 +34,7 @@
   <meta name="twitter:description" content="Ce date colectează aplicația Routerel, de ce, cu cine le împarte și cum le ștergi.">
   <meta name="twitter:image" content="https://routerel.app/assets/og-ro.png">
   <script>if(location.hash==="#en")location.replace("en/privacy")</script>
-  <meta name="routerel:updated" content="2026-11-24">
+  <meta name="routerel:updated" content="2026-12-16">
   <link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -65,7 +65,7 @@
     <article class="prose legal">
       <nav class="legal-tabs" aria-label="Documente"><a href="privacy" aria-current="page">Confidențialitate</a><a href="terms">Termeni</a><a href="delete-account">Ștergerea contului</a></nav>
       <h1>Politica de&nbsp;confidențialitate</h1>
-      <p class="meta">Ultima actualizare: 14 decembrie 2026</p>
+      <p class="meta">Ultima actualizare: 16 decembrie 2026</p>
 
       <p>Aplicația Routerel („aplicația”) este oferită de <strong><span class="nowrap">Sorin-Marian</span> Macău (persoană fizică)</strong> („noi”), care este
         operatorul datelor tale personale. Contact: <strong><a href="mailto:contact@routerel.app">contact@routerel.app</a></strong>.</p>
@@ -85,6 +85,9 @@
           te contactăm, emailul, numele și identificatorul contului, versiunea aplicației, modelul telefonului, versiunea Android,
           limba, ecranul din care ai trimis și, dacă bifezi, ultima eroare a aplicației salvată pe telefon</td><td data-label="De ce:">rezolvarea
           problemei și, dacă accepți, răspunsul pe email</td><td data-label="Temei:">interesul legitim</td></tr>
+        <tr><td>Alegerea ta despre emailurile cu sfaturi și reduceri: emailul contului, decizia (da, nu sau retragere), data, locul
+          unde ai ales, textul exact pe care <span class="nowrap">l-ai</span> văzut și limba</td><td data-label="De ce:">să trimitem emailuri doar celor care au
+          acceptat și <span class="nowrap">să-ți</span> respectăm alegerea</td><td data-label="Temei:">consimțământ (dovada alegerii: vezi mai jos)</td></tr>
         <tr><td>Starea abonamentului (activ, planul, data expirării, perioada de probă folosită)</td><td data-label="De ce:">accesul la
           conținutul plătit și oferta de probă o singură dată</td><td data-label="Temei:">executarea contractului</td></tr>
         <tr><td>Codurile de reducere introduse: codul, data, dacă ai cumpărat cu el și planul; momentul încercărilor cu un cod
@@ -131,7 +134,7 @@
       </ul>
       <p>Anularea se numără fără țară și fără sursă: doar ziua, limba, versiunea și motivul ales. Pe server (Supabase, în UE)
         rămân doar totaluri, de forma „24 noiembrie, România, română, versiunea 1.3.0, din YouTube, ecranul de abonament: 3”.</p>
-      <p>Aplicația nu trimite:</p>
+      <p>Statisticile anonime nu trimit:</p>
       <ul>
         <li>emailul, numele sau contul tău (cererea pleacă fără legătură cu contul);</li>
         <li>niciun cod al telefonului sau de reclamă;</li>
@@ -144,14 +147,50 @@
         poți opune oricând, din Cont → Setări → Statistici anonime. Când e oprit, aplicația nu mai trimite nimic și șterge
         pașii netrimiși.</p>
 
+      <h2>Emailuri cu sfaturi și reduceri</h2>
+      <p>Din versiunea 1.4.0 a aplicației, îți trimitem sfaturi CCNA și reduceri pe email doar dacă ai acceptat. Poți accepta în patru locuri: la crearea
+        contului cu email (căsuța „Vreau sfaturi CCNA și reduceri pe email (poți renunța oricând)” este nebifată de la început; cine intră cu Google vede
+        întrebarea după 10&nbsp;răspunsuri, dacă nu are abonament), la o întrebare din aplicație după 10&nbsp;răspunsuri (conturile noi, fără abonament), <span class="nowrap">într-un</span> card din aplicație
+        (conturile mai vechi) sau din Cont&nbsp;→&nbsp;Setări&nbsp;→ <span class="nowrap">„Sfaturi și reduceri pe email”</span>. Aplicația funcționează la fel și dacă nu accepți.</p>
+      <p>Trimiterea emailurilor se bazează pe consimțământul tău (<span class="nowrap">art. 6 alin. 1 lit. a</span> din GDPR). La fiecare alegere (da, nu sau retragere) păstrăm
+        pe server, ca <span class="nowrap">să-ți</span> respectăm alegerea și să putem arăta că am respectat-o:</p>
+      <ul>
+        <li>emailul contului;</li>
+        <li>decizia și data;</li>
+        <li>locul unde ai ales (cont nou, după 10&nbsp;răspunsuri, card sau setări);</li>
+        <li>textul exact pe care <span class="nowrap">l-ai</span> văzut și&nbsp;limba.</li>
+      </ul>
+      <p>Le păstrăm cât ai cont. Poți renunța oricând, din Cont&nbsp;→&nbsp;Setări&nbsp;→ <span class="nowrap">„Sfaturi și reduceri pe email”</span> sau din linkul de dezabonare din orice email; renunțarea nu schimbă
+        ce s-a făcut înainte.</p>
+      <p>Emailurile le trimite <strong>MailerLite</strong>, persoană împuternicită. Primește doar:</p>
+      <ul>
+        <li>emailul tău;</li>
+        <li>limba aplicației;</li>
+        <li>locul unde ai acceptat și data&nbsp;acordului;</li>
+        <li>dacă ai abonament plătit (ca să <span class="nowrap">nu-ți</span> trimitem oferte pentru ce ai&nbsp;deja).</li>
+      </ul>
+      <p>Nu primește răspunsurile, progresul sau altceva din aplicație. MailerLite spune că păstrează datele <span class="nowrap">într-un</span> centru de date din UE, dar le poate prelucra
+        și în afara UE; transferurile se fac pe baza <span class="nowrap">clauzelor contractuale standard</span> din acordul lor de prelucrare a datelor, care face parte din termenii lor de utilizare.</p>
+      <p>Emailurile conțin linkuri, iar MailerLite înregistrează clicurile pe ele (nu putem opri asta), ca să vedem ce emailuri sunt de folos. Nu urmărim dacă ai
+        deschis emailul. Temeiul: interesul nostru legitim de a vedea ce emailuri sunt de folos, în limita acordului tău pentru emailuri (te poți opune oricând, <span class="nowrap">dezabonându-te</span>). Clicurile se păstrează cât timp ești pe lista MailerLite; după ce te scoatem de acolo (în cel mult 30&nbsp;de&nbsp;zile de la renunțare), MailerLite le
+        șterge complet în încă 30&nbsp;de&nbsp;zile.</p>
+      <p>Aplicația nu trimite adresele singură: administratorul exportă din aplicație lista celor care au acceptat, o importă în MailerLite și șterge fișierul de pe
+        calculator. Despre fiecare export păstrăm un jurnal (cine, când, ce filtru, câte rânduri; fără emailuri), 12&nbsp;luni.</p>
+      <p>Dacă renunți din aplicație, te scoatem din MailerLite în cel mult 30&nbsp;de&nbsp;zile; MailerLite termină ștergerea completă (adresa și clicurile) în încă 30&nbsp;de&nbsp;zile. Ca să te oprești imediat, folosește linkul de dezabonare din
+        orice email. Dacă accepți din nou, te adăugăm din nou.</p>
+      <p>Dacă te dezabonezi din linkul MailerLite, MailerLite îți păstrează adresa marcată ca dezabonată, ca să <span class="nowrap">nu-ți</span> mai scrie, împreună cu clicurile; la un import <span class="nowrap">nu te</span> mai adăugăm. Dezabonarea nu ajunge în aplicație, iar comutatorul din Setări rămâne cum era.
+        Dacă vrei să ștergem tot, renunță și din aplicație (Cont&nbsp;→&nbsp;Setări) sau <span class="nowrap">scrie-ne</span>.</p>
+
       <h2>Cu cine le împărțim</h2>
-      <p>Doar cu furnizorii care ne ajută să facem aplicația să funcționeze (persoane împuternicite), pe baza contractelor lor de prelucrare a datelor:</p>
+      <p>Doar cu furnizori (persoane împuternicite), pe baza contractelor lor de prelucrare a datelor. Ne ajută să ținem aplicația în funcțiune; MailerLite primește date doar dacă ai acceptat emailurile:</p>
       <ul>
         <li><strong>Supabase</strong> (baza de date și conturile), cu datele găzduite în Uniunea Europeană (Frankfurt, Germania);</li>
         <li><strong>Google</strong>: intrarea cu Google și plățile prin Google Play Billing;</li>
         <li><strong>RevenueCat</strong> (SUA): gestionarea abonamentului; primește identificatorul tău de cont și
-          informațiile de cumpărare de la Google Play. Transferul în afara UE se face pe baza clauzelor contractuale standard ale Comisiei Europene.</li>
-        <li><strong>Resend</strong> (SUA): trimite pe emailul nostru problemele raportate din aplicație. Transferul în afara UE se face pe baza clauzelor contractuale standard.</li>
+          informațiile de cumpărare de la Google Play. Transferul în afara UE se face pe baza <span class="nowrap">clauzelor contractuale standard</span> ale Comisiei Europene.</li>
+        <li><strong>Resend</strong> (SUA): trimite pe emailul nostru problemele raportate din aplicație. Transferul în afara UE se face pe baza <span class="nowrap">clauzelor contractuale standard</span>.</li>
+        <li><strong>MailerLite</strong> (din versiunea 1.4.0): trimite emailurile cu sfaturi și reduceri, doar celor care au acceptat; detalii mai sus, în secțiunea
+          <span class="nowrap">„Emailuri cu sfaturi și reduceri”</span>.</li>
         <li>Pentru site: <strong>Cloudflare</strong> (SUA), găzduirea și statisticile de vizite; detalii mai jos, în
           secțiunea „<span class="nowrap">Site-ul</span> routerel.app”.</li>
       </ul>
@@ -159,10 +198,10 @@
 
       <h2>Cât timp le păstrăm</h2>
       <p>Cât timp ai cont. Când îți ștergi contul (din aplicație: Cont → Șterge contul, sau pe email), ștergem imediat
-        contul și toate datele de mai sus, cu excepția totalurilor fără legătură cu tine (pe întrebări și statisticile anonime ale aplicației) și a unei amprente criptografice a
+        contul și toate datele de mai sus (inclusiv alegerea despre emailuri), cu excepția totalurilor fără legătură cu tine (pe întrebări și statisticile anonime ale aplicației) și a unei amprente criptografice a
         emailului <span class="nowrap">(SHA-256)</span> împreună cu numărul de răspunsuri gratuite folosite, ca proba gratuită să nu se poată relua cu
         același email (interes legitim: prevenirea abuzului). Evidențele de plată le păstrează
-        Google Play și RevenueCat conform obligațiilor lor legale. La problemele raportate rămân doar mesajul și datele telefonului, fără email, nume și identificatorul contului. Detalii: <a href="delete-account">ștergerea contului</a>.</p>
+        Google Play și RevenueCat conform obligațiilor lor legale. La problemele raportate rămân doar mesajul și datele telefonului, fără email, nume și identificatorul contului. Dacă ai acceptat vreodată emailurile, emailul îl păstrăm separat încă cel mult 60&nbsp;de&nbsp;zile, doar ca să te scoatem din lista MailerLite (în cel mult 30&nbsp;de&nbsp;zile; MailerLite termină ștergerea completă în încă 30&nbsp;de&nbsp;zile, iar copiile lor de rezervă se șterg după regulile lor). Detalii: <a href="delete-account">ștergerea contului</a>.</p>
 
       <h2><span class="nowrap">Site-ul</span> routerel.app</h2>
       <p>Politica se aplică și <span class="nowrap">site-ului</span> routerel.app. <span class="nowrap">Site-ul</span> este găzduit de <strong>Cloudflare, Inc.</strong> (SUA),
@@ -193,7 +232,7 @@
 
       <h2>Drepturile tale</h2>
       <p>Ai dreptul să ceri acces la date, corectarea, ștergerea, restricționarea prelucrării, portabilitatea lor și să te
-        opui prelucrării bazate pe interes legitim. <span class="nowrap">Scrie-ne</span> la <a href="mailto:contact@routerel.app">contact@routerel.app</a>; răspundem în cel mult o lună.
+        opui prelucrării bazate pe interes legitim. Poți retrage oricând acordul pentru emailuri. <span class="nowrap">Scrie-ne</span> la <a href="mailto:contact@routerel.app">contact@routerel.app</a>; răspundem în cel mult o lună.
         Poți depune o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal
         (<a href="https://www.dataprotection.ro">dataprotection.ro</a>).</p>
 
