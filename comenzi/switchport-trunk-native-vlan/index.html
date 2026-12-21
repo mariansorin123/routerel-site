@@ -120,7 +120,7 @@ Trunking Native Mode VLAN: 99 (NATIVE)
 <p>Dă comanda pe ambele <span class="nw">switch-uri</span> și compară. Faptul că VLAN 10 merge nu dovedește nimic aici, pentru că <span class="nw">frame-urile</span> lui au tag.</p>
 <h2 id="cum-arata-un-mismatch">Cum arată un&nbsp;mismatch</h2>
 <p>Mesajele de mai jos sunt de pe un switch cu <span class="nw">VLAN-ul</span> nativ 99 pe Fa0/24, în timp ce vecinul lui (încă numit Switch) are VLAN 1.</p>
-<p><strong>CDP</strong> arată cele două <span class="nw">VLAN-uri</span> native, întâi al tău, apoi al vecinului:</p>
+<p><strong>CDP</strong> arată cele două <span class="nw">VLAN-uri</span> native, întâi al tău, apoi al vecinului (tabela de vecini e în <a href="../show-cdp-neighbors/"><code class="nw">show cdp neighbors</code></a>):</p>
 <p><code>%<span class="nw">CDP-4-NATIVE</span>_VLAN_MISMATCH: Native VLAN mismatch discovered on FastEthernet0/24 (99), with Switch FastEthernet0/24 (1).</code></p>
 <p><strong>Spanning Tree</strong> blochează portul numai în cele două <span class="nw">VLAN-uri</span> care nu se potrivesc, al tău (local) și al vecinului (peer); celelalte, ca VLAN 10, merg mai departe:</p>
 <p><code>%<span class="nw">SPANTREE-2-BLOCK</span>_PVID_LOCAL: Blocking FastEthernet0/24 on VLAN0099. Inconsistent local vlan.</code></p>

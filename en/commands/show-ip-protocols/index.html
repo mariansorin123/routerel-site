@@ -163,7 +163,7 @@ Routing Protocol is &quot;ospf 1&quot;
 </code></pre>
 <h2 id="what-to-check">What to&nbsp;check</h2>
 <ul>
-<li><strong>A network is missing from <code class="nw">Routing for Networks</code>.</strong> The interface isn&#39;t covered by a <code class="nw">network</code> statement, or the wildcard mask doesn&#39;t match its address. OSPF doesn&#39;t use the interface.</li>
+<li><strong>A network is missing from <code class="nw">Routing for Networks</code>.</strong> The interface isn&#39;t covered by a <code class="nw">network</code> statement, or the wildcard mask doesn&#39;t match its address (the <a href="../../tools/wildcard-mask-calculator/">wildcard mask calculator</a> shows which addresses a <code class="nw">network</code> entry matches). OSPF doesn&#39;t use the interface.</li>
 <li><strong>The area differs between two neighbors.</strong> Correct the <code class="nw">network</code> line so both have the same area on the link.</li>
 <li><strong>A neighbor is missing from the sources.</strong> Look at the link with <a href="../show-ip-ospf-neighbor/">show ip ospf neighbor</a>: no neighbor, no information.</li>
 <li><strong>An interface that should be passive isn&#39;t.</strong> It is not under <code class="nw">Passive Interface(s)</code>.</li>

@@ -33,7 +33,7 @@
   <meta name="twitter:title" content="Routerel privacy policy">
   <meta name="twitter:description" content="What data the Routerel app collects, why, who it shares it with and how to delete it.">
   <meta name="twitter:image" content="https://routerel.app/assets/og-en.png">
-  <meta name="routerel:updated" content="2026-12-16">
+  <meta name="routerel:updated" content="2026-12-21">
   <link rel="preload" href="../assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
@@ -64,7 +64,7 @@
     <article class="prose legal">
       <nav class="legal-tabs" aria-label="Documents"><a href="privacy" aria-current="page">Privacy</a><a href="terms">Terms</a><a href="delete-account">Account deletion</a></nav>
       <h1>Privacy policy</h1>
-      <p class="meta">Last updated: 16 December 2026</p>
+      <p class="meta">Last updated: 21 December 2026</p>
       <p>The Routerel app is provided by <strong><span class="nowrap">Sorin-Marian</span> Macău (individual)</strong> (“we”), the controller of your personal data.
         Contact: <strong><a href="mailto:contact@routerel.app">contact@routerel.app</a></strong>.</p>
       <h2>What we collect and why</h2>
@@ -153,16 +153,17 @@
         <li>your email;</li>
         <li>the app language;</li>
         <li>where you agreed and the date you&nbsp;agreed;</li>
-        <li>whether you have a paid subscription (so we don’t send offers for something you already&nbsp;have).</li>
+        <li>whether you have a paid subscription, updated when your subscription changes (so we don’t send offers for something you already&nbsp;have).</li>
       </ul>
       <p>It does not receive your answers, your progress or anything else from the app. MailerLite says it stores data in <span class="nowrap">a data center</span> in the EU, but it may also process it
         outside the EU; transfers are made under the <span class="nowrap">Standard Contractual Clauses</span> in its data processing agreement, which is part of its terms of use.</p>
       <p>The emails contain links, and MailerLite records the clicks on them (we can’t turn this off), so we can see which emails are useful. We do not track whether you opened an email.
-        Legal basis: our legitimate interest in seeing which emails are useful, within the limits of your consent to the emails (you can object at any time by unsubscribing). Clicks are kept while you are on the MailerLite list; when we remove you there (within 30&nbsp;days of you opting out), MailerLite deletes them completely within another 30&nbsp;days.</p>
-      <p>The app does not send the addresses on its own: the administrator exports from the app the list of people who agreed, imports it into MailerLite and deletes the file from the
-        computer. We keep a log of each export (who, when, which filter, how many rows; no emails) for 12&nbsp;months.</p>
-      <p>If you opt out in the app, we remove you from MailerLite within 30&nbsp;days; MailerLite finishes the complete deletion (your address and the clicks) within another 30&nbsp;days. To stop right away, use the unsubscribe link in any email. If you agree again, we add you again.</p>
-      <p>If you unsubscribe with the MailerLite link, MailerLite keeps your address marked as unsubscribed, so it doesn’t write to you again, together with the clicks; we won’t add you again on an import. The unsubscribe doesn’t reach the app, and the switch in Settings stays as it was. If you want us to delete everything, opt out in the app too (Account&nbsp;→&nbsp;Settings) or write to us.</p>
+        Legal basis: our legitimate interest in seeing which emails are useful, within the limits of your consent to the emails (you can object at any time by unsubscribing). Clicks are kept while you are on the MailerLite list; when we remove you there (usually within minutes of you opting out), MailerLite deletes them completely within another 30&nbsp;days.</p>
+      <p>Once you agree and your account email is confirmed, our server sends your address to MailerLite automatically, usually within minutes. It updates it when your account email or your subscription changes.</p>
+      <p>Until the sending succeeds, the address stays in a waiting list on our server; then we delete it from there. If adding you fails, we usually delete the address from the list after 60&nbsp;days. If removing you from MailerLite fails, we keep the address until we remove you manually, only for that purpose.</p>
+      <p>If the administrator exports the list from the app, they then delete the file from the computer. We keep a log of each export (who, when, which filter, how many rows; no emails) for 12&nbsp;months.</p>
+      <p>If you opt out in the app or delete your account, we remove you from MailerLite automatically, usually within minutes (if MailerLite doesn’t respond, we keep retrying for about a month); MailerLite finishes the complete deletion (your address and the clicks) within another 30&nbsp;days. To stop right away, use the unsubscribe link in any email. If you agree again, we add you again.</p>
+      <p>If you unsubscribe with the MailerLite link, MailerLite keeps your address marked as unsubscribed, so it doesn’t write to you again, together with the clicks; we won’t add you back. The unsubscribe doesn’t reach the app, and the switch in Settings stays as it was. If you want us to delete everything, opt out in the app too (Account&nbsp;→&nbsp;Settings) or write to us.</p>
       <h2>Who we share it with</h2>
       <p>Only processors (under their data processing contracts). They help us keep the app running; MailerLite receives data only if you agreed to the emails:</p>
       <ul>
@@ -179,7 +180,7 @@
         account and all the data above (including your choice about emails) immediately, except totals not linked to you (per question and the app’s anonymous statistics) and a cryptographic fingerprint of your
         email <span class="nowrap">(SHA-256)</span> with the number of free answers used, so the free trial cannot be restarted with the same email
         (legitimate interest: preventing abuse). Payment records are kept by Google Play
-        and RevenueCat under their legal obligations. For problem reports we keep only the message and phone details, without your email, name or account ID. If you ever agreed to the emails, we keep the email separately for up to 60&nbsp;days, only to remove you from the MailerLite list (within 30&nbsp;days; MailerLite then finishes the complete deletion within another 30&nbsp;days, and its backup copies are deleted under its own rules). See <a href="delete-account">account deletion</a>.</p>
+        and RevenueCat under their legal obligations. For problem reports we keep only the message and phone details, without your email, name or account ID. If you ever agreed to the emails, we keep your email separately for up to 60&nbsp;days, only to remove you from the MailerLite list; longer only if the removal fails, until we remove you manually. We usually remove you within minutes; if MailerLite doesn’t respond, we keep retrying for about a month. MailerLite then finishes the complete deletion within another 30&nbsp;days, and its backup copies are deleted under its own rules. In this case, a technical row without the email (the account ID and the result of the sending to MailerLite) also stays, usually for 14&nbsp;days. See <a href="delete-account">account deletion</a>.</p>
       <h2>The routerel.app website</h2>
       <p>This policy also covers the routerel.app website. The site is hosted by <strong>Cloudflare, Inc.</strong> (USA), which
         participates in the <span class="nowrap">EU-U.S.</span> Data Privacy Framework. Like any web host, Cloudflare receives your IP address and

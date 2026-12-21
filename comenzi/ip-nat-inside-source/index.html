@@ -133,7 +133,7 @@ ip nat inside source static 192.168.10.50 203.0.113.5
 <ul>
 <li><strong>Rolurile interfețelor sunt inversate sau lipsesc.</strong> <code class="nw">show ip nat statistics</code> arată interfețele inside și outside. Un LAN pe subinterfețe are nevoie de <code class="nw">ip nat inside</code> pe fiecare.</li>
 <li><strong>Lipsește <code class="nw">overload</code>.</strong> Cu un pool de patru adrese, doar patru dispozitive pot ieși în același timp.</li>
-<li><strong><span class="nw">ACL-ul</span> nu prinde toate rețelele din interior,</strong> de obicei din cauza măștii wildcard.</li>
+<li><strong><span class="nw">ACL-ul</span> nu prinde toate rețelele din interior,</strong> de obicei din cauza măștii wildcard; <a href="../../tools/calculator-wildcard/">calculatorul de mască wildcard</a> arată ce adrese acoperă o intrare.</li>
 <li><strong>Adresele statice sunt în ordine greșită.</strong> Întâi adresa privată, apoi cea publică.</li>
 <li><strong>Furnizorul nu are rută spre pool.</strong> Adresele care nu sunt pe legătura dintre voi, cum sunt aici cele din 203.0.113.0/29, trebuie rutate spre R1.</li>
 <li><strong>O adresă statică e și în pool.</strong> <span class="nw">Las-o</span> în afara intervalului, ca .5 din exemplele de mai sus.</li>

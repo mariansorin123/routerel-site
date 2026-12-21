@@ -92,7 +92,7 @@
 <p>Rezultatul are trei fețe:</p>
 <ul>
 <li><strong>Broadcast storm (furtună de <span class="nw">broadcast-uri</span>):</strong> copiile se înmulțesc, legăturile ajung la 100%, <span class="nw">CPU-ul</span> <span class="nw">switch-urilor</span> urcă, iar <span class="nw">PC-urile</span> primesc atâtea <span class="nw">broadcast-uri</span> încât nu mai fac nimic util.</li>
-<li><strong>Tabela MAC instabilă:</strong> SW1 vede aceeași adresă MAC sursă venind o dată pe portul dinspre PC, apoi pe portul dinspre SW2, apoi pe cel dinspre SW3. Rescrie tabela de zeci de ori pe secundă și trimite <span class="nw">frame-urile</span> unicast în direcția greșită.</li>
+<li><strong>Tabela MAC instabilă:</strong> SW1 vede aceeași adresă MAC sursă venind o dată pe portul dinspre PC, apoi pe portul dinspre SW2, apoi pe cel dinspre SW3. Rescrie tabela de zeci de ori pe secundă și trimite <span class="nw">frame-urile</span> unicast în direcția greșită. Rulează de câteva ori la rând <a href="../../comenzi/show-mac-address-table/"><code class="nw">show mac <span class="nw">address-table</span></code></a> și vei vedea portul aceleiași adrese MAC <span class="nw">schimbându-se</span> mereu.</li>
 <li><strong><span class="nw">Frame-uri</span> duplicate:</strong> un frame unicast către o adresă încă necunoscută e inundat pe toate porturile, iar destinația îl primește de mai multe ori.</li>
 </ul>
 <p>Nu poți renunța la redundanță, pentru că un singur cablu înseamnă un singur punct de cădere. Soluția e <strong>Spanning Tree Protocol</strong> (IEEE 802.1D): păstrează cablurile, dar blochează logic exact atâtea porturi cât să rămână un arbore fără bucle. Când o legătură activă cade, deblochează una de rezervă.</p>

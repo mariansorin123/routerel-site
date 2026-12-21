@@ -140,7 +140,7 @@ line vty 0 4
 !
 end
 </code></pre>
-<p>Ultimul exemplu arată ceva de care să fii atent: parola vty e scrisă în clar. O parolă setată cu <code class="nw">password</code> se citește în <span class="nw">running-config</span> dacă nu activezi <code>service <span class="nw">password-encryption</span></code>; <code class="nw">enable secret</code> se păstrează, în schimb, ca hash.</p>
+<p>Ultimul exemplu arată ceva de care să fii atent: parola vty e scrisă în clar. O parolă setată cu <code class="nw">password</code> se citește în <span class="nw">running-config</span> dacă nu activezi <code>service <span class="nw">password-encryption</span></code>; <a href="../enable-secret/"><code class="nw">enable secret</code></a> se păstrează, în schimb, ca hash.</p>
 <h2 id="obiceiuri-utile">Obiceiuri utile</h2>
 <ul>
 <li><strong>Din modul de configurare, folosește <code class="nw">do</code>.</strong> <code>do show <span class="nw">running-config</span> | section ospf</code> rulează comanda show fără să ieși din <code class="nw">R1(config)#</code>.</li>

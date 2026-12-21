@@ -133,7 +133,7 @@ ip nat inside source static 192.168.10.50 203.0.113.5
 <ul>
 <li><strong>The interface roles are swapped or missing.</strong> <code class="nw">show ip nat statistics</code> lists the inside and the outside interfaces. A LAN on subinterfaces needs <code class="nw">ip nat inside</code> on each one.</li>
 <li><strong><code class="nw">overload</code> is missing.</strong> With a pool of four addresses, only four hosts get out at the same time.</li>
-<li><strong>The ACL doesn&#39;t match all the inside networks,</strong> usually because of the wildcard mask.</li>
+<li><strong>The ACL doesn&#39;t match all the inside networks,</strong> usually because of the wildcard mask; the <a href="../../tools/wildcard-mask-calculator/">wildcard mask calculator</a> shows which addresses an entry matches.</li>
 <li><strong>The static addresses are in the wrong order.</strong> The private address comes first, then the public one.</li>
 <li><strong>The provider has no route to the pool.</strong> Addresses that aren&#39;t on the link between you, such as 203.0.113.0/29 here, must be routed to R1.</li>
 <li><strong>A static address is also inside the pool.</strong> Leave it out of the range, like .5 in the examples above.</li>

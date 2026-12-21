@@ -140,7 +140,7 @@ line vty 0 4
 !
 end
 </code></pre>
-<p>The last example shows something to watch: the vty password is there in clear text. A password set with <code class="nw">password</code> is readable in the <span class="nw">running-config</span> unless you enable <code>service <span class="nw">password-encryption</span></code>; <code class="nw">enable secret</code> is stored as a hash instead.</p>
+<p>The last example shows something to watch: the vty password is there in clear text. A password set with <code class="nw">password</code> is readable in the <span class="nw">running-config</span> unless you enable <code>service <span class="nw">password-encryption</span></code>; <a href="../enable-secret/"><code class="nw">enable secret</code></a> is stored as a hash instead.</p>
 <h2 id="useful-habits">Useful habits</h2>
 <ul>
 <li><strong>From configuration mode, use <code class="nw">do</code>.</strong> <code>do show <span class="nw">running-config</span> | section ospf</code> runs the show command without leaving <code class="nw">R1(config)#</code>.</li>

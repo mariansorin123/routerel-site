@@ -163,7 +163,7 @@ Routing Protocol is &quot;ospf 1&quot;
 </code></pre>
 <h2 id="ce-verifici">Ce verifici</h2>
 <ul>
-<li><strong>O rețea lipsește din <code class="nw">Routing for Networks</code>.</strong> Interfața nu e acoperită de o comandă <code class="nw">network</code> sau masca wildcard nu se potrivește cu adresa ei. OSPF nu folosește interfața.</li>
+<li><strong>O rețea lipsește din <code class="nw">Routing for Networks</code>.</strong> Interfața nu e acoperită de o comandă <code class="nw">network</code> sau masca wildcard nu se potrivește cu adresa ei (<a href="../../tools/calculator-wildcard/">calculatorul de mască wildcard</a> arată ce adrese acoperă o intrare <code class="nw">network</code>). OSPF nu folosește interfața.</li>
 <li><strong>Zona diferă între doi vecini.</strong> Corectează linia <code class="nw">network</code>, ca amândoi să aibă aceeași zonă pe legătură.</li>
 <li><strong>Un vecin lipsește din surse.</strong> <span class="nw">Uită-te</span> la legătură cu <a href="../show-ip-ospf-neighbor/">show ip ospf neighbor</a>: fără vecin, nu vin informații.</li>
 <li><strong>O interfață care ar trebui să fie pasivă nu e.</strong> Nu apare sub <code class="nw">Passive Interface(s)</code>.</li>

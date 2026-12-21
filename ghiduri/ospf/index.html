@@ -413,7 +413,7 @@ R4(config-router)# network 10.0.34.2 0.0.0.0 area 0
 R4(config-router)# network 192.168.40.1 0.0.0.0 area 0
 R4(config-router)# passive-interface GigabitEthernet0/0/1
 </code></pre>
-<p><span class="nw">Wildcard-ul</span> <code class="nw">0.0.0.0</code> se potrivește cu o singură adresă, deci pornește OSPF exact pe interfața care o are. Dacă te încurci la <span class="nw">wildcard-uri</span>, <span class="nw">verifică-le</span> cu <a href="../../tools/calculator-subnetting/">calculatorul de subnetting</a> sau cu <a href="../../tools/convertor-binar/">convertorul binar</a>.</p>
+<p><span class="nw">Wildcard-ul</span> <code class="nw">0.0.0.0</code> se potrivește cu o singură adresă, deci pornește OSPF exact pe interfața care o are. Dacă te încurci la <span class="nw">wildcard-uri</span>, <span class="nw">verifică-le</span> cu <a href="../../tools/calculator-wildcard/">calculatorul de mască wildcard</a>, cu <a href="../../tools/calculator-subnetting/">calculatorul de subnetting</a> sau cu <a href="../../tools/convertor-binar/">convertorul binar</a>.</p>
 <h3 id="varianta-2-ip-ospf-direct-pe-interfata-pe-r2">Varianta 2: <code class="nw">ip ospf</code> direct pe interfață (pe&nbsp;R2)</h3>
 <pre><code class="language-text">R2(config)# router ospf 1
 R2(config-router)# router-id 2.2.2.2

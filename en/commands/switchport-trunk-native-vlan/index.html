@@ -120,7 +120,7 @@ Trunking Native Mode VLAN: 99 (NATIVE)
 <p>Run it on both switches and compare. VLAN 10 working proves nothing here, because its frames are tagged.</p>
 <h2 id="what-a-mismatch-looks-like">What a mismatch looks&nbsp;like</h2>
 <p>These messages come from a switch whose Fa0/24 has native VLAN 99, while its neighbor (still named Switch) has VLAN 1.</p>
-<p><strong>CDP</strong> reports the two native VLANs, yours first and the neighbor&#39;s second:</p>
+<p><strong>CDP</strong> reports the two native VLANs, yours first and the neighbor&#39;s second (the neighbor table itself is in <a href="../show-cdp-neighbors/"><code class="nw">show cdp neighbors</code></a>):</p>
 <p><code>%<span class="nw">CDP-4-NATIVE</span>_VLAN_MISMATCH: Native VLAN mismatch discovered on FastEthernet0/24 (99), with Switch FastEthernet0/24 (1).</code></p>
 <p><strong>Spanning Tree</strong> blocks the port only in the two mismatched VLANs, yours (local) and the neighbor&#39;s (peer); the others, such as VLAN 10, keep working:</p>
 <p><code>%<span class="nw">SPANTREE-2-BLOCK</span>_PVID_LOCAL: Blocking FastEthernet0/24 on VLAN0099. Inconsistent local vlan.</code></p>

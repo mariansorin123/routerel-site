@@ -174,7 +174,7 @@
 <p>On an 802.1Q trunk, exactly one VLAN travels <strong>untagged</strong>: the <strong>native VLAN</strong>. Any frame received untagged on a trunk is treated as belonging to the native VLAN. By default, the native VLAN is <strong>VLAN 1</strong>.</p>
 <p>Three practical rules:</p>
 <ol>
-<li><strong>The native VLAN must match at both ends.</strong> If one end has 1 and the other has 99, untagged frames &quot;jump&quot; from one VLAN to another. CDP notices this and logs a message like <code>%<span class="nw">CDP-4-NATIVE</span>_VLAN_MISMATCH</code>.</li>
+<li><strong>The native VLAN must match at both ends.</strong> If one end has 1 and the other has 99, untagged frames &quot;jump&quot; from one VLAN to another. CDP notices this and logs a message like <code>%<span class="nw">CDP-4-NATIVE</span>_VLAN_MISMATCH</code> (the neighbor table is explained in <a href="../../commands/show-cdp-neighbors/"><code class="nw">show cdp neighbors</code></a>).</li>
 <li><strong>Move the native VLAN off VLAN 1</strong> to a dedicated VLAN with no users in it (for example 999). This reduces the risk of a <strong><span class="nw">double-tagging</span></strong> attack: an attacker connected to a port in the native VLAN sends a frame with two tags; the first switch strips the outer one (the native VLAN&#39;s, which leaves on the trunk untagged), and the second switch reads the inner one and delivers the frame into a different VLAN.</li>
 <li><strong>Don&#39;t use the native VLAN for data or management.</strong></li>
 </ol>

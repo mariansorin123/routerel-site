@@ -92,7 +92,7 @@
 <p>Three problems show up at once:</p>
 <ul>
 <li><strong>Broadcast storm.</strong> The copies multiply, links saturate, switch CPUs spike, and hosts spend all their time processing broadcasts.</li>
-<li><strong>MAC address table instability.</strong> SW1 sees the same source MAC arriving on the PC&#39;s port, then on the port toward SW2, then on the port toward SW3. It rewrites the entry many times a second and sends unicast traffic the wrong way.</li>
+<li><strong>MAC address table instability.</strong> SW1 sees the same source MAC arriving on the PC&#39;s port, then on the port toward SW2, then on the port toward SW3. It rewrites the entry many times a second and sends unicast traffic the wrong way. Run <a href="../../commands/show-mac-address-table/"><code class="nw">show mac <span class="nw">address-table</span></code></a> a few times in a row and you&#39;ll see the port of the same MAC keep changing.</li>
 <li><strong>Duplicate frames.</strong> A unicast frame to a destination the switches haven&#39;t learned yet gets flooded, and the destination receives several copies.</li>
 </ul>
 <p>Removing the redundant links isn&#39;t an option, because a single cable is a single point of failure. <strong>Spanning Tree Protocol</strong> (IEEE 802.1D) keeps the cables but logically blocks just enough ports to leave a <span class="nw">loop-free</span> tree. When an active link fails, it brings a blocked one back into service.</p>

@@ -306,7 +306,7 @@ R1# copy running-config startup-config
 </tbody></table></div></div>
 <p>Two things the exam asks about often:</p>
 <ul>
-<li><strong><code class="nw">enable secret</code> beats <code class="nw">enable password</code>.</strong> If you have both, only <code class="nw">enable secret</code> is used. Always use it.</li>
+<li><strong><code class="nw">enable secret</code> beats <code class="nw">enable password</code>.</strong> If you have both, only <code class="nw">enable secret</code> is used. Always use it. See <a href="../../commands/enable-secret/">how to set it and check the hash type</a>.</li>
 <li><strong><code>service <span class="nw">password-encryption</span></code> isn&#39;t real security.</strong> Type 7 encryption can be cracked in seconds; it only protects you from shoulder surfing.</li>
 </ul>
 <p>To block repeated <span class="nw">password-guessing</span> attempts: <code>login <span class="nw">block-for</span> 120 attempts 3 within 60</code> (blocks logins for 120 seconds after 3 failed attempts within 60 seconds).</p>
@@ -564,6 +564,7 @@ R1(config)# ipv6 unicast-routing
 <td>system messages kept in memory</td>
 </tr>
 </tbody></table></div></div>
+<p>For the switch and neighbor commands in detail, see <a href="../../commands/show-mac-address-table/"><code class="nw">show mac <span class="nw">address-table</span></code></a> and <a href="../../commands/show-cdp-neighbors/"><code class="nw">show cdp neighbors</code></a>, each with a complete sample output.</p>
 <h3 id="filtering-output">Filtering output</h3>
 <p>Long output can be filtered with the pipe:</p>
 <div class="table-scroll"><p class="table-hint" aria-hidden="true">swipe<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p><div class="table-wrap" role="region" tabindex="0" aria-label="Table (scrolls sideways)"><table>

@@ -34,7 +34,7 @@
   <meta name="twitter:description" content="Cum îți ștergi contul Routerel și ce date se șterg.">
   <meta name="twitter:image" content="https://routerel.app/assets/og-ro.png">
   <script>if(location.hash==="#en")location.replace("en/delete-account")</script>
-  <meta name="routerel:updated" content="2026-11-05">
+  <meta name="routerel:updated" content="2026-12-21">
   <link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -92,7 +92,8 @@
         <li>numărul total de încercări și de răspunsuri corecte pe fiecare întrebare (statistici fără legătură cu tine);</li>
         <li>o amprentă criptografică a emailului <span class="nowrap">(SHA-256,</span> din care emailul nu se poate reconstitui) și câte răspunsuri gratuite
           ai folosit, ca proba gratuită să nu se poată lua din nou cu același email; nu conține alte date despre tine;</li>
-        <li>dacă ai acceptat vreodată emailurile: emailul tău, cel mult 60&nbsp;de&nbsp;zile, doar ca să te scoatem din lista MailerLite (în cel mult 30&nbsp;de&nbsp;zile; MailerLite termină ștergerea completă în încă 30&nbsp;de&nbsp;zile, iar copiile lor de rezervă se șterg după regulile lor);</li>
+        <li>dacă ai acceptat vreodată emailurile: emailul tău, cel mult 60&nbsp;de&nbsp;zile, doar ca să te scoatem din lista MailerLite (mai mult doar dacă scoaterea nu reușește, până te scoatem manual). De regulă te scoatem în câteva minute; dacă MailerLite nu răspunde, reîncercăm aproximativ o lună. MailerLite termină apoi ștergerea completă în încă 30&nbsp;de&nbsp;zile, iar copiile lor de rezervă se șterg după regulile lor;</li>
+        <li>tot dacă ai acceptat vreodată emailurile: un rând tehnic fără email (identificatorul contului și rezultatul trimiterii către MailerLite), de regulă 14&nbsp;zile;</li>
         <li>la problemele raportate: doar mesajul și datele telefonului, fără email și nume;</li>
         <li>evidențele de plată pe care Google Play și RevenueCat sunt obligate să le păstreze pentru contabilitate,
           conform politicilor lor.</li>

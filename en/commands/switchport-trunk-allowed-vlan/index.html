@@ -129,7 +129,7 @@ Fa0/24      30
 <ul>
 <li><strong>A VLAN works on one switch and not through the link.</strong> Run <a href="../show-interfaces-trunk/">show interfaces trunk</a> on both switches. A VLAN missing from the <em>allowed</em> list: add it with <code class="nw">add</code>. In <em>allowed</em> but missing from <em>allowed and active</em>: it doesn&#39;t exist on that switch, so create it with <code class="nw">vlan</code>.</li>
 <li><strong>Every VLAN disappeared after a change.</strong> You typed the list without <code class="nw">add</code>. Put the others back.</li>
-<li><strong>You removed VLAN 1 from the list.</strong> Allowed, but CDP and similar control traffic still cross the trunk in VLAN 1; the Cisco documentation says the interface keeps sending and receiving management traffic.</li>
+<li><strong>You removed VLAN 1 from the list.</strong> Allowed, but <a href="../show-cdp-neighbors/">CDP</a> and similar control traffic still cross the trunk in VLAN 1; the Cisco documentation says the interface keeps sending and receiving management traffic.</li>
 <li><strong>The native VLAN.</strong> It has to be in the allowed list too; see <a href="../switchport-trunk-native-vlan/">switchport trunk native vlan</a>.</li>
 </ul>
 <h2 id="try-it-in-the-simulator">Try it in the&nbsp;simulator</h2>

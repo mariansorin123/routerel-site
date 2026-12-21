@@ -129,7 +129,7 @@ Fa0/24      30
 <ul>
 <li><strong>Un VLAN merge pe un switch, dar nu prin legătură.</strong> Rulează <a href="../show-interfaces-trunk/">show interfaces trunk</a> pe ambele <span class="nw">switch-uri</span>. Un VLAN lipsă din lista <em>allowed</em>: <span class="nw">adaugă-l</span> cu <code class="nw">add</code>. În <em>allowed</em>, dar lipsă din <em>allowed and active</em>: nu există pe acel switch, deci <span class="nw">creează-l</span> cu <code class="nw">vlan</code>.</li>
 <li><strong>Toate <span class="nw">VLAN-urile</span> au dispărut după o schimbare.</strong> Ai scris lista fără <code class="nw">add</code>. Pune la loc celelalte <span class="nw">VLAN-uri</span>.</li>
-<li><strong>Ai scos VLAN 1 din listă.</strong> E permis, dar traficul de control, ca CDP, tot trece prin trunk în VLAN 1; documentația Cisco spune că interfața continuă să trimită și să primească trafic de management.</li>
+<li><strong>Ai scos VLAN 1 din listă.</strong> E permis, dar traficul de control, ca <a href="../show-cdp-neighbors/">CDP</a>, tot trece prin trunk în VLAN 1; documentația Cisco spune că interfața continuă să trimită și să primească trafic de management.</li>
 <li><strong><span class="nw">VLAN-ul</span> nativ.</strong> Trebuie să fie și el în lista permisă; vezi <a href="../switchport-trunk-native-vlan/">switchport trunk native vlan</a>.</li>
 </ul>
 <h2 id="incearca-in-simulator">Încearcă în&nbsp;simulator</h2>

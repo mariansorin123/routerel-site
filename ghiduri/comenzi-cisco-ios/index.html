@@ -306,7 +306,7 @@ R1# copy running-config startup-config
 </tbody></table></div></div>
 <p>Două lucruri pe care le întreabă des examenul:</p>
 <ul>
-<li><strong><code class="nw">enable secret</code> bate <code class="nw">enable password</code>.</strong> Dacă le ai pe amândouă, se folosește doar <code class="nw">enable secret</code>. <span class="nw">Folosește-l</span> mereu pe el.</li>
+<li><strong><code class="nw">enable secret</code> bate <code class="nw">enable password</code>.</strong> Dacă le ai pe amândouă, se folosește doar <code class="nw">enable secret</code>. <span class="nw">Folosește-l</span> mereu pe el. Vezi <a href="../../comenzi/enable-secret/">cum îl setezi și cum verifici tipul de hash</a>.</li>
 <li><strong><code>service <span class="nw">password-encryption</span></code> nu e securitate adevărată.</strong> Criptarea de tip 7 se decriptează în câteva secunde; doar te ferește de privirile de peste umăr.</li>
 </ul>
 <p>Pentru a bloca încercările repetate de ghicire a parolei: <code>login <span class="nw">block-for</span> 120 attempts 3 within 60</code> (blochează autentificarea 120 de secunde după 3 încercări eșuate în 60 de secunde).</p>
@@ -564,6 +564,7 @@ R1(config)# ipv6 unicast-routing
 <td>mesajele de sistem păstrate în memorie</td>
 </tr>
 </tbody></table></div></div>
+<p>Pentru comenzile de switch și de vecini, în detaliu, vezi <a href="../../comenzi/show-mac-address-table/"><code class="nw">show mac <span class="nw">address-table</span></code></a> și <a href="../../comenzi/show-cdp-neighbors/"><code class="nw">show cdp neighbors</code></a>, fiecare cu un exemplu complet de output.</p>
 <h3 id="filtrarea-output-ului">Filtrarea <span class="nw">output-ului</span></h3>
 <p><span class="nw">Output-urile</span> lungi le filtrezi cu bara verticală:</p>
 <div class="table-scroll"><p class="table-hint" aria-hidden="true">glisează<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></p><div class="table-wrap" role="region" tabindex="0" aria-label="Tabel (se derulează pe orizontală)"><table>
