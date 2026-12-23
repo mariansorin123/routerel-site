@@ -34,6 +34,10 @@ var PRICES_USD = {
 //    Se pornește doar pe routerel.app, nu pe calculator (localhost), ca probele să nu fie numărate. Gol ("") → oprit.
 var CF_ANALYTICS_TOKEN = "770e57b2a5224f4d944b0b5b2de53a5f";
 
+// 5) Sfaturile CCNA pe email: funcția din Supabase care primește abonările și confirmările (formularul de la finalul paginilor
+//    și pagina /confirmare/). Nu se trimite nimic acolo până nu apasă omul butonul sau nu deschide linkul din email.
+var NEWSLETTER_URL = "https://ecljpuvxljmwivwoxzyk.supabase.co/functions/v1/newsletter";
+
 /* ===================================================================== */
 
 (function () {
@@ -795,6 +799,109 @@ var CF_ANALYTICS_TOKEN = "770e57b2a5224f4d944b0b5b2de53a5f";
     if (document.readyState === "complete") arm(); else window.addEventListener("load", arm);
   }
 
+  /* ---------- Sfaturile CCNA pe email: formularul (finalul paginilor) și pagina de confirmare ---------- */
+  // Un POST JSON spre NEWSLETTER_URL. Rezultatul: { status, json } (status 0 = fără răspuns: rețea, timp depășit).
+  function nlPost(body) {
+    if (!window.fetch) return Promise.resolve({ status: 0, json: {} });
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 15000) : 0;
+    return fetch(NEWSLETTER_URL, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+      credentials: "omit", referrerPolicy: "no-referrer", signal: ctl ? ctl.signal : undefined
+    }).then(function (r) {
+      clearTimeout(timer);
+      return r.json().then(function (j) { return { status: r.status, json: j || {} }; }, function () { return { status: r.status, json: {} }; });
+    }, function () { clearTimeout(timer); return { status: 0, json: {} }; });
+  }
+  var NL_PAGES = ["home", "test", "tools", "guide", "article", "command", "other"];
+  var NL_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  function setupNewsletter() {
+    var boxes = document.querySelectorAll("[data-nl]");
+    for (var i = 0; i < boxes.length; i++) initNl(boxes[i]);
+  }
+  function initNl(box) {
+    var form = box.querySelector(".nl-form"), ask = box.querySelector(".nl-ask"), ok = box.querySelector(".nl-ok");
+    var input = box.querySelector(".nl-input"), btn = box.querySelector(".nl-btn"), label = btn && btn.querySelector("span");
+    var err = box.querySelector(".nl-err"), trap = box.querySelector(".nl-hp input"), addr = box.querySelector("[data-nl-addr]");
+    if (!form || !ask || !ok || !input || !btn || !err) return;
+    var page = box.getAttribute("data-nl-page");
+    if (NL_PAGES.indexOf(page) < 0) page = "other";
+    var idle = label ? label.textContent : "";
+    var busy = false;
+    function say(key) {
+      var m = key ? form.getAttribute("data-m-" + key) : "";
+      err.textContent = m || "";
+      if (m) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
+    }
+    function setBusy(on) {
+      busy = on;
+      if (on) btn.setAttribute("aria-disabled", "true"); else btn.removeAttribute("aria-disabled");
+      box.setAttribute("aria-busy", on ? "true" : "false");
+      if (label) label.textContent = on ? form.getAttribute("data-m-sending") : idle;
+    }
+    input.addEventListener("input", function () { if (input.getAttribute("aria-invalid")) say(""); });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (busy) return;
+      var email = input.value.trim();
+      if (!email) { say("empty"); input.focus(); return; }
+      if (email.length > 254 || !NL_EMAIL.test(email)) { say("email"); input.focus(); return; }
+      say("");
+      setBusy(true);
+      nlPost({ action: "subscribe", email: email, lang: lang === "en" ? "en" : "ro", page: page, website: trap ? trap.value : "" }).then(function (r) {
+        setBusy(false);
+        if (r.status === 200 && r.json && r.json.ok) {
+          if (addr) addr.textContent = email;
+          ask.hidden = true; ok.hidden = false;
+          var h = ok.querySelector(".nl-title");
+          if (h) h.focus();
+          try { box.dispatchEvent(new CustomEvent("nl:sent", { bubbles: true })); } catch (e) { /* nimic */ }
+        } else if (r.status === 400 && r.json && r.json.error === "email") { say("email"); input.focus(); }
+        else if (r.status === 429) say("rate");
+        else say("fail");
+      });
+    });
+    var change = box.querySelector("[data-nl-change]");
+    if (change) change.addEventListener("click", function () {
+      ok.hidden = true; ask.hidden = false; say("");
+      input.focus();
+    });
+  }
+  // Pagina de confirmare: tokenul vine din linkul din email (/confirmare/#t=…), se citește o dată și iese din bara de adrese.
+  function setupNewsletterConfirm() {
+    var root = document.querySelector("[data-nl-confirm]");
+    if (!root) return;
+    var panels = root.querySelectorAll("[data-nl-state]");
+    var next = root.querySelector("[data-nl-next]"), slot = root.querySelector("[data-nl-formslot]");
+    var m = /[#&]t=([^&]*)/.exec(location.hash || "");
+    var token = "";
+    if (m) { try { token = decodeURIComponent(m[1]); } catch (e) { token = ""; } }
+    if (!/^[A-Za-z0-9._~-]{8,300}$/.test(token)) token = "";
+    if (location.hash) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* nimic */ } }
+    function show(name, focus) {
+      for (var i = 0; i < panels.length; i++) {
+        var on = panels[i].getAttribute("data-nl-state") === name;
+        panels[i].hidden = !on;
+        if (on && focus) { var h = panels[i].querySelector("h2"); if (h) h.focus(); }
+      }
+      if (next) next.hidden = name !== "done";
+      if (slot) slot.hidden = name !== "expired" && name !== "none";
+    }
+    function run() {
+      show("checking", false);
+      nlPost({ action: "confirm", token: token }).then(function (r) {
+        if (r.status === 200 && r.json && r.json.ok) { token = ""; show("done", true); }
+        else if (r.status === 410 || r.status === 400 || r.status === 404) { token = ""; show("expired", true); }
+        else show("offline", true);
+      });
+    }
+    // cine a cerut un link nou din starea „expirat” vede doar „Verifică-ți emailul”
+    root.addEventListener("nl:sent", function () { for (var i = 0; i < panels.length; i++) panels[i].hidden = true; });
+    var retry = root.querySelector("[data-nl-retry]");
+    if (retry) retry.addEventListener("click", function () { if (token) run(); else show("none", true); });
+    if (token) run(); else show("none", false);
+  }
+
   function init() {
     window.__rtl = true; // semnal pentru scriptul mic din <head> (dacă lipsește, animațiile de apariție se opresc)
     setupPlatform();
@@ -813,6 +920,8 @@ var CF_ANALYTICS_TOKEN = "770e57b2a5224f4d944b0b5b2de53a5f";
     setupTables();
     setupAnalytics();
     setupPromo();
+    setupNewsletter();
+    setupNewsletterConfirm();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
