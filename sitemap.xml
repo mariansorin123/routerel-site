@@ -261,7 +261,7 @@
   </url>
   <url>
     <loc>https://routerel.app/delete-account</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/delete-account"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/delete-account"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/delete-account"/>
@@ -534,7 +534,7 @@
   </url>
   <url>
     <loc>https://routerel.app/en/delete-account</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/delete-account"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/delete-account"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/delete-account"/>
@@ -625,14 +625,21 @@
   </url>
   <url>
     <loc>https://routerel.app/en/privacy</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/privacy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/privacy"/>
   </url>
   <url>
+    <loc>https://routerel.app/en/support/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/support/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/support/"/>
+  </url>
+  <url>
     <loc>https://routerel.app/en/terms</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/terms"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/terms"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/terms"/>
@@ -765,14 +772,21 @@
   </url>
   <url>
     <loc>https://routerel.app/privacy</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/privacy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/privacy"/>
   </url>
   <url>
+    <loc>https://routerel.app/support/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/support/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/support/"/>
+  </url>
+  <url>
     <loc>https://routerel.app/terms</loc>
-    <lastmod>2026-11-05</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="ro" href="https://routerel.app/terms"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://routerel.app/en/terms"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://routerel.app/en/terms"/>

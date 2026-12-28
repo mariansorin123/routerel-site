@@ -56,15 +56,37 @@ var NEWSLETTER_URL = "https://ecljpuvxljmwivwoxzyk.supabase.co/functions/v1/news
     var ref = "utm_source=routerel.app&utm_medium=" + medium + "&utm_campaign=" + campaign;
     return PLAY_URL + (PLAY_URL.indexOf("?") < 0 ? "?" : "&") + "referrer=" + encodeURIComponent(ref);
   }
+  // App Store (doar când pagina e construită cu APP_STORE_LIVE: <html data-appstore="…"> și clasa app-ios; altfel nimic din cele de mai jos nu face nimic).
+  // Linkul cu campania paginii (ct=<medium>-<campaign>, la fel ca referrer-ul din Play); insignele .appstore au deja linkul simplu în HTML.
+  function appStoreHref() {
+    var base = doc.getAttribute("data-appstore") || "";
+    var medium = doc.getAttribute("data-utm-medium"), campaign = doc.getAttribute("data-utm-campaign");
+    if (!base || !medium || !campaign) return base;
+    var ct = (medium + "-" + campaign).replace(/[^A-Za-z0-9_-]/g, "-").slice(0, 40);
+    return base + (base.indexOf("?") < 0 ? "?" : "&") + "ct=" + ct;
+  }
   function setupPlay() {
     var live = typeof PLAY_URL === "string" && /^https:\/\/play\.google\.com\//.test(PLAY_URL);
     var href = live ? playHref() : "";
+    var apple = doc.getAttribute("data-appstore") ? appStoreHref() : "";
+    if (apple) {
+      var badges = document.querySelectorAll("a.appstore[data-appstore]");
+      for (var b = 0; b < badges.length; b++) badges[b].setAttribute("href", apple);
+    }
     doc.classList.toggle("play-live", live);
     doc.classList.toggle("play-soon", !live);
     var els = document.querySelectorAll("[data-play]");
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
-      if (live) {
+      if (live && apple && !el.classList.contains("play")) {
+        // buton general („Încearcă gratuit”, planurile, linkul din text): iPhone → App Store, Android → Play, calculator → secțiunea cu ambele insigne (dacă o are)
+        var isIos = doc.classList.contains("is-ios"), isAndroid = doc.classList.contains("is-android");
+        el.setAttribute("href", isIos ? apple : (!isAndroid && el.getAttribute("data-store-href")) || href);
+        el.setAttribute("rel", "noopener");
+        el.removeAttribute("aria-disabled");
+        el.removeAttribute("role");
+        el.removeAttribute("tabindex");
+      } else if (live) {
         el.setAttribute("href", href);
         el.setAttribute("rel", "noopener");
         el.removeAttribute("aria-disabled");
@@ -88,6 +110,7 @@ var NEWSLETTER_URL = "https://ecljpuvxljmwivwoxzyk.supabase.co/functions/v1/news
     var ua = navigator.userAgent || "";
     var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1);
     doc.classList.toggle("is-ios", ios);
+    doc.classList.toggle("is-android", /Android/.test(ua));
   }
 
   /* ---------- Prețuri: lei pe paginile în română, dolari pe cele în engleză ---------- */

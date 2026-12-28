@@ -97,7 +97,8 @@
   .wcc-kv th { font-size: 0.875rem; }
   .wcc-kv tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); }
   .wcc-pre { font-size: 0.8125rem; }
-}.wcc [hidden] { display: none !important; }
+}
+.wcc [hidden] { display: none !important; }
 @media (max-width: 480px) {
   .wcc-kv th { width: 46%; }
   .wcc-panel { padding: 16px 12px; }
